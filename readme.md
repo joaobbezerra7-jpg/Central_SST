@@ -33,3 +33,30 @@ Inspeção (física ou remota) → Ocorrência → Risco → Plano de Ação.
 | Testes | xUnit |
 
 ## Estrutura do repositório
+central-sst/
+├── docs/ # ADRs, arquitetura, especificações
+├── backend/ # API em ASP.NET Core
+├── frontend/ # Aplicação Angular
+├── ia/ # Serviço Python (FastAPI)
+└── database/ # Scripts SQL (criação, seed)
+
+
+## Documentação
+
+- **ADRs:** `docs/adr/` (decisões arquiteturais)
+- **Arquitetura:** `docs/arquitetura/` (diagramas, modelo de dados)
+- **Especificações:** `docs/especificacoes/` (módulos, fluxos)
+
+## Equipe
+
+| Integrante | Responsabilidade |
+|---|---|
+| João | Arquitetura, integração, coordenação técnica |
+| Daniel | Frontend, Angular, UX/UI, dashboards |
+| Grazielle | Python, IA, análises |
+| Ana Vital | C#, ASP.NET Core, backend/API |
+| Rute | Banco de dados, modelagem, SQL |
+
+## Licença
+
+Projeto acadêmico — uso restrito ao contexto do Projeto Integrador.
