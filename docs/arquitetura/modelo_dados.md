@@ -16,3 +16,27 @@ O MVP do Central SST utiliza **8 tabelas**:
 | 8 | `medida_controle` | Medidas de controle do risco |
 
 ## Diagrama de relacionamentos
+organizacao (1) ──── (N) setor
+│ │
+▼ ▼
+usuario (1) ──── (N) chamado
+│ │
+│ ▼
+│ ocorrencia (1) ──── (N) plano_acao_ocorrencia
+│ │
+│ ▼
+│ risco (1) ──── (N) medida_controle
+│
+└─── (N) medida_controle (responsável)
+└─── (N) plano_acao_ocorrencia (responsável)
+
+
+## Detalhamento das tabelas
+
+> (em construção — será preenchido na etapa de modelagem)
+
+## Decisões relacionadas
+
+- ADR-0029 (Modelo de dados simplificado)
+- ADR-0026 (Vínculos simplificados)
+- ADR-0017 (Permissões)
