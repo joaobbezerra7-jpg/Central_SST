@@ -1,0 +1,64 @@
+ADR-0005 — Indicadores mínimos do MVP (Módulo de Riscos)
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 9.3 e 9.4
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial cita "painel gerencial" para o módulo de
+riscos (9.3) e define categorias de indicadores (9.4), mas não
+lista os indicadores mínimos do MVP. Sem lista fechada, o escopo
+fica aberto.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar 8 indicadores mínimos no MVP:
+
+Riscos por situação (8 estados) — filtros: org, unidade, período.
+
+Riscos por classificação confirmada — org, unidade, categoria.
+
+Riscos por organização/unidade/categoria — visão estrutural.
+
+Medidas pendentes/atrasadas — org, responsável, prazo.
+
+Riscos com reavaliação vencida — org, unidade.
+
+Riscos compartilhados — org coordenadora.
+
+Riscos com origem em ocorrência/inspeção — tipo de origem.
+
+Tempo médio em cada estado — org, período.
+
+REGRAS:
+• Apenas indicadores operacionais e de desempenho (9.4).
+• Atualização após operações relevantes (não tempo real).
+• Nenhum indicador cria encaminhamento automático (9.4) — desvio
+gera sugestão ao gestor, que decide.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Painel livre sem lista fechada — descartado: escopo indefinido.
+
+Lista extensa (15+) — descartado: inviável no MVP.
+
+8 indicadores mínimos — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: escopo fechado, entregável claro.
+Negativas: pode faltar indicador específico — fica para evolução.
+Técnicas: consultas SQL (Rute); endpoints (Ana Vital);
+dashboards (Daniel).
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 9.3, 9.4, 13.3.
