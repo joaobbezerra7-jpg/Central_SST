@@ -1,0 +1,93 @@
+ADR-0014 — Tela dedicada para criação de risco
+
+Status: Aceito
+Data: 29/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 8.1, 9.3
+Relacionado: ADR-0003 (risco compartilhado), ADR-0007 (permissões)
+Relacionado: ADR-0015 (reformulação do fluxo), ADR-0016 (risco manual)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+Com a reformulação do fluxo (ADR-0015), o risco pode ser criado
+a partir de diferentes origens (chamado, ocorrência, inspeção,
+manual). O formulário de criação de risco tem 10+ campos
+(perigo, expostos, consequências, probabilidade, severidade,
+classificação, controles, organização coordenadora, participantes,
+justificativa), com condicionais para risco compartilhado
+(ADR-0003).
+
+Era necessário decidir entre:
+• Tela dedicada (redirecionamento)
+• Modal/pop-up grande (sobreposição)
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar TELA DEDICADA para criação de risco, reutilizável para
+todos os contextos (chamado, ocorrência, inspeção, manual), com
+parâmetro de origem na URL.
+
+• Rota: /riscos/novo?origem=chamado&id=123
+• Rota: /riscos/novo?origem=ocorrencia&id=456
+• Rota: /riscos/novo?origem=inspecao&id=789
+• Rota: /riscos/novo?origem=manual
+• Breadcrumb: "Chamados > Chamado #123 > Criar risco"
+• Card de resumo da origem no topo (descrição, local, urgência,
+comunicante, estado)
+• Botão "Voltar à origem" após criação
+• Mesma tela para todos os contextos
+
+MITIGAÇÕES DE PERDA DE CONTEXTO:
+• Breadcrumb visível
+• Resumo da origem no topo
+• Botão "Voltar" após criação
+• Estado da origem preservado até o risco ser criado
+• Confirmação após criação ("Risco criado. Chamado #123 atualizado.")
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Modal/pop-up grande — descartado: formulário longo fica
+apertado; problemático em mobile; difícil de manter; perde
+contexto.
+
+Híbrido (modal para simples, tela para complexo) — descartado:
+cria dois fluxos, confunde o usuário, complica a manutenção.
+
+Tela dedicada reutilizável — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas:
+• Formulário completo com espaço adequado.
+• Reutilização em todos os contextos.
+• Deep linking (URL compartilhável).
+• Melhor experiência em mobile.
+• Manutenção simplificada (uma tela, não duas).
+
+Negativas / custos:
+• Perda de contexto mitigada por breadcrumb + resumo + botão
+voltar.
+• Redirecionamento (não é modal).
+
+Técnicas:
+• Rota Angular: /riscos/novo
+• Componente reutilizável: RiscoFormComponent
+• Parâmetros de query: ?origem=chamado&id=123
+• Breadcrumb dinâmico
+• Card de resumo da origem
+• Endpoint: POST /riscos (com origem)
+• Endpoint: GET /{origem}/{id}/resumo
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 8.1, 9.3.
+• ADR-0003 (risco compartilhado).
+• ADR-0007 (permissões).
+• ADR-0015 (reformulação do fluxo).
+• ADR-0016 (risco manual).
