@@ -1,0 +1,162 @@
+
+.fundo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  
+  .modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--cor-branca);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+  }
+  
+  .modal-cabecalho h2 {
+    color: var(--cor-primaria);
+    margin: 0 0 7px;
+    font-size: 24px;
+  }
+  
+  .modal-cabecalho p {
+    color: var(--cor-texto-secundario);
+    margin: 0;
+  }
+  
+  .botao-fechar {
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+  }
+  
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+  
+  .campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-primaria);
+  }
+  
+  .campo input,
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background-color: var(--cor-branca);
+  }
+  
+  .campo textarea {
+    resize: vertical;
+  }
+  
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    border-color: var(--cor-primaria);
+  }
+  
+  .campo small {
+    color: var(--cor-texto-secundario);
+  }
+  
+  .linha-campos {
+    display: flex;
+    gap: 16px;
+  }
+  
+  .modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+  }
+  
+  .modal-acoes button {
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .botao-cancelar {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+  }
+  
+  .botao-enviar {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+  }
+  
+  .modal-acoes button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .mensagem {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 15px;
+  }
+  
+  .erro {
+    background-color: #FCE8E6;
+    color: #B3261E;
+  }
+  
+  .sucesso {
+    background-color: #E5F3E8;
+    color: #26713B;
+  }
+  
+@media (max-width: 600px) {
+    .modal {
+      padding: 20px;
+    }
+  
+    .linha-campos {
+      flex-direction: column;
+      gap: 0;
+    }
+  
+    .modal-acoes {
+      flex-direction: column-reverse;
+    }
+  
+    .modal-acoes button {
+      width: 100%;
+    }
+}
+  

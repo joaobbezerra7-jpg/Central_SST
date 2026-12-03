@@ -1,1 +1,140 @@
-<p>abrir-chamado works!</p>
+
+<div class="fundo-modal" (click)="fecharFormulario()">
+
+    <section
+      class="modal"
+      (click)="$event.stopPropagation()"
+    >
+  
+      <header class="modal-cabecalho">
+        <div>
+          <h2>Abrir chamado</h2>
+          <p>Descreva o problema que precisa de atenção.</p>
+        </div>
+  
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharFormulario()"
+        >
+          &times;
+        </button>
+      </header>
+  
+      <form (ngSubmit)="registrarChamado()">
+  
+        <div class="campo">
+          <label for="descricao">Descrição do problema *</label>
+  
+          <textarea
+            id="descricao"
+            name="descricao"
+            [(ngModel)]="descricao"
+            placeholder="Descreva detalhadamente o que aconteceu..."
+            rows="4"
+            minlength="20"
+            required
+          ></textarea>
+  
+          <small>Mínimo de 20 caracteres.</small>
+        </div>
+  
+        <div class="campo">
+          <label for="local">Local do problema *</label>
+  
+          <input
+            id="local"
+            name="local"
+            type="text"
+            [(ngModel)]="local"
+            placeholder="Ex.: Setor de prensas"
+            required
+          >
+        </div>
+  
+        <div class="linha-campos">
+  
+          <div class="campo">
+            <label for="tipo">Tipo de chamado *</label>
+  
+            <select
+              id="tipo"
+              name="tipo"
+              [(ngModel)]="tipo"
+              required
+            >
+              <option value="Momento">Momento</option>
+              <option value="Protocolo_Programado">Protocolo programado</option>
+              <option value="Protocolo_Nao_Programado">Protocolo não programado</option>
+            </select>
+          </div>
+  
+          <div class="campo">
+            <label for="urgencia">Urgência *</label>
+  
+            <select
+              id="urgencia"
+              name="urgencia"
+              [(ngModel)]="urgencia"
+              required
+            >
+              <option value="Baixa">Baixa</option>
+              <option value="Media">Média</option>
+              <option value="Alta">Alta</option>
+              <option value="Critica">Crítica</option>
+            </select>
+          </div>
+  
+        </div>
+  
+        <div class="campo">
+          <label for="evidencia">Evidências (opcional)</label>
+  
+          <textarea
+            id="evidencia"
+            name="evidencia"
+            [(ngModel)]="evidencia"
+            placeholder="Informe detalhes ou links de evidências..."
+            rows="3"
+          ></textarea>
+        </div>
+  
+        @if (erro) {
+          <div class="mensagem erro">
+            {{ erro }}
+          </div>
+        }
+  
+        @if (mensagem) {
+          <div class="mensagem sucesso">
+            {{ mensagem }}
+          </div>
+        }
+  
+        <footer class="modal-acoes">
+  
+          <button
+            type="button"
+            class="botao-cancelar"
+            (click)="fecharFormulario()"
+            [disabled]="carregando"
+          >
+            Cancelar
+          </button>
+  
+          <button
+            type="submit"
+            class="botao-enviar"
+            [disabled]="carregando"
+          >
+            {{ carregando ? 'Registrando...' : 'Registrar chamado' }}
+          </button>
+  
+        </footer>
+  
+      </form>
+  
+    </section>
+  
+</div>
+  
