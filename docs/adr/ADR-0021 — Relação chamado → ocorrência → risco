@@ -1,0 +1,53 @@
+ADR-0021 — Relação chamado → ocorrência → risco
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Relacionado: ADR-0015, ADR-0016 (risco manual)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O novo fluxo estabelece a cadeia chamado → ocorrência → risco.
+Mas é preciso definir a flexibilidade: ocorrência manual e risco
+manual são permitidos? Múltiplos chamados por ocorrência?
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar a cadeia principal com flexibilidade:
+
+ORIGENS:
+• Chamado → Ocorrência: FK ocorrencia.chamado_id
+• Ocorrência manual: ocorrencia.chamado_id = null +
+justificativa_origem
+• Ocorrência → Risco: FK risco.ocorrencia_id
+• Risco manual: risco.ocorrencia_id = null + justificativa_origem
+(ADR-0016)
+
+REGRAS:
+• Uma ocorrência pode ter múltiplos chamados? NÃO no MVP.
+• Um risco pode ter múltiplas ocorrências? NÃO no MVP.
+• Ocorrência manual é permitida (com justificativa).
+• Risco manual é permitido (ADR-0016).
+• Vínculo automático ao criar.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Cadeia rígida (só chamado → ocorrência → risco) — descartado:
+exclui casos proativos.
+• Cadeia flexível com manuais — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: flexibilidade, cobertura de casos proativos.
+Negativas: mais complexidade no modelo.
+Técnicas: FK nullable; justificativa_origem obrigatória.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0015, ADR-0016.
+• Documento Oficial, seções 9.1, 9.3.
