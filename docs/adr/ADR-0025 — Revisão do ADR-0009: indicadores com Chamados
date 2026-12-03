@@ -1,0 +1,74 @@
+ADR-0025 — Revisão do ADR-0009: indicadores com Chamados
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Substitui: ADR-0009 (Indicadores de Ocorrências e Inspeções)
+Relacionado: ADR-0015 (chamado)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O ADR-0009 definiu 8 indicadores de Ocorrências e 8 de Inspeções.
+Com o novo fluxo, os Chamados precisam de indicadores próprios, e
+os indicadores de Ocorrências/Inspeções passam a depender do
+chamado.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adicionar 8 indicadores de Chamados e ajustar os existentes:
+
+CHAMADOS (8 novos):
+
+Chamados por situação (7 estados)
+
+Chamados por tipo (momento/protocolo)
+
+Chamados por urgência
+
+Chamados por organização/unidade
+
+Tempo médio de avaliação
+
+Taxa de conversão em ocorrência
+
+Taxa de resolução online
+
+Chamados atrasados
+
+OCORRÊNCIAS (ajustados):
+• Agora dependem do chamado (FK)
+• Mantidos os 8 indicadores do ADR-0009
+
+INSPEÇÕES (ajustados):
+• Agora parte do chamado
+• Mantidos os 8 indicadores do ADR-0009
+
+TOTAL NO MVP:
+• 8 (Chamados) + 8 (Ocorrências) + 8 (Inspeções) + 8 (Riscos) = 32
+
+REGRAS (mantidas do ADR-0009):
+• Apenas indicadores operacionais e de desempenho (9.4)
+• Atualização após operações relevantes (não tempo real)
+• Nenhum indicador cria encaminhamento automático
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Manter ADR-0009 sem Chamados — descartado: incompleto.
+• Substituir ADR-0009 por este — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: escopo completo do Módulo 4.
+Negativas: mais consultas de agregação.
+Técnicas: 32 consultas; índices; endpoints; dashboards.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0009 (substituído).
+• ADR-0005 (indicadores de Riscos).
+• ADR-0015.
