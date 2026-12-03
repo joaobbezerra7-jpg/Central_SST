@@ -1,1 +1,198 @@
-<p>avaliar-chamado works!</p>
+
+<div class="modal-fundo">
+
+    <section class="modal-avaliacao">
+  
+      <header class="cabecalho-modal">
+        <div>
+          <span class="identificador">CHAMADO #{{ chamado?.id }}</span>
+          <h2>Avaliar chamado</h2>
+          <p>Registre sua análise e defina os próximos passos.</p>
+        </div>
+  
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharFormulario()"
+        >
+          &times;
+        </button>
+      </header>
+  
+      @if (chamado) {
+        <div class="resumo-chamado">
+          <strong>Descrição do chamado</strong>
+          <p>{{ chamado.descricao }}</p>
+  
+          <span><strong>Local:</strong> {{ chamado.local }}</span>
+        </div>
+      }
+  
+      <form (ngSubmit)="salvarAvaliacao()">
+  
+        <div class="campo">
+          <label>Decisão da avaliação</label>
+  
+          <div class="opcoes-decisao">
+  
+            <label class="opcao">
+              <input
+                type="radio"
+                name="decisao"
+                [(ngModel)]="decisao"
+                value="AnaliseRemota"
+              />
+  
+              <span>
+                <strong>Análise remota</strong>
+                <small>Resolver sem inspeção presencial.</small>
+              </span>
+            </label>
+  
+            <label class="opcao">
+              <input
+                type="radio"
+                name="decisao"
+                [(ngModel)]="decisao"
+                value="InspecaoFisica"
+              />
+  
+              <span>
+                <strong>Inspeção física</strong>
+                <small>Realizar uma visita ao local.</small>
+              </span>
+            </label>
+  
+          </div>
+        </div>
+  
+        @if (decisao === 'InspecaoFisica') {
+          <div class="campo">
+            <label for="dataInspecao">Data agendada para inspeção</label>
+  
+            <input
+              id="dataInspecao"
+              type="datetime-local"
+              name="dataInspecao"
+              [(ngModel)]="dataInspecaoAgendada"
+              required
+            />
+          </div>
+        }
+  
+        <div class="campo">
+          <label for="justificativa">Justificativa da avaliação</label>
+  
+          <textarea
+            id="justificativa"
+            name="justificativa"
+            [(ngModel)]="justificativa"
+            placeholder="Explique os motivos da sua decisão..."
+            rows="4"
+            required
+          ></textarea>
+        </div>
+  
+        @if (decisao === 'AnaliseRemota') {
+  
+          <div class="opcao-ocorrencia">
+            <label>
+              <input
+                type="checkbox"
+                name="criarOcorrencia"
+                [(ngModel)]="criarOcorrencia"
+              />
+  
+              Criar uma ocorrência a partir deste chamado?
+            </label>
+          </div>
+  
+          @if (criarOcorrencia) {
+  
+            <div class="secao-ocorrencia">
+              <h3>Dados da ocorrência</h3>
+  
+              <div class="campo">
+                <label for="tipoOcorrencia">Tipo</label>
+  
+                <input
+                  id="tipoOcorrencia"
+                  type="text"
+                  name="tipoOcorrencia"
+                  [(ngModel)]="tipoOcorrencia"
+                  placeholder="Informe o tipo da ocorrência"
+                />
+              </div>
+  
+              <div class="campo">
+                <label for="gravidadeReal">Gravidade real</label>
+  
+                <input
+                  id="gravidadeReal"
+                  type="text"
+                  name="gravidadeReal"
+                  [(ngModel)]="gravidadeReal"
+                  placeholder="Informe a gravidade real"
+                />
+              </div>
+  
+              <div class="campo">
+                <label for="gravidadePotencial">Gravidade potencial</label>
+  
+                <input
+                  id="gravidadePotencial"
+                  type="text"
+                  name="gravidadePotencial"
+                  [(ngModel)]="gravidadePotencial"
+                  placeholder="Informe a gravidade potencial"
+                />
+              </div>
+  
+              <div class="campo">
+                <label for="descricaoOcorrencia">Descrição</label>
+  
+                <textarea
+                  id="descricaoOcorrencia"
+                  name="descricaoOcorrencia"
+                  [(ngModel)]="descricaoOcorrencia"
+                  placeholder="Descreva a ocorrência..."
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+          }
+        }
+  
+        @if (erro) {
+          <div class="mensagem-erro">
+            {{ erro }}
+          </div>
+        }
+  
+        <footer class="acoes-modal">
+  
+          <button
+            type="button"
+            class="botao-cancelar"
+            (click)="fecharFormulario()"
+            [disabled]="carregando"
+          >
+            Cancelar
+          </button>
+  
+          <button
+            type="submit"
+            class="botao-salvar"
+            [disabled]="carregando"
+          >
+            {{ carregando ? 'Salvando...' : 'Salvar avaliação' }}
+          </button>
+  
+        </footer>
+  
+      </form>
+  
+    </section>
+  
+</div>
+  
