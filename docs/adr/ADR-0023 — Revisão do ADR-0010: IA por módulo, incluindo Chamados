@@ -1,0 +1,62 @@
+ADR-0023 — Revisão do ADR-0010: IA por módulo, incluindo Chamados
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Substitui: ADR-0010 (Escopo de IA por módulo)
+Relacionado: ADR-0015 (chamado)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O ADR-0010 definiu o escopo de IA para Ocorrências, Inspeções,
+Riscos e Indicadores. Com o novo fluxo, o Chamado também precisa
+de escopo de IA.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adicionar o Chamado ao escopo de IA:
+
+CHAMADOS (novo):
+• Resumo do chamado
+• Identificação de lacunas
+• Sugestão de relevância ("considerar criar ocorrência")
+• Sugestão de inspeção ("descrição sugere inspeção física")
+• NÃO decide, NÃO valida, NÃO cancela
+
+DEMAIS MÓDULOS (mantidos):
+• Ocorrências: resumo, lacunas, fatores, hipóteses, perguntas,
+alertas
+• Inspeções: organização, resumo, lacunas, relatórios,
+observações (sem imagens/vídeos)
+• Riscos: resumo, lacunas, relações, observações, relatórios
+• Indicadores: resumos, explicações, padrões simples, relações,
+relatórios
+
+REGRAS TRANSVERSAIS (13.3):
+• IA assistiva, não decisória
+• Sempre com revisão humana
+• Backend controla o que é enviado
+• Versionamento de análises
+• Minimização de dados pessoais
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Manter ADR-0010 sem Chamados — descartado: incompleto.
+• Substituir ADR-0010 por este — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: escopo completo por módulo.
+Negativas: mais prompts e formatos de saída.
+Técnicas: endpoints de IA por módulo; versionamento; auditoria.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0010 (substituído).
+• ADR-0015.
+• Documento Oficial, seção 13.
