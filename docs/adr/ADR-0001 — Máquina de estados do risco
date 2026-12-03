@@ -1,0 +1,94 @@
+ADR-0001 — Máquina de estados do risco
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seção 9.3
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial lista 8 estados do risco (Em identificação,
+Em avaliação, Ativo, Em tratamento, Controlado, Reavaliação
+necessária, Inativado, Encerrado), mas delega à especificação de
+implementação "as transições e os critérios técnicos" (9.3).
+Sem máquina de estados definida, não é possível modelar o banco,
+os endpoints nem as telas.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar máquina de 15 transições (T1–T15) sobre os 8 estados
+definidos, com ator autorizado, justificativa obrigatória quando
+aplicável e validação no backend.
+
+
+
+Abertura e Avaliação
+
+T1 — Criação do registro (Novo → Em identificação): Realizada pelo Profissional de SST ou pela origem do registro. Exige justificativa.
+
+T2 — Início da análise (Em identificação → Em avaliação): Realizada por Profissional de SST autorizado. Não exige justificativa.
+
+T3 — Validação (Em avaliação → Ativo): Realizada por Profissional de SST autorizado. Exige justificativa confirmando a classificação e o registro da confirmação oficial.
+
+T4 — Devolução por falta de dados (Em avaliação → Em identificação): Realizada por Profissional de SST autorizado. Exige justificativa apontando a insuficiência de dados.
+
+
+
+Tratamento e Controle
+
+T5 — Início das ações (Ativo → Em tratamento): Realizada por Profissional de SST autorizado. Não exige justificativa.
+
+T6 — Conclusão do controle (Em tratamento → Controlado): Realizada por Profissional de SST autorizado. Exige justificativa e o registro da verificação de eficácia.
+
+
+
+Revisão e Reavaliação
+
+T7 — Revisão durante o tratamento (Em tratamento → Reavaliação necessária): Disparada pelo sistema ou por um profissional. Exige justificativa.
+
+T8 — Revisão de registro ativo (Ativo → Reavaliação necessária): Disparada pelo sistema ou por um profissional. Exige justificativa.
+
+T9 — Revisão após controle (Controlado → Reavaliação necessária): Disparada pelo sistema ou por um profissional. Exige justificativa.
+
+T10 — Retomada da análise (Reavaliação necessária → Em avaliação): Realizada por Profissional de SST autorizado. Não exige justificativa.
+
+
+
+Inativação, Encerramento e Reabertura
+
+T11 — Suspensão (Qualquer estado ativo → Inativado): Realizada por Profissional de SST autorizado. Exige justificativa com o motivo.
+
+T12 — Retomada (Inativado → Ativo): Realizada por Profissional de SST autorizado. Exige justificativa de reativação.
+
+T13 — Conclusão definitiva (Controlado → Encerrado): Realizada por Profissional de SST autorizado. Exige justificativa comprovando eliminação ou extinção do risco.
+
+T14 — Baixa de registro inativo (Inativado → Encerrado): Realizada por Profissional de SST autorizado. Exige justificativa.
+
+T15 — Reabertura excepcional (Encerrado → Reavaliação necessária): Realizada apenas por Gestor ou Administrador. Exige justificativa de exceção e aprovação do gestor.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Permitir transições livres entre os 8 estados — descartado:
+perde rastreabilidade e permite estados incoerentes.
+
+Máquina mínima (só avanço linear) — descartado: não cobre
+reavaliação, inativação nem reabertura.
+
+Máquina de 15 transições com ator e justificativa — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: modelagem viável, auditoria garantida, estados coerentes.
+Negativas: complexidade maior na UI (botões condicionais por estado).
+Técnicas: tabela risco + risco_transicao; enum + validação no
+backend; endpoint PATCH /riscos/{id}/transicao.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 9.3, 10.3, 11.4, 12.3.
