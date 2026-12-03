@@ -1,0 +1,134 @@
+ADR-0017 — Revisão do ADR-0007: permissões do novo fluxo
+
+Status: Aceito
+Data: 29/11/2026
+Decisores: João
+Substitui: ADR-0007 (Matriz de permissões por perfil, ação e módulo)
+Relacionado: Documento Oficial v1.1, seções 7, 11.2, 11.4, 11.5
+Relacionado: ADR-0015 (reformulação do fluxo), ADR-0016 (risco manual)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O ADR-0007 definiu a matriz de permissões (perfil × ação × módulo
+× contexto) antes da reformulação do fluxo (ADR-0015). Com o novo
+fluxo (chamado → avaliação → ocorrência → risco → plano de ação),
+algumas permissões precisam ser ajustadas:
+
+• O trabalhador agora cria CHAMADO (não ocorrência diretamente).
+• O profissional SST agora AVALIA CHAMADO (nova ação).
+• O profissional SST agora cria OCORRÊNCIA a partir do chamado.
+• O profissional SST agora cria RISCO MANUAL (ADR-0016).
+• A inspeção agora é parte do fluxo do chamado (não módulo
+separado).
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Substituir o ADR-0007 pela matriz de permissões revisada abaixo.
+
+A matriz cruza:
+• Perfil (8 perfis)
+• Ação (CRUD + ações de domínio)
+• Módulo (Chamados, Ocorrências, Inspeções, Riscos, Indicadores)
+• Contexto (Global, Organização, Unidade, PróprioRegistro,
+Participação)
+
+NOVAS AÇÕES:
+• AvaliarChamado (profissional SST)
+• DecidirInspecao (profissional SST)
+• CriarRiscoManual (profissional SST)
+• ConverterChamadoEmOcorrencia (profissional SST)
+
+MATRIZ REVISADA (principais permissões):
+
+ADMINISTRADOR GERAL
+• Todos os módulos: todas as ações, escopo Global
+
+ADMINISTRADOR ORGANIZACIONAL
+• Todos os módulos da sua organização: todas as ações,
+escopo Organização
+
+PROFISSIONAL SST
+• Chamados: Criar, Ler, Editar, AvaliarChamado,
+DecidirInspecao, ConverterChamadoEmOcorrencia
+(escopo Organização)
+• Ocorrências: Criar, Ler, Editar, Aprovar, Encerrar,
+Reabrir (escopo Organização)
+• Inspeções: Criar, Ler, Editar, Executar, Validar
+(escopo Organização)
+• Riscos: Criar (incluindo manual), Ler, Editar,
+Transicionar, VerificarEficacia, Reavaliar
+(escopo Organização)
+• Indicadores: Ler (escopo Organização)
+
+GESTOR / COORDENADOR
+• Chamados: Ler, Atribuir (escopo Organização)
+• Ocorrências: Ler, Aprovar (escopo Organização)
+• Inspeções: Ler (escopo Organização)
+• Riscos: Ler, Aprovar, Reabrir (T15) (escopo Organização)
+• Indicadores: Ler (escopo Organização)
+
+TRABALHADOR
+• Chamados: Criar, Ler (escopo PróprioRegistro)
+• Ocorrências: Ler (escopo PróprioRegistro — apenas o que
+comunicou/foi envolvido)
+• Riscos: sem acesso
+• Indicadores: sem acesso
+
+REPRESENTANTE DE CONTRATADA
+• Chamados: Criar, Ler (escopo Organização — da sua organização)
+• Ocorrências: Ler (escopo Participação — onde sua organização
+está envolvida)
+• Riscos: Ler (escopo Participação — onde sua organização é
+participante)
+• Indicadores: Ler (escopo Organização)
+
+INSPETOR
+• Inspeções: Criar, Ler, Editar, Executar (escopo Organização)
+• Chamados: Ler (escopo Organização)
+• Ocorrências: Ler (escopo Organização)
+
+PARTICIPANTE AUTORIZADO
+• Acesso conforme escopo da participação (ADR-0008)
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Manter o ADR-0007 sem revisão — descartado: não cobre o novo
+fluxo (chamado, avaliação, risco manual).
+
+Criar um ADR complementar sem substituir o ADR-0007 —
+descartado: cria duas fontes de verdade para permissões.
+
+Substituir o ADR-0007 por este ADR-0017 — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas:
+• Matriz alinhada ao novo fluxo.
+• Permissões claras para chamado, avaliação, risco manual.
+• Trabalhador com escopo correto (PróprioRegistro).
+• Representante de contratada com escopo Participação.
+
+Negativas / custos:
+• ADR-0007 fica como histórico (não é mais a referência).
+• Necessidade de ajustar o seed (novas permissões).
+• Necessidade de ajustar os testes de autorização.
+
+Técnicas:
+• Novas ações no enum de permissões.
+• Novo módulo "Chamados" na matriz.
+• Seed atualizado com as novas permissões.
+• Middleware de autorização ajustado.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 7, 11.2, 11.4, 11.5.
+• ADR-0007 (substituído).
+• ADR-0008 (participação autorizada).
+• ADR-0015 (reformulação do fluxo).
+• ADR-0016 (risco manual).
