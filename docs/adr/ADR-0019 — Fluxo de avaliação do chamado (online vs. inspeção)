@@ -1,0 +1,63 @@
+ADR-0019 — Fluxo de avaliação do chamado
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Relacionado: ADR-0015, ADR-0018
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O profissional SST precisa decidir, ao avaliar um chamado, se
+resolve online ou faz inspeção física. O Documento Oficial não
+define critérios rígidos (e não deve — a decisão é humana).
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar fluxo de avaliação sem critérios rígidos:
+
+O SISTEMA EXIBE:
+• Descrição do chamado
+• Local
+• Tipo (momento ou protocolo)
+• Urgência
+• Evidências
+• Histórico do chamado
+• Chamados similares (heurística ADR-0004)
+
+O PROFISSIONAL DECIDE:
+• Resolução online: registra a resolução; pode criar ocorrência/risco
+• Inspeção física: agenda; chamado vai para AguardandoInspecao
+
+A INSPEÇÃO FÍSICA GERA REGISTRO:
+• Vinculado ao chamado
+• Disponível para consulta posterior
+• Contém: itens inspecionados, resultado (conforme/não conforme/
+não aplicável), achados, evidências, gravidade
+
+REGRAS:
+• Não há critérios rígidos — a decisão é humana.
+• A plataforma não decide pelo profissional.
+• A inspeção física gera registro consultável.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Critérios rígidos — descartado: varia por organização.
+• Decisão automática — descartado: viola 13.3.
+• Sistema exibe, profissional decide — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: flexibilidade, decisão humana, rastreabilidade.
+Negativas: depende da experiência do profissional.
+Técnicas: endpoint de avaliação; registro de inspeção; UI com
+informações de apoio.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0015, ADR-0018.
+• Documento Oficial, seções 9.2, 13.3.
