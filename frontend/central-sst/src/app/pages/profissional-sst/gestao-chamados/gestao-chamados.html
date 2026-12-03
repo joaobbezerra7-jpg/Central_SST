@@ -1,1 +1,214 @@
-<p>gestao-chamados works!</p>
+
+<div class="pagina-gestao">
+
+    <header class="cabecalho">
+      <div>
+        <h1>Gestão de Chamados</h1>
+        <p>Analise e acompanhe os chamados da sua organização.</p>
+      </div>
+    </header>
+  
+    <section class="filtros">
+  
+      <div class="campo">
+        <label for="situacao">Situação</label>
+  
+        <select
+          id="situacao"
+          [(ngModel)]="situacaoSelecionada"
+        >
+          <option value="">Todas as situações</option>
+          <option value="Aberto">Aberto</option>
+          <option value="EmAvaliacao">Em avaliação</option>
+          <option value="AguardandoInspecao">Aguardando inspeção</option>
+          <option value="EmInspecao">Em inspeção</option>
+          <option value="Resolvido">Resolvido</option>
+          <option value="ConvertidoEmOcorrencia">Convertido em ocorrência</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="urgencia">Urgência</label>
+  
+        <select
+          id="urgencia"
+          [(ngModel)]="urgenciaSelecionada"
+        >
+          <option value="">Todas as urgências</option>
+          <option value="Baixa">Baixa</option>
+          <option value="Media">Média</option>
+          <option value="Alta">Alta</option>
+          <option value="Critica">Crítica</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="dataInicio">Data inicial</label>
+  
+        <input
+          id="dataInicio"
+          type="date"
+          [(ngModel)]="dataInicio"
+        >
+      </div>
+  
+      <div class="campo">
+        <label for="dataFim">Data final</label>
+  
+        <input
+          id="dataFim"
+          type="date"
+          [(ngModel)]="dataFim"
+        >
+      </div>
+  
+      <div class="acoes-filtro">
+        <button
+          class="botao-filtrar"
+          (click)="listarChamados()"
+        >
+          Filtrar
+        </button>
+  
+        <button
+          class="botao-limpar"
+          (click)="limparFiltros()"
+        >
+          Limpar
+        </button>
+      </div>
+  
+    </section>
+  
+    @if (carregando) {
+      <div class="mensagem">
+        Carregando chamados...
+      </div>
+    }
+  
+    @if (erro) {
+      <div class="mensagem erro">
+        {{ erro }}
+      </div>
+    }
+  
+    @if (!carregando && !erro) {
+  
+      @if (chamados.length > 0) {
+  
+        <section class="tabela-container">
+  
+          <table>
+  
+            <thead>
+              <tr>
+                <th>Nº</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Tipo</th>
+                <th>Urgência</th>
+                <th>Situação</th>
+                <th>Trabalhador</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+  
+            <tbody>
+  
+              @for (chamado of chamados; track chamado.id) {
+  
+                <tr>
+  
+                  <td>#{{ chamado.id }}</td>
+  
+                  <td class="descricao">
+                    {{ chamado.descricao }}
+                  </td>
+  
+                  <td>{{ chamado.local }}</td>
+  
+                  <td>{{ obterNomeTipo(chamado.tipo) }}</td>
+  
+                  <td>
+                    <span
+                      class="urgencia"
+                      [class.urgencia-alta]="chamado.urgencia === 'Alta' || chamado.urgencia === 'Critica'"
+                    >
+                      {{ chamado.urgencia }}
+                    </span>
+                  </td>
+  
+                  <td>
+                    <span class="situacao">
+                      {{ obterNomeSituacao(chamado.situacao_atual) }}
+                    </span>
+                  </td>
+  
+                  <td>
+                    {{ chamado.trabalhador_nome || 'Não informado' }}
+                  </td>
+  
+                  <td>
+                    {{ chamado.data_abertura | date:'dd/MM/yyyy' }}
+                  </td>
+  
+                  <td class="acoes">
+  
+                    <button
+                      class="botao-detalhes"
+                      (click)="abrirDetalhes(chamado)"
+                    >
+                      Detalhes
+                    </button>
+  
+                    @if (chamado.situacao_atual === 'Aberto') {
+                      <button
+                        class="botao-avaliar"
+                        (click)="avaliarChamado(chamado)"
+                      >
+                        Avaliar
+                      </button>
+                    }
+  
+                  </td>
+  
+                </tr>
+  
+              }
+  
+            </tbody>
+  
+          </table>
+  
+        </section>
+  
+      } @else {
+  
+        <div class="estado-vazio">
+          <h2>Nenhum chamado encontrado</h2>
+          <p>Não existem chamados correspondentes aos filtros selecionados.</p>
+        </div>
+  
+      }
+  
+    }
+  
+</div>
+  
+@if (chamadoSelecionadoId !== null) {
+<app-detalhe-chamado
+    [chamadoId]="chamadoSelecionadoId"
+    (fechar)="fecharDetalhes()"
+/>
+}
+  
+@if (chamadoParaAvaliar) {
+    <app-avaliar-chamado
+      [chamado]="chamadoParaAvaliar"
+      (fechar)="fecharAvaliacao()"
+      (avaliacaoConcluida)="atualizarAposAvaliacao()"
+    />
+}
+  
