@@ -1,0 +1,85 @@
+ADR-0016 — Risco manual
+
+Status: Aceito
+Data: 29/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seção 9.3
+Relacionado: ADR-0015 (reformulação do fluxo)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+A reformulação do fluxo (ADR-0015) tornou o chamado o caminho
+principal para criação de risco: chamado → ocorrência → risco.
+Mas o Documento Oficial (9.3) já previa "cadastro manual" como
+origem de risco.
+
+Além disso, o profissional SST precisa registrar riscos que ele
+identifica proativamente, sem que ninguém tenha aberto chamado:
+• Risco biológico identificado em análise periódica.
+• Risco químico de produto novo.
+• Risco ergonômico de análise ergonômica.
+• Risco histórico importado de sistema antigo (12.5).
+• Risco de mudança de processo.
+
+Sem o risco manual, esses riscos não poderiam ser registrados.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar o RISCO MANUAL: o profissional SST (ou gestor autorizado)
+pode criar um risco diretamente, sem chamado ou ocorrência de
+origem.
+
+REGRAS:
+• Origem: Manual (origem_tipo = Manual, origem_id = null).
+• Justificativa obrigatória (justificativa_origem).
+• Ciclo de vida do ADR-0001 (Em identificação → Em avaliação →
+Ativo → Em tratamento → Controlado → Encerrado).
+• Pode ser compartilhado (ADR-0003).
+• Passa pela heurística de duplicidade (ADR-0004).
+• Permissão: Profissional SST (e gestor autorizado).
+• Tela reutilizada (ADR-0014), com origem=manual.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Risco só a partir de chamado/ocorrência — descartado: exclui
+riscos identificados proativamente e desalinhado ao documento
+(9.3).
+
+Risco manual sem justificativa — descartado: quebra
+rastreabilidade.
+
+Risco manual com justificativa e mesmo ciclo de vida — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas:
+• Proatividade do profissional SST.
+• Alinhamento com o documento (9.3).
+• Cobertura de riscos biológicos, químicos, ergonômicos,
+históricos.
+• Flexibilidade.
+
+Negativas / custos:
+• Dois fluxos (com origem e manual).
+• Risco de duplicidade (mitigado pelo ADR-0004).
+
+Técnicas:
+• risco.origem_tipo inclui Manual.
+• risco.origem_id nullable.
+• risco.justificativa_origem obrigatório quando manual.
+• Tela de criação (ADR-0014) reutilizada.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seção 9.3.
+• ADR-0015 (reformulação do fluxo).
+• ADR-0001 (máquina de estados do risco).
+• ADR-0003 (risco compartilhado).
+• ADR-0004 (sinalização de duplicidade).
+• ADR-0014 (tela dedicada para criação de risco).
