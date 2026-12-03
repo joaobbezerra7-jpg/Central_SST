@@ -172,4 +172,11 @@
     (chamadoCriado)="atualizarChamados()"
   />
 }
+
+@if (chamadoSelecionadoId !== null) {
+    <app-detalhe-chamado
+      [chamadoId]="chamadoSelecionadoId"
+      (fechar)="fecharDetalhes()"
+    />
+}
   
