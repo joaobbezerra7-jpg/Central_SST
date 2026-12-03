@@ -1,0 +1,59 @@
+ADR-0007 — Matriz de permissões por perfil, ação e módulo
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 7, 11.2, 11.4 e 11.5
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial define 8 perfis de usuário (7.1 e 7.2) e
+regras de visibilidade por perfil (11.5), mas não define uma
+matriz de AÇÕES (criar, editar, aprovar, encerrar, reavaliar,
+etc.) por perfil e módulo. Sem essa matriz, o backend não tem
+como validar autorização de forma granular e o frontend não sabe
+o que exibir para cada perfil. A seção 11.4 exige que o controle
+seja aplicado no backend, não apenas na interface.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Criar uma matriz de permissões que cruza:
+• Perfil (8 perfis definidos em 7.1 e 7.2)
+• Ação (CRUD + ações de domínio: aprovar, encerrar, reavaliar,
+verificar eficácia, transicionar estado, criar encaminhamento)
+• Módulo (Ocorrências, Inspeções, Riscos, Indicadores)
+• Contexto (organização, unidade, responsabilidade, participação)
+
+A matriz será aplicada no BACKEND (11.4), não apenas na interface.
+O frontend apenas reflete as permissões retornadas pela API.
+
+ESTRUTURA DE DADOS (conceitual):
+perfil (id, nome, descricao)
+permissao (id, perfil_id, modulo, acao, escopo)
+escopo: global | organizacao | unidade | proprio_registro |
+participacao
+usuario_perfil (usuario_id, perfil_id, organizacao_id, unidade_id)
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Permissões só na UI — descartado: viola 11.4.
+• Permissões por perfil fixas no código — descartado: inflexível
+para multiorganização.
+• Matriz perfil × ação × módulo × contexto no backend — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: autorização granular, auditável e multiorganização.
+Negativas: exige modelagem cuidadosa e testes de autorização.
+Técnicas: tabelas perfil/permissao/usuario_perfil; middleware de
+autorização no backend; endpoints de consulta de permissões.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 7, 11.2, 11.4, 11.5.
+• ADR-0003 (risco compartilhado depende desta matriz).
