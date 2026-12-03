@@ -1,1 +1,126 @@
-<p>login works!</p>
+
+<div class="pagina-login">
+
+  
+    <!-- Painel de acesso -->
+    <div class="painel-login">
+  
+      <div class="formulario-login">
+  
+        <div class="cabecalho-login">
+          <h2>Bem-vindo!</h2>
+          <p>Entre com seus dados para acessar o sistema.</p>
+        </div>
+  
+        <form #formLogin="ngForm" (ngSubmit)="entrar()">
+  
+          <!-- E-mail -->
+          <div class="campo">
+  
+            <label for="email">E-mail</label>
+  
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Digite seu e-mail"
+              [(ngModel)]="email"
+              required
+              email
+              #campoEmail="ngModel"
+            />
+  
+            @if (campoEmail.invalid && campoEmail.touched) {
+              <small class="erro">
+                Informe um e-mail válido.
+              </small>
+            }
+  
+          </div>
+  
+          <!-- Senha -->
+          <div class="campo">
+  
+            <label for="senha">Senha</label>
+  
+            <div class="campo-senha">
+  
+              <input
+                [type]="mostrarSenha ? 'text' : 'password'"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                [(ngModel)]="senha"
+                required
+                minlength="8"
+                #campoSenha="ngModel"
+              />
+  
+              <button
+                type="button"
+                class="botao-visualizar"
+                (click)="mostrarSenha = !mostrarSenha"
+              >
+                {{ mostrarSenha ? 'Ocultar' : 'Mostrar' }}
+              </button>
+  
+            </div>
+  
+            @if (campoSenha.touched && campoSenha.errors?.['required']) {
+              <small class="erro">
+                Informe sua senha.
+              </small>
+            }
+  
+            @if (campoSenha.touched && campoSenha.errors?.['minlength']) {
+              <small class="erro">
+                A senha deve possuir no mínimo 8 caracteres.
+              </small>
+            }
+  
+          </div>
+  
+          <!-- Recuperação de senha -->
+          <div class="recuperar-senha">
+            <a href="#" (click)="$event.preventDefault()">
+              Esqueci minha senha
+            </a>
+          </div>
+  
+          <!-- Botão de acesso -->
+            <button
+                type="submit"
+                class="botao-entrar"
+                [disabled]="formLogin.invalid || carregando"
+                >
+                {{ carregando ? 'Entrando...' : 'Entrar' }}
+            </button>
+  
+          @if (mensagem) {
+            <p class="mensagem">
+              {{ mensagem }}
+            </p>
+          }
+  
+        </form>
+  
+        <div class="aviso-acesso">
+          <p>
+            Ainda não possui acesso?
+          </p>
+  
+          <span>
+            Entre em contato com o administrador da sua organização.
+          </span>
+        </div>
+  
+      </div>
+  
+      <footer class="rodape-login">
+        © 2026 Central SST. Todos os direitos reservados.
+      </footer>
+  
+    </div>
+  
+</div>
+  
