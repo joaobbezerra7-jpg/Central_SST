@@ -24,4 +24,4 @@ contexto, alternativas consideradas, decisão tomada e consequências.
 | ... | ... | ... |
 
 > **Nota:** o índice completo será mantido no arquivo
-> `docs/adr/INDICE.md`.
+
