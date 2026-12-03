@@ -8,80 +8,95 @@
     box-sizing: border-box;
   }
   
+  /* PÁGINA DE LOGIN */
+  
   .pagina-login {
-    display: flex;
+    position: relative;
     min-height: 100vh;
-    background-color: var(--cor-branca);
-  }
+    padding: 40px 20px 20px;
   
-  .logo {
     display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  
-  .logo-icone {
-    width: 42px;
-    height: 42px;
-    border: 2px solid var(--cor-branca);
-    border-radius: 10px;
-    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
+  
+    background-color: var(--cor-fundo);
+    overflow: hidden;
   }
   
-  .logo h1 {
-    font-size: 25px;
-    margin: 0;
+  /* IMAGEM DE FUNDO */
+  
+  .pagina-login::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background-image: url('/images/login-seguranca.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  
+    opacity: 0.35;
+    z-index: 0;
   }
   
-  .apresentacao-texto {
-    max-width: 470px;
-  }
+  /* CAMADA AZUL */
   
-  .apresentacao-texto h2 {
-    font-size: 38px;
-    line-height: 1.3;
-    margin-bottom: 20px;
-  }
+  .pagina-login::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   
-  .apresentacao-texto p {
-    color: var(--cor-secundaria);
-    font-size: 16px;
-    line-height: 1.8;
-  }
-  
-  .rodape-apresentacao {
-    font-size: 12px;
-    color: var(--cor-azul-claro);
+    background-color: rgba(18, 59, 101, 0.20);
+    z-index: 0;
   }
   
   /* PAINEL DE LOGIN */
   
   .painel-login {
-    flex: 1;
-    padding: 35px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
     position: relative;
+    z-index: 1;
+  
+    width: 100%;
+    max-width: 440px;
+    padding: 23px;
+  
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+  
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
   }
   
-  .formulario-login {
-    width: 100%;
-    max-width: 420px;
+  /* LOGO */
+  
+  .logo-login {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
+  
+  .logo-icone {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+  }
+  
+  .logo-login h1 {
+    margin: 0;
+  }
+  
+  /* CABEÇALHO */
   
   .cabecalho-login {
-    margin-bottom: 35px;
+    margin-bottom: 30px;
   }
   
   .cabecalho-login h2 {
-    font-size: 30px;
-    margin: 0 0 10px;
     color: var(--cor-preta);
+    font-size: 25px;
+    margin-bottom: 8px;
   }
   
   .cabecalho-login p {
@@ -94,21 +109,23 @@
   .campo {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     margin-bottom: 22px;
   }
   
   .campo label {
+    color: var(--cor-preta);
     font-size: 14px;
     font-weight: 600;
   }
   
   .campo input {
     width: 100%;
-    height: 48px;
-    padding: 0 14px;
+    padding: 13px 14px;
+  
     border: 1px solid var(--cor-borda);
     border-radius: 7px;
+  
     outline: none;
     font-size: 14px;
     color: var(--cor-preta);
@@ -117,30 +134,24 @@
   
   .campo input:focus {
     border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(18, 59, 101, 0.10);
   }
   
   .campo input::placeholder {
     color: var(--cor-texto-secundario);
   }
   
+  /* SENHA */
+  
   .campo-senha {
     display: flex;
     align-items: center;
-    border: 1px solid var(--cor-borda);
-    border-radius: 7px;
-    padding-right: 12px;
-  }
-  
-  .campo-senha:focus-within {
-    border-color: var(--cor-primaria);
+    gap: 8px;
   }
   
   .campo-senha input {
-    border: none;
-  }
-  
-  .campo-senha input:focus {
-    border-color: transparent;
+    flex: 1;
+    min-width: 0;
   }
   
   .botao-visualizar {
@@ -148,8 +159,10 @@
     background: none;
     color: var(--cor-primaria);
     cursor: pointer;
-    font-size: 12px;
+    font-size: 13px;
   }
+  
+  /* ERROS */
   
   .erro {
     color: #C0392B;
@@ -160,112 +173,116 @@
   
   .recuperar-senha {
     display: flex;
-    justify-content: flex-end;
-    margin-bottom: 25px;
+    margin-top: -8px;
+    margin-bottom: 24px;
   }
   
   .recuperar-senha a {
     color: var(--cor-primaria);
-    text-decoration: none;
     font-size: 13px;
+    text-decoration: none;
   }
   
   /* BOTÃO ENTRAR */
   
   .botao-entrar {
     width: 100%;
-    height: 48px;
+    padding: 14px;
+  
     background-color: var(--cor-primaria);
     color: var(--cor-branca);
+  
     border: none;
     border-radius: 7px;
+  
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+  
+    transition: background-color 0.2s;
   }
   
   .botao-entrar:hover:not(:disabled) {
-    opacity: 0.9;
+    background-color: #0D2D4D;
   }
   
   .botao-entrar:disabled {
-    opacity: 0.55;
+    opacity: 0.6;
     cursor: not-allowed;
   }
   
+  /* MENSAGENS */
+  
   .mensagem {
+    margin-top: 15px;
     color: var(--cor-primaria);
     font-size: 13px;
-    margin-top: 15px;
     text-align: center;
   }
   
   /* AVISO DE ACESSO */
   
   .aviso-acesso {
-    border-top: 1px solid var(--cor-borda);
-    margin-top: 30px;
-    padding-top: 25px;
+    margin-top: 28px;
+    padding: 15px;
+  
+    background-color: var(--cor-secundaria);
+    border-radius: 8px;
     text-align: center;
   }
   
   .aviso-acesso p {
+    color: var(--cor-primaria);
     font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 8px;
+    font-weight: 600;
+    margin-bottom: 5px;
   }
   
   .aviso-acesso span {
-    font-size: 12px;
     color: var(--cor-texto-secundario);
-    line-height: 1.6;
+    font-size: 12px;
+    line-height: 1.5;
   }
   
   /* RODAPÉ */
   
   .rodape-login {
-    position: absolute;
-    bottom: 20px;
-    color: var(--cor-texto-secundario);
-    font-size: 11px;
+    position: relative;
+    z-index: 1;
+  
+    margin-top: 25px;
+  
+    color: var(--cor-preta);
+    font-size: 12px;
     text-align: center;
   }
   
   /* RESPONSIVIDADE */
   
-  @media (max-width: 800px) {
-    .painel-apresentacao {
-      width: 40%;
-      padding: 30px;
-    }
-  
-    .apresentacao-texto h2 {
-      font-size: 28px;
-    }
-  }
-  
   @media (max-width: 600px) {
     .pagina-login {
-      flex-direction: column;
-    }
-  
-    .painel-apresentacao {
-      width: 100%;
-      min-height: 200px;
-      padding: 25px;
-    }
-  
-    .apresentacao-texto {
-      display: none;
+      padding: 25px 16px;
     }
   
     .painel-login {
-      padding: 35px 22px 65px;
+      padding: 28px 22px;
+    }
+  
+    .logo-login {
+      margin-bottom: 28px;
+    }
+  
+    .logo-login h1 {
+      font-size: 24px;
+    }
+  
+    .cabecalho-login h2 {
+      font-size: 22px;
     }
   
     .rodape-login {
-      bottom: 15px;
+      font-size: 11px;
+      line-height: 1.5;
     }
 }
   

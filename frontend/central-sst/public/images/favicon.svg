@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Escudo com chave inglesa</title>
+  <desc id="desc">Ícone azul de proteção e manutenção.</desc>
+  <defs>
+    <linearGradient id="shieldBlue" x1="10%" y1="15%" x2="90%" y2="85%">
+      <stop offset="0%" stop-color="#123d78"/>
+      <stop offset="58%" stop-color="#126d9d"/>
+      <stop offset="100%" stop-color="#1592b4"/>
+    </linearGradient>
+    <linearGradient id="toolBlue" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12396f"/>
+      <stop offset="100%" stop-color="#157fa8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Escudo externo -->
+  <path fill="url(#shieldBlue)" d="M256 48 C312 87 363 105 421 111 L422 203 C422 326 371 405 256 462 C141 405 90 326 90 203 L91 111 C149 105 200 87 256 48 Z"/>
+  <!-- Faixa clara do escudo -->
+  <path fill="#f8fafb" fill-rule="evenodd" d="M256 82 C310 118 354 132 395 137 L396 204 C396 307 354 373 256 425 C158 373 116 307 116 204 L117 137 C158 132 202 118 256 82 Z M256 110 C210 139 166 153 143 157 L142 205 C142 288 174 343 256 390 C338 343 370 288 370 205 L369 157 C346 153 302 139 256 110 Z"/>
+  <!-- Interior do escudo -->
+  <path fill="url(#shieldBlue)" d="M256 110 C302 139 346 153 369 157 L370 205 C370 288 338 343 256 390 C174 343 142 288 142 205 L143 157 C166 153 210 139 256 110 Z"/>
+
+  <!-- Chave inglesa: contorno claro e corpo azul -->
+  <path d="M132 405 L262 275 C247 248 252 218 273 196 C295 173 327 169 352 180 L315 217 L322 251 L356 258 L393 221 C402 250 392 281 369 301 C346 321 316 324 290 310 L160 440" fill="none" stroke="#f8fafb" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 405 L262 275 C247 248 252 218 273 196 C295 173 327 169 352 180 L315 217 L322 251 L356 258 L393 221 C402 250 392 281 369 301 C346 321 316 324 290 310 L160 440" fill="none" stroke="url(#toolBlue)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="405" r="31" fill="#f8fafb"/>
+  <circle cx="132" cy="405" r="17" fill="url(#toolBlue)"/>
+</svg>
