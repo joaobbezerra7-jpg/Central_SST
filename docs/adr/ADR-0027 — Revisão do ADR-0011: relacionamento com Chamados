@@ -1,0 +1,57 @@
+ADR-0027 — Revisão do ADR-0011: relacionamento com Chamados
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Substitui: ADR-0011 (Modelo de relacionamento entre registros)
+Relacionado: ADR-0015 (chamado), ADR-0021 (relação)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O ADR-0011 definiu o modelo genérico de relacionamento, mas não
+incluiu os tipos do novo fluxo (chamado → ocorrência → risco).
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adicionar novos tipos ao modelo genérico:
+
+NOVOS TIPOS:
+• chamado_origina_ocorrencia (Chamado → Ocorrência)
+• ocorrencia_origina_risco (Ocorrência → Risco)
+• chamado_relacionado_chamado (Chamado → Chamado — duplicidade)
+• risco_manual (Risco sem origem)
+
+MANTIDOS (do ADR-0011):
+• ocorrencia_origina_risco
+• inspecao_origina_risco
+• ocorrencia_relacionada_inspecao
+• risco_relacionado_risco
+• ocorrencia_vinculada_risco
+
+REGRAS (mantidas do ADR-0011):
+• Modelo genérico (tabela relacionamento)
+• Sem FK para origem/destino
+• Validação de tipo por par no backend
+• Revogar não apaga
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Manter ADR-0011 sem novos tipos — descartado: incompleto.
+• Substituir ADR-0011 por este — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: cobertura completa do fluxo.
+Negativas: mais tipos a validar.
+Técnicas: enum de tipo_relacionamento expandido; validação no
+backend.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0011 (substituído).
+• ADR-0015, ADR-0021.
