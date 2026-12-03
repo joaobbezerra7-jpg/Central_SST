@@ -41,6 +41,10 @@ export interface Chamado {
   data_abertura: string;
   evidencia?: string | null;
   comentarios?: string | null;
+  data_avaliacao?: string | null;
+  data_resolucao?: string | null;
+  decisao?: 'AnaliseRemota' | 'InspecaoFisica' | null;
+  justificativa_avaliacao?: string | null;
 }
 
 // Dados para abrir um chamado
