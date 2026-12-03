@@ -1,0 +1,64 @@
+ADR-0002 — Critérios de Controlado, Encerrado e Inativado
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seção 9.3
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial define 8 estados e alerta que "um risco
+controlado não será considerado necessariamente eliminado" (9.3),
+mas delega os critérios técnicos à especificação. Sem critério
+objetivo, os estados ficam ambíguos e a auditoria perde valor.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Definir critérios objetivos de entrada:
+
+CONTROLADO: medidas implementadas + eficácia verificada + risco
+residual aceito + atividade permanece.
+Pré-condições: medidas obrigatórias concluídas; verificação de
+eficácia registrada (adequada ou parcialmente adequada com
+justificativa); reavaliação programada.
+
+ENCERRADO: perigo eliminado definitivamente OU atividade extinta.
+Pré-condições: justificativa obrigatória; nenhuma medida pendente;
+confirmação de ausência de exposição.
+
+INATIVADO: risco suspenso temporariamente (setor parado,
+atividade suspensa).
+Pré-condições: justificativa obrigatória; medidas podem estar
+pendentes.
+
+REGRAS:
+• Controlado ≠ eliminado (alerta exibido na UI e relatórios).
+• Encerrado exige justificativa de eliminação/extinção — não é
+"arquivar".
+• Inativado preserva pendências e permite reativação.
+• Transições T6, T13, T14, T12 validadas no backend.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Deixar critério a cargo do profissional caso a caso — descartado:
+inconsistência e dificuldade de auditoria.
+
+Critério único "arquivar" para os três — descartado: viola 9.3.
+
+Critérios objetivos por estado — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: estados coerentes, auditoria forte, UI clara.
+Negativas: exige validação de pré-condições no backend.
+Técnicas: validações em T6, T12, T13, T14.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seção 9.3.
