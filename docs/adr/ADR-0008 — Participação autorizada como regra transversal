@@ -1,0 +1,60 @@
+ADR-0008 — Participação autorizada como regra transversal
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 7.2, 9.1 e 11.4
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+A seção 7.2 lista "participantes autorizados de investigações e
+atividades" como usuários. A seção 9.1 define que a inclusão de
+colaboradores em investigações depende da aprovação do responsável
+principal. Mas essa regra só está explícita no Módulo de
+Ocorrências. Inspeções, Riscos e Encaminhamentos também têm
+participação (ex.: colaborador em inspeção, organização
+participante em risco compartilhado), sem regra geral.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Definir "participação autorizada" como regra TRANSVERSAL:
+• Todo registro pode ter participantes além do responsável.
+• A inclusão de participante depende de aprovação do responsável
+principal do registro (ou de gestor/admin, quando não houver
+responsável definido).
+• Participante tem permissões limitadas ao escopo da participação
+(ex.: adicionar evidências, responder solicitações, executar
+atividades atribuídas), sem assumir automaticamente a
+responsabilidade pelas conclusões técnicas.
+• A participação é registrada em auditoria (quem incluiu, quando,
+com qual escopo).
+
+ESTRUTURA DE DADOS (conceitual):
+participacao (id, registro_tipo, registro_id, usuario_id,
+papel, escopo, aprovado_por, data_aprovacao,
+situacao)
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Participação só em ocorrências — descartado: inconsistente com
+os demais módulos.
+• Participação livre sem aprovação — descartado: viola 9.1 e
+compromete segurança.
+• Participação transversal com aprovação do responsável — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: consistência entre módulos, rastreabilidade, segurança.
+Negativas: exige modelo genérico de participação (não acoplado a
+um módulo).
+Técnicas: tabela participacao genérica; integração com ADR-0007
+(permissões) e ADR-0003 (risco compartilhado).
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 7.2, 9.1, 11.4.
