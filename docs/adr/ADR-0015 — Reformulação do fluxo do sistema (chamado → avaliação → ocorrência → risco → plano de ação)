@@ -1,0 +1,115 @@
+ADR-0015 — Reformulação do fluxo do sistema
+
+Status: Aceito
+Data: 29/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 8.1, 9.1, 9.2, 9.3
+Relacionado: ADR-0001 (máquina de estados do risco), ADR-0014 (tela de risco)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+Após avaliação de dois professores e discussões com a equipe,
+identificou-se que o fluxo original do Documento Oficial (origem
+→ encaminhamento → risco → medida) não tinha um ponto de entrada
+claro para o trabalhador. O trabalhador comunicava ocorrência
+diretamente, mas não havia um canal formal para solicitar
+inspeção de algo que ele percebe no dia a dia.
+
+A reformulação propõe um fluxo mais natural:
+Trabalhador → Chamado → Avaliação do profissional SST →
+Inspeção (física ou remota) → Ocorrência → Risco → Plano de ação.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar o novo fluxo do sistema:
+
+CHAMADO
+• Trabalhador (ou usuário autorizado) registra algo que deve
+ser inspecionado.
+• Definições: momento (urgente) ou protocolo (programado ou
+não programado).
+• O profissional SST pode ou não fazer a inspeção.
+
+AVALIAÇÃO DO CHAMADO
+• Profissional SST analisa o chamado.
+• Decisão: resolução online (sem ir ao local) ou inspeção
+física (ir ao local).
+• Se online: registra a resolução e pode criar ocorrência/risco.
+• Se inspeção: chamado vai para "Aguardando inspeção".
+
+INSPEÇÃO FÍSICA (se aplicável)
+• Profissional vai ao local, inspeciona e registra achados.
+• Chamado vai para "Em inspeção" → "Concluída".
+
+OCORRÊNCIA
+• Resultado da avaliação (online ou física) é registrado como
+ocorrência, se o profissional julgar relevante.
+• Tipos: acidente, incidente, quase acidente, condição
+insegura, ato inseguro.
+• Vínculo com o chamado de origem.
+
+RISCO
+• Criado a partir da ocorrência (ou manualmente pelo
+profissional SST — ver ADR-0016).
+• Ciclo de vida do ADR-0001 (8 estados, 15 transições).
+
+PLANO DE AÇÃO (MEDIDA DE TRATAMENTO)
+• Criado para cada risco.
+• Acompanhado pelo profissional SST.
+• Verificação de eficácia.
+• Move o risco de "Em tratamento" para "Controlado" (T6).
+
+MUDANÇAS EM RELAÇÃO AO DOCUMENTO OFICIAL:
+• O chamado é o novo ponto de entrada (não a ocorrência).
+• A inspeção é parte do fluxo do chamado (não é módulo separado).
+• A ocorrência nasce do chamado (não é ponto de entrada).
+• O risco nasce da ocorrência (ou manual).
+• O plano de ação é do risco (medida de tratamento).
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Manter o fluxo original (ocorrência como ponto de entrada) —
+descartado: não havia canal claro para o trabalhador solicitar
+inspeção.
+
+Fluxo com chamado e inspeção como módulos separados — descartado:
+a inspeção é uma ação do chamado, não um módulo independente.
+
+Fluxo com chamado → ocorrência → risco → plano de ação — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas:
+• Ponto de entrada claro para o trabalhador.
+• Triagem pelo profissional SST (evita ocorrências
+desnecessárias).
+• Inspeção física só quando necessário (reduz deslocamento).
+• Rastreabilidade: chamado → ocorrência → risco → plano de ação.
+• Alinhamento com a prática de SST (trabalhador reporta, SESMT
+avalia).
+
+Negativas / custos:
+• Mais um módulo (Chamados).
+• Mais telas (Chamados, Gestão, Avaliação).
+• Mais endpoints no backend.
+• Mais tabelas no banco.
+• Impacto no cronograma (Sprint 4 pode estourar).
+
+Técnicas:
+• Nova tabela: chamado, chamado_evidencia, chamado_avaliacao.
+• Ocorrência com FK para chamado.
+• Risco com FK para ocorrência (ou manual).
+• Nova máquina de estados do chamado (ADR a definir).
+• Novo fluxo de avaliação (ADR a definir).
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 8.1, 9.1, 9.2, 9.3.
+• ADR-0001 (máquina de estados do risco).
+• ADR-0014 (tela dedicada para criação de risco).
