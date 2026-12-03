@@ -1,0 +1,69 @@
+ADR-0022 — Plano de ação e verificação de eficácia
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Relacionado: ADR-0002 (critérios de risco)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O plano de ação (medida de tratamento) é do risco (ADR-0015),
+mas seu ciclo de vida e verificação não foram definidos.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar 5 estados para a medida:
+
+ESTADOS:
+• Pendente: criada, aguardando início
+• EmAndamento: em execução
+• Concluida: concluída, aguardando verificação
+• Verificada: concluída e eficácia verificada
+• Cancelada: cancelada (com justificativa)
+
+Execução
+
+M1: Pendente → EmAndamento (Responsável | Sem justificativa)
+
+M2: EmAndamento → Concluida (Responsável | Sem justificativa)
+
+Validação
+
+M3: Concluida → Verificada (Prof. SST | Sem justificativa)
+
+Cancelamento
+
+M4: Pendente / EmAndamento / Concluida → Cancelada (Prof. SST | Com justificativa)
+
+VERIFICAÇÃO DE EFICÁCIA:
+• Quem: profissional SST autorizado
+• Quando: após a medida ser concluída
+• Critério: adequada, parcialmente adequada, inadequada
+• A plataforma não recalcula a classificação do risco
+
+ACOMPANHAMENTO:
+• Medidas pendentes continuam sendo acompanhadas após o
+encerramento da ocorrência/investigação (9.1)
+• Risco vai para Controlado (T6) quando todas as medidas
+obrigatórias estiverem Verificadas
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Sem ciclo de vida — descartado: não acompanhável.
+• 5 estados — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: acompanhamento claro, verificação rastreável.
+Negativas: complexidade.
+Técnicas: tabela medida_controle + verificacao_eficacia.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0002, ADR-0015.
+• Documento Oficial, seções 9.1, 9.3.
