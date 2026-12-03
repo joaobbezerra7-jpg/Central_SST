@@ -1,0 +1,88 @@
+ADR-0009 — Indicadores mínimos do MVP (Ocorrências e Inspeções)
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 8.1, 9.1, 9.2 e 9.4
+Relacionado: ADR-0005 (indicadores de Riscos)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O ADR-0005 fechou 8 indicadores para o Módulo de Riscos. Mas o
+Módulo de Indicadores (9.4) consome dados dos quatro módulos, e
+as seções 8.1 ("indicadores básicos"), 9.1 e 9.2 não fecharam
+listas mínimas para Ocorrências e Inspeções. Sem isso, o escopo
+do Módulo 4 fica aberto.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Fechar os indicadores mínimos do MVP para Ocorrências e Inspeções.
+
+OCORRÊNCIAS (8 indicadores):
+
+Ocorrências por tipo (acidente, incidente, quase acidente,
+condição insegura, ato inseguro).
+
+Ocorrências por gravidade real.
+
+Ocorrências por gravidade potencial.
+
+Ocorrências por situação (comunicada, em triagem, em
+investigação, encerrada, reaberta).
+
+Investigações em andamento / atrasadas.
+
+Planos de ação pendentes / atrasados.
+
+Tempo médio de investigação (comunicação → encerramento).
+
+Ocorrências por organização/unidade/categoria.
+
+INSPEÇÕES (8 indicadores — já listados em 9.2):
+
+Total de inspeções.
+
+Inspeções programadas.
+
+Inspeções pendentes.
+
+Inspeções atrasadas.
+
+Percentual de conclusão.
+
+Quantidade de não conformidades.
+
+Distribuição por gravidade.
+
+Distribuição por unidade, organização e categoria.
+
+REGRAS:
+• Apenas indicadores operacionais e de desempenho (9.4).
+• Atualização após operações relevantes (não tempo real).
+• Nenhum indicador cria encaminhamento automático (9.4) — desvio
+gera sugestão ao gestor, que decide.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Deixar listas abertas — descartado: escopo indefinido.
+• Usar só os indicadores de 9.2 para inspeções e criar do zero
+para ocorrências — ADOTADO (9.2 já lista os de inspeções).
+• Lista extensa — descartado: inviável no MVP.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: escopo do Módulo 4 fechado para 3 dos 4 módulos
+(Riscos no ADR-0005; Ocorrências e Inspeções aqui).
+Negativas: pode faltar indicador específico — evolução futura.
+Técnicas: 16 consultas de agregação adicionais; índices para
+filtros; endpoints no backend; dashboards no frontend.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 8.1, 9.1, 9.2, 9.4.
+• ADR-0005.
