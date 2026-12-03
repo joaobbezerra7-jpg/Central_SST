@@ -1,0 +1,62 @@
+ADR-0012 — Notificações internas (in-app) no MVP
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 8.1 e 12.1
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+A seção 8.1 lista "notificações internas" como capacidade do MVP.
+A seção 12.1 lista os eventos que geram notificação e afirma que
+"personalização avançada e notificações externas ficam para versões
+futuras". Faltava definir o CANAL no MVP (in-app apenas, ou também
+e-mail).
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+No MVP, notificações serão APENAS IN-APP (dentro da plataforma).
+
+• Central de notificações no frontend.
+• Backend gera notificação nos eventos de 12.1.
+• Sem envio de e-mail, SMS ou push no MVP.
+• Notificações externas ficam para evolução (coerente com 12.1).
+
+EVENTOS QUE GERAM NOTIFICAÇÃO (12.1):
+• Nova ocorrência encaminhada.
+• Atribuição de responsabilidade.
+• Inclusão em investigação.
+• Nova solicitação.
+• Prazo próximo ou vencido.
+• Comentário ou resposta relevante.
+• Alteração de responsável.
+• Atualização importante.
+• Encaminhamento recebido.
+
+ESTRUTURA DE DADOS (conceitual):
+notificacao (id, usuario_id, tipo, titulo, mensagem,
+registro_tipo, registro_id, lida, data_criacao,
+data_leitura)
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• In-app + e-mail no MVP — descartado: aumenta escopo e
+infraestrutura (SMTP, templates, deliverability).
+• Só e-mail — descartado: não é "interno".
+• In-app apenas — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: escopo controlado, sem infraestrutura externa.
+Negativas: usuário precisa estar logado para ver notificação.
+Técnicas: tabela notificacao; endpoint de listagem; polling ou
+SignalR (avaliar no backend).
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 8.1, 12.1.
