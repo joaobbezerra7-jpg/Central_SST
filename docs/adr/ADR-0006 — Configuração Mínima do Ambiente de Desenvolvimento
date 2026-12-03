@@ -1,0 +1,38 @@
+ADR-0006 — Configuração Mínima do Ambiente de Desenvolvimento
+
+Status: Aceito
+Contexto: O projeto exige a execução simultânea de quatro serviços locais (Angular, C#, MySQL e Python). A equipe conta com 5 desenvolvedores e tem um prazo de 3 meses para entregar o MVP.
+
+A Decisão
+
+Padronizar o ambiente de desenvolvimento local com as seguintes especificações de hardware e software:
+
+Sistema Operacional: Windows 10 ou 11 (64-bit) — escolhido pela familiaridade da equipe e suporte nativo ao Visual Studio 2022.
+
+Processador (CPU): Mínimo de 4 núcleos (recomendado: 6 a 8 núcleos).
+
+Memória (RAM): Mínimo de 8 GB (recomendado: 16 GB em dual-channel).
+
+Armazenamento: Mínimo de 100 GB livres (SSD recomendado).
+
+Alternativas Descartadas
+
+Ambiente em nuvem desde o início: Descartado pelo alto custo financeiro e pela complexidade de configuração inicial frente ao prazo curto de 3 meses.
+
+Uso de containers (Docker): Descartado por estar explicitamente fora do escopo do MVP (conforme seção §14.5 da documentação do Central SST).
+
+Impactos e Consequências
+
+O que ganhamos: Setup rápido e simples, total controle local e custo zero com infraestrutura em nuvem.
+
+O que perdemos: Escalabilidade imediata e facilidade de acesso remoto (os testes integrados ficam restritos à máquina local ou à rede interna).
+
+Ponto de atenção (Risco de gargalo): Com o mínimo de 8 GB de RAM, rodar toda a stack simultaneamente consumirá quase toda a memória disponível, podendo gerar lentidão. Sempre que possível, deve-se priorizar máquinas com 16 GB.
+
+Gatilhos para Revisão
+
+Esta decisão deverá ser reavaliada caso ocorra um dos seguintes cenários:
+
+O MVP evoluir com novos módulos ou maior volume de dados, exigindo um servidor dedicado ou ambiente de deploy.
+
+A equipe relatar lentidão recorrente durante o desenvolvimento, indicando insuficiência de memória RAM.
