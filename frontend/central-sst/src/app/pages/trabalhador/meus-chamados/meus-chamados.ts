@@ -9,11 +9,12 @@ import {
 } from '../../../core/services/chamados';
 
 import { AbrirChamado } from '../../../shared/components/abrir-chamado/abrir-chamado';
+import { DetalheChamado } from '../../../shared/components/detalhe-chamado/detalhe-chamado';
 
 @Component({
   selector: 'app-meus-chamados',
   standalone: true,
-  imports: [CommonModule, FormsModule, AbrirChamado],
+  imports: [CommonModule, FormsModule, AbrirChamado, DetalheChamado],
   templateUrl: './meus-chamados.html',
   styleUrl: './meus-chamados.css'
 })
@@ -30,6 +31,8 @@ export class MeusChamados implements OnInit {
   dataFim = '';
 
   mostrarFormulario = false;
+
+  chamadoSelecionadoId: number | null = null;
 
   ngOnInit(): void {
     this.listarChamados();
@@ -78,8 +81,11 @@ export class MeusChamados implements OnInit {
   }
 
   abrirDetalhes(chamado: Chamado): void {
-    // Vamos implementar o drawer de detalhes posteriormente.
-    console.log('Chamado selecionado:', chamado);
+    this.chamadoSelecionadoId = chamado.id;
+  }
+  
+  fecharDetalhes(): void {
+    this.chamadoSelecionadoId = null;
   }
 
   obterNomeSituacao(situacao: SituacaoChamado): string {
