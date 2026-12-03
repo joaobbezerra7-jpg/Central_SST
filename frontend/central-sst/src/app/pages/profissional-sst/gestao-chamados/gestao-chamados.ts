@@ -1,9 +1,131 @@
-import { Component } from '@angular/core';
+
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import {
+  ChamadosService,
+  Chamado,
+  SituacaoChamado,
+  UrgenciaChamado
+} from '../../../core/services/chamados';
+
+import { DetalheChamado } from '../../../shared/components/detalhe-chamado/detalhe-chamado';
+import { AvaliarChamado } from '../../../shared/components/avaliar-chamado/avaliar-chamado';
 
 @Component({
-  imports: [],
   selector: 'app-gestao-chamados',
-  styleUrl: './gestao-chamados.css',
+  standalone: true,
+  imports: [CommonModule, FormsModule, DetalheChamado, AvaliarChamado],
   templateUrl: './gestao-chamados.html',
+  styleUrl: './gestao-chamados.css'
 })
-export class GestaoChamados {}
+export class GestaoChamados implements OnInit {
+
+  private chamadosService = inject(ChamadosService);
+
+  chamados: Chamado[] = [];
+
+  carregando = false;
+  erro = '';
+
+  situacaoSelecionada: SituacaoChamado | '' = '';
+  urgenciaSelecionada: UrgenciaChamado | '' = '';
+
+  dataInicio = '';
+  dataFim = '';
+
+  ngOnInit(): void {
+    this.listarChamados();
+  }
+
+  listarChamados(): void {
+
+    this.carregando = true;
+    this.erro = '';
+
+    this.chamadosService.listar({
+      situacao_atual: this.situacaoSelecionada || undefined,
+      urgencia: this.urgenciaSelecionada || undefined,
+      data_inicio: this.dataInicio || undefined,
+      data_fim: this.dataFim || undefined
+    }).subscribe({
+
+      next: (resposta) => {
+        this.chamados = resposta.itens;
+        this.carregando = false;
+      },
+
+      error: (erro) => {
+        console.error('Erro ao buscar chamados:', erro);
+
+        this.erro = 'Não foi possível carregar os chamados.';
+        this.carregando = false;
+      }
+
+    });
+  }
+
+  limparFiltros(): void {
+
+    this.situacaoSelecionada = '';
+    this.urgenciaSelecionada = '';
+
+    this.dataInicio = '';
+    this.dataFim = '';
+
+    this.listarChamados();
+  }
+
+  obterNomeSituacao(situacao: SituacaoChamado): string {
+
+    const nomes: Record<SituacaoChamado, string> = {
+      Aberto: 'Aberto',
+      EmAvaliacao: 'Em avaliação',
+      AguardandoInspecao: 'Aguardando inspeção',
+      EmInspecao: 'Em inspeção',
+      Resolvido: 'Resolvido',
+      ConvertidoEmOcorrencia: 'Convertido em ocorrência',
+      Cancelado: 'Cancelado'
+    };
+
+    return nomes[situacao];
+  }
+
+  obterNomeTipo(tipo: string): string {
+
+    const nomes: Record<string, string> = {
+      Momento: 'Momento',
+      Protocolo_Programado: 'Protocolo programado',
+      Protocolo_Nao_Programado: 'Protocolo não programado'
+    };
+
+    return nomes[tipo] ?? tipo;
+  }
+
+  abrirDetalhes(chamado: Chamado): void {
+    this.chamadoSelecionadoId = chamado.id;
+  }
+
+  chamadoSelecionadoId: number | null = null;
+
+  fecharDetalhes(): void {
+    this.chamadoSelecionadoId = null;
+  }
+
+  avaliarChamado(chamado: Chamado): void {
+    this.chamadoParaAvaliar = chamado;
+  }
+
+  chamadoParaAvaliar: Chamado | null = null;
+
+  fecharAvaliacao(): void {
+    this.chamadoParaAvaliar = null;
+  }
+
+  atualizarAposAvaliacao(): void {
+    this.chamadoParaAvaliar = null;
+    this.listarChamados();
+  }
+
+}
