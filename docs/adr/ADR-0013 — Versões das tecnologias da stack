@@ -1,0 +1,116 @@
+ADR-0013 — Versões das tecnologias da stack
+
+Status: Aceito
+Data: 23/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seção 14.2
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial define a stack tecnológica (seção 14.2), mas
+delega explicitamente a definição das versões exatas à Sprint 2:
+
+"As versões específicas dos pacotes e ferramentas deverão passar
+por validação de compatibilidade no ambiente de desenvolvimento
+antes de serem fixadas no repositório."
+
+Sem versões fixadas, o time não consegue:
+• Criar o global.json (.NET)
+• Criar o package.json (Angular/Node/TypeScript)
+• Criar o requirements.txt (Python/FastAPI)
+• Garantir compatibilidade entre os serviços
+• Reproduzir o ambiente em outras máquinas
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar as seguintes versões para o MVP:
+
+BACKEND
+• .NET / C#: .NET 10 (LTS) — suporte até nov/2028
+• http://ASP.NET  Core: 10.0
+• Entity Framework Core: 10.0
+• MySql.EntityFrameworkCore: versão compatível com EF Core 10
+• xUnit: última estável
+
+FRONTEND
+• Angular: 22 (se estável no momento da validação) ou 21
+(Active Support até mai/2026; LTS até mai/2027)
+• Node.js: 26 (LTS) — suporte até abr/2029
+• TypeScript: versão oficialmente suportada pelo Angular escolhido
+• Angular Material: versão correspondente ao Angular escolhido
+
+BANCO DE DADOS
+• MySQL: 8.4 LTS (já definido no Documento Oficial)
+
+INTELIGÊNCIA ARTIFICIAL
+• Python: 3.12 (segurança até out/2028)
+• FastAPI: última estável (0.162.x ou superior)
+
+FERRAMENTAS
+• Git: última estável
+• GitHub: plataforma
+• Swagger/OpenAPI: versão compatível com http://ASP.NET  Core 10
+• Figma: plataforma
+
+──────────────────────────────
+VALIDAÇÃO OBRIGATÓRIA ANTES DE FIXAR
+──────────────────────────────
+Antes de fixar as versões no repositório, a equipe deve validar
+no ambiente de desenvolvimento:
+
+Angular + Node + TypeScript rodam juntos sem conflito
+
+ASP.NETCore 10 + EF Core 10 + MySql.EntityFrameworkCore
+conectam ao MySQL 8.4
+
+Python 3.12 + FastAPI rodam sem conflito
+
+Os 4 serviços rodam simultaneamente na máquina de referência
+(ADR-0006: 8 GB mínimo, 16 GB recomendado)
+
+Se a validação falhar, este ADR é substituído por um novo com as
+versões ajustadas.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Fixar versões sem validação prévia — descartado: risco de
+incompatibilidade descoberta tarde demais.
+
+Usar versões não-LTS (ex.: .NET STS, Angular sem suporte) —
+descartado: falta de suporte durante o MVP e após a entrega.
+
+Usar versões mais antigas (ex.: .NET 8, Angular 20) — descartado:
+suporte expira durante o projeto ou logo após.
+
+Versões LTS/recentes com validação obrigatória — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas:
+• Suporte de longo prazo durante todo o MVP e após a entrega.
+• Compatibilidade validada antes de fixar.
+• Ambiente reproduzível (global.json, package.json, requirements.txt).
+• Alinhamento com o Documento Oficial (14.2).
+
+Negativas / custos:
+• Necessidade de validação no ambiente (Sprint 2).
+• Atualizações de patch ao longo do projeto.
+• Possível necessidade de ajuste se alguma versão se mostrar
+incompatível.
+
+Técnicas:
+• global.json com .NET 10
+• package.json com Angular 21/22 + Node 26
+• requirements.txt com Python 3.12 + FastAPI
+• Documentação do setup no README
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seção 14.2.
+• ADR-0006 (Configuração Mínima do Ambiente de Desenvolvimento).
