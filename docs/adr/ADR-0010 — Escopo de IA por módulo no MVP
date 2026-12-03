@@ -1,0 +1,83 @@
+ADR-0010 — Escopo de IA por módulo no MVP
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 9.1, 9.2, 9.3, 9.4 e 13.2
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+A seção 13.2 define o escopo geral da IA no MVP (resumir, organizar,
+identificar lacunas, sinalizar inconsistências, apontar relações,
+elaborar relatórios assistidos, apresentar observações para revisão
+humana). Mas cada módulo tem menções específicas (9.1, 9.2, 9.3,
+9.4) que não foram consolidadas. Sem consolidação, a equipe de IA
+não sabe o que implementar por módulo.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Consolidar o escopo de IA por módulo no MVP:
+
+OCORRÊNCIAS (9.1):
+• Resumo fiel da ocorrência.
+• Identificação de informações faltantes (lacunas).
+• Fatores que merecem investigação.
+• Hipóteses claramente identificadas.
+• Perguntas para apoiar a investigação.
+• Alertas adicionais para avaliação profissional.
+• NÃO valida ocorrência, NÃO determina causa raiz, NÃO aprova
+gravidade, NÃO encerra investigação.
+
+INSPEÇÕES (9.2):
+• Organização e resumo dos registros.
+• Identificação de informações ausentes ou inconsistentes.
+• Elaboração de relatórios.
+• Observações para revisão.
+• NÃO analisa imagens/vídeos no MVP.
+
+RISCOS (9.3):
+• Organizar e resumir avaliações.
+• Identificar lacunas e inconsistências.
+• Apontar possíveis relações entre riscos, inspeções e ocorrências.
+• Elaborar observações para revisão.
+• Apoiar elaboração de relatórios.
+• NÃO aprova avaliações, NÃO altera classificação oficial, NÃO
+determina controles.
+
+INDICADORES (9.4):
+• Resumos.
+• Explicações em linguagem natural.
+• Identificação de padrões simples.
+• Possíveis relações entre módulos.
+• Relatórios assistidos.
+• NÃO faz perguntas livres complexas nem análises avançadas.
+
+REGRAS TRANSVERSAIS (13.3):
+• IA não substitui avaliações técnicas.
+• IA não aprova/valida registros.
+• IA não cria encaminhamentos automaticamente.
+• IA não é a única fonte para decisão de segurança.
+• Toda saída de IA é identificada como assistiva e sujeita a
+revisão humana.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• IA genérica sem escopo por módulo — descartado: ambíguo para
+implementação.
+• IA ampla no MVP — descartado: viola 13.3 e 19.1.
+• Escopo consolidado por módulo — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: escopo claro para a equipe de IA; limites explícitos.
+Negativas: exige prompts e formatos de saída por módulo.
+Técnicas: endpoints de IA por módulo; versionamento; auditoria.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 9.1, 9.2, 9.3, 9.4, 13.1–13.4.
