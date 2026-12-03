@@ -1,9 +1,98 @@
-import { Component } from '@angular/core';
+
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {
+  ChamadosService,
+  Chamado,
+  SituacaoChamado
+} from '../../../core/services/chamados';
+
+import { AbrirChamado } from '../../../shared/components/abrir-chamado/abrir-chamado';
 
 @Component({
-  imports: [],
   selector: 'app-meus-chamados',
-  styleUrl: './meus-chamados.css',
+  standalone: true,
+  imports: [CommonModule, FormsModule, AbrirChamado],
   templateUrl: './meus-chamados.html',
+  styleUrl: './meus-chamados.css'
 })
-export class MeusChamados {}
+export class MeusChamados implements OnInit {
+
+  private chamadosService = inject(ChamadosService);
+
+  chamados: Chamado[] = [];
+  carregando = false;
+  erro = '';
+
+  situacaoSelecionada: SituacaoChamado | '' = '';
+  dataInicio = '';
+  dataFim = '';
+
+  mostrarFormulario = false;
+
+  ngOnInit(): void {
+    this.listarChamados();
+  }
+
+  listarChamados(): void {
+    this.carregando = true;
+    this.erro = '';
+
+    this.chamadosService.listar({
+      situacao_atual: this.situacaoSelecionada || undefined,
+      data_inicio: this.dataInicio || undefined,
+      data_fim: this.dataFim || undefined
+    }).subscribe({
+      next: (resposta) => {
+        this.chamados = resposta.itens;
+        this.carregando = false;
+      },
+      error: (erro) => {
+        console.error('Erro ao buscar chamados:', erro);
+        this.erro = 'Não foi possível carregar seus chamados.';
+        this.carregando = false;
+      }
+    });
+  }
+
+  limparFiltros(): void {
+    this.situacaoSelecionada = '';
+    this.dataInicio = '';
+    this.dataFim = '';
+
+    this.listarChamados();
+  }
+
+  abrirFormulario(): void {
+    this.mostrarFormulario = true;
+  }
+
+  fecharFormulario(): void {
+    this.mostrarFormulario = false;
+  }
+  
+  atualizarChamados(): void {
+    this.mostrarFormulario = false;
+    this.listarChamados();
+  }
+
+  abrirDetalhes(chamado: Chamado): void {
+    // Vamos implementar o drawer de detalhes posteriormente.
+    console.log('Chamado selecionado:', chamado);
+  }
+
+  obterNomeSituacao(situacao: SituacaoChamado): string {
+    const nomes: Record<SituacaoChamado, string> = {
+      Aberto: 'Aberto',
+      EmAvaliacao: 'Em avaliação',
+      AguardandoInspecao: 'Aguardando inspeção',
+      EmInspecao: 'Em inspeção',
+      Resolvido: 'Resolvido',
+      ConvertidoEmOcorrencia: 'Convertido em ocorrência',
+      Cancelado: 'Cancelado'
+    };
+
+    return nomes[situacao];
+  }
+}
