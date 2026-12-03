@@ -1,0 +1,82 @@
+ADR-0018 — Máquina de estados do chamado
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Relacionado: ADR-0015 (reformulação do fluxo), ADR-0017 (permissões)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O chamado é o novo ponto de entrada do sistema (ADR-0015). O
+Documento Oficial não define seus estados. Sem máquina de estados,
+não é possível modelar o banco, os endpoints nem as telas.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar 7 estados e 10 transições para o chamado:
+
+ESTADOS:
+• Aberto: chamado criado, aguardando avaliação
+• EmAvaliacao: profissional SST analisando
+• AguardandoInspecao: profissional decidiu inspeção física
+• EmInspecao: inspeção em andamento
+• Resolvido: resolvido online ou após inspeção
+• ConvertidoEmOcorrencia: gerou ocorrência
+• Cancelado: cancelado (duplicado, improcedente)
+
+Abertura
+
+C1: (Novo) → Aberto (Trabalhador | Com justificativa)
+
+Fase de Avaliação
+
+C2: Aberto → EmAvaliacao (Prof. SST | Sem justificativa)
+
+C3: EmAvaliacao → AguardandoInspecao (Prof. SST | Justificativa: decisão)
+
+C4: EmAvaliacao → Resolvido (Prof. SST | Justificativa: resolução online)
+
+C8: EmAvaliacao → ConvertidoEmOcorrencia (Prof. SST | Justificativa: criar ocorrência)
+
+Fase de Inspeção
+
+C5: AguardandoInspecao → EmInspecao (Prof. SST | Sem justificativa)
+
+C6: EmInspecao → Resolvido (Prof. SST | Justificativa: resolução)
+
+C7: EmInspecao → ConvertidoEmOcorrencia (Prof. SST | Justificativa: criar ocorrência)
+
+Cancelamentos
+
+C9: Aberto → Cancelado (Prof. SST / Gestor | Justificativa: motivo)
+
+C10: EmAvaliacao → Cancelado (Prof. SST / Gestor | Justificativa: motivo)
+
+REGRAS:
+• Toda transição gera auditoria (12.3).
+• Chamado resolvido online não gera ocorrência automaticamente.
+• Chamado convertido em ocorrência vincula automaticamente.
+• Chamado cancelado exige justificativa.
+• Não há reabertura de chamado no MVP.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Estados livres — descartado: perde rastreabilidade.
+• Máquina mínima — descartado: não cobre inspeção nem cancelamento.
+• 7 estados e 10 transições — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: modelagem viável, auditoria garantida, estados coerentes.
+Negativas: complexidade na UI (botões condicionais).
+Técnicas: tabela chamado + chamado_transicao; enum; validação no backend.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0015 (reformulação do fluxo).
+• ADR-0017 (permissões).
