@@ -1,0 +1,78 @@
+ADR-0020 — Máquina de estados da ocorrência
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Relacionado: ADR-0015, ADR-0018
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial não define estados da ocorrência (diferente
+do módulo de Riscos, que lista 8). Com o novo fluxo, a ocorrência
+nasce do chamado (ou manual) e precisa de ciclo de vida.
+
+CONCEITO REVISADO:
+A ocorrência é o resultado da avaliação/inspeção de um chamado
+(ou criada manualmente pelo profissional SST). Representa um
+evento de SST que precisa ser investigado e tratado.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar 5 estados e 7 transições:
+
+ESTADOS:
+• Comunicada: ocorrência criada
+• EmTriagem: em triagem (gravidade, tipo, investigação)
+• EmInvestigacao: investigação em andamento
+• Encerrada: investigação encerrada
+• Reaberta: reaberta (nova evidência)
+
+Registro
+
+O1: (Novo) → Comunicada (Prof. SST | Justificativa: origem)
+
+Fase de Triagem
+
+O2: Comunicada → EmTriagem (Prof. SST | Sem justificativa)
+
+O3: EmTriagem → EmInvestigacao (Prof. SST | Justificativa: dados suficientes)
+
+O4: EmTriagem → Comunicada (Prof. SST | Justificativa: dados insuficientes)
+
+Investigação e Encerramento
+
+O5: EmInvestigacao → Encerrada (Prof. SST resp. | Justificativa: conclusões)
+
+Reabertura
+
+O6: Encerrada → Reaberta (Prof. SST resp. / Gestor | Com justificativa)
+
+O7: Reaberta → EmInvestigacao (Prof. SST | Sem justificativa)
+
+REGRAS:
+• Toda transição gera auditoria.
+• Encerramento exige verificação (documentação, conclusões, medidas).
+• Encerramento não significa que todas as ações foram concluídas.
+• Reabertura preserva histórico.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Sem máquina de estados — descartado: não modelável.
+• Estados do documento de Riscos — descartado: natureza diferente.
+• 5 estados e 7 transições — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: modelagem viável, auditoria, ciclo coerente.
+Negativas: complexidade na UI.
+Técnicas: tabela ocorrencia + ocorrencia_transicao; enum.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0015, ADR-0018.
+• Documento Oficial, seção 9.1.
