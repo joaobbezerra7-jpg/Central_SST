@@ -1,0 +1,94 @@
+ADR-0028 — Ajuste do ADR-0027: risco manual fora do modelo de relacionamento
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Substitui: ADR-0027 (Revisão do ADR-0011 — relacionamento com Chamados)
+Relacionado: ADR-0016 (risco manual), ADR-0011 (modelo genérico)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O ADR-0027 incluiu o tipo "risco_manual" na tabela de relacionamento
+genérica. Porém, o ADR-0016 já define que o risco manual é
+representado diretamente na tabela risco, com:
+• origem_tipo = Manual
+• origem_id = null
+• justificativa_origem obrigatória
+
+Manter o risco manual também na tabela relacionamento gera:
+• Duplicidade de representação.
+• Inconsistência (o modelo genérico pressupõe origem e destino,
+e o risco manual não tem origem).
+• Consultas complexas desnecessárias.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Ajustar o ADR-0027 para:
+
+REMOVER o tipo "risco_manual" da tabela relacionamento.
+
+MANTER os demais tipos de relacionamento (8 tipos):
+• chamado_origina_ocorrencia
+• ocorrencia_origina_risco
+• inspecao_origina_risco
+• ocorrencia_relacionada_inspecao
+• risco_relacionado_risco
+• ocorrencia_vinculada_risco
+• chamado_relacionado_chamado
+• (demais tipos que venham a ser necessários)
+
+DOCUMENTAR que:
+• O risco manual é representado apenas na tabela risco
+(origem_tipo = Manual, origem_id = null,
+justificativa_origem).
+• A tabela relacionamento é usada para vínculos entre
+registros (origem e destino), não para "ausência de origem".
+• A origem principal do risco (chamado/ocorrência/manual) fica
+na tabela risco (campos origem_tipo e origem_id).
+• A tabela relacionamento é usada para vínculos adicionais
+(duplicidade, relações secundárias entre registros).
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Manter o risco manual na tabela relacionamento (como no ADR-0027)
+— descartado: duplicidade e inconsistência.
+
+Representar o risco manual nas duas formas — descartado:
+duplicidade de dados e risco de inconsistência.
+
+Remover o risco manual da tabela relacionamento e representá-lo
+apenas na tabela risco — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas:
+• Modelagem consistente (origem na tabela risco).
+• Consultas simples (WHERE origem_tipo = 'Manual').
+• Sem duplicidade de representação.
+• Alinhado ao ADR-0016.
+
+Negativas / custos:
+• Ajuste no ADR-0027 (substituído).
+• Ajuste na modelagem (etapa 3).
+• Ajuste nos contratos de API (endpoint de criação de risco
+manual).
+
+Técnicas:
+• Tabela risco: origem_tipo (Chamado | Ocorrencia | Manual),
+origem_id (nullable), justificativa_origem (obrigatório se
+Manual).
+• Tabela relacionamento: apenas vínculos entre registros
+(origem e destino).
+• Endpoint POST /riscos aceita origem_tipo = Manual.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0016 (risco manual).
+• ADR-0027 (substituído).
+• ADR-0011 (modelo genérico — base).
