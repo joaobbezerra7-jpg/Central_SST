@@ -1,0 +1,74 @@
+ADR-0011 — Modelo de relacionamento entre registros
+
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 8.1 e 10
+Relacionado: ADR-0003 (risco compartilhado)
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+A seção 8.1 lista "relacionamento entre registros" como capacidade
+transversal do MVP. A seção 10 define encaminhamentos formais entre
+módulos. Mas o documento não define se o relacionamento é um modelo
+genérico (tabela única) ou vínculos específicos por módulo
+(ex.: ocorrencia_risco, inspecao_risco). Sem essa decisão, o modelo
+de dados e o backend ficam indefinidos.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar MODELO GENÉRICO DE RELACIONAMENTO para vínculos entre
+registros, complementado por encaminhamentos formais (seção 10).
+
+• Tabela relacionamento genérica: (id, origem_tipo, origem_id,
+destino_tipo, destino_id, tipo_relacionamento, justificativa,
+autor, data).
+• Tipos de relacionamento previstos no MVP:
+
+ocorrencia_origina_risco
+
+inspecao_origina_risco
+
+ocorrencia_relacionada_inspecao
+
+risco_relacionado_risco (duplicidade)
+
+encaminhamento (quando formal, ver seção 10)
+• Encaminhamentos formais permanecem em tabela própria (seção 10),
+com ciclo de vida completo (10.2).
+• Relacionamentos simples (sem ciclo de vida) usam a tabela
+genérica.
+
+ESTRUTURA DE DADOS (conceitual):
+relacionamento (id, origem_tipo, origem_id, destino_tipo,
+destino_id, tipo_relacionamento, justificativa,
+autor_id, data_criacao, situacao)
+encaminhamento (tabela própria, conforme seção 10)
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Tabelas específicas por par de módulos — descartado:
+explosão de tabelas (ocorrencia_risco, inspecao_risco,
+ocorrencia_inspecao, risco_risco...).
+• Só encaminhamentos formais — descartado: nem todo
+relacionamento é formal (ex.: vínculo de duplicidade).
+• Modelo genérico + encaminhamentos formais em tabela própria —
+ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: flexível, evita explosão de tabelas, suporta evolução.
+Negativas: exige validação de integridade referencial por tipo
+(não há FK direta).
+Técnicas: tabela relacionamento; validação no backend; índices
+compostos por (origem_tipo, origem_id) e (destino_tipo, destino_id).
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 8.1, 10.
+• ADR-0003.
