@@ -1,0 +1,63 @@
+ADR-0026 — Modelo de vínculos simplificado
+
+Status: Aceito
+Data: 30/11/2026
+Decisores: João
+Relacionado: ADR-0017 (permissões), Documento Oficial seção 11
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial trata todas as empresas como organizações
+independentes (11.1). Com o novo fluxo, identificou-se a
+necessidade de simplificar: a empresa principal cadastra seus
+funcionários internos e externos (terceirizados) como vínculos,
+e todos podem abrir chamado.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar modelo de vínculos simplificado:
+
+EMPRESA:
+• Principal (dona do sistema)
+• Parceira (terceirizada) — ainda é organização independente
+para fins de rastreabilidade legal
+
+VÍNCULO:
+• usuario_id
+• empresa_id (principal ou parceira)
+• empresa_principal_id (sempre a principal)
+• tipo (Interno | Externo)
+• perfil (Trabalhador | Prof. SST | Gestor | Admin)
+• ativo
+
+REGRAS:
+• Todos os funcionários (internos ou externos) vinculados à
+empresa principal podem abrir chamado.
+• O perfil "Representante de Contratada" é simplificado para
+"Funcionário Externo".
+• O risco compartilhado (ADR-0003) continua existindo.
+• A empresa parceira ainda é organização independente para
+rastreabilidade legal.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+• Manter modelo original (organizações independentes sem
+vínculo explícito) — descartado: complexo demais.
+• Simplificar com vínculo explícito — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: cadastro simplificado; todos podem abrir chamado.
+Negativas: ajuste no modelo de usuários/vínculos.
+Técnicas: tabela vinculo com empresa_principal_id; ajuste no
+seed; ajuste no ADR-0017.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• ADR-0017 (permissões).
+• Documento Oficial, seções 11.1, 11.2.
