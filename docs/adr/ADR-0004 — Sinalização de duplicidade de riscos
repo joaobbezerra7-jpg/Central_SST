@@ -1,1 +1,62 @@
+ADR-0004 — Sinalização de duplicidade de riscos
 
+Status: Aceito
+Data: 22/11/2026
+Decisores: João
+Relacionado: Documento Oficial v1.1, seção 9.3
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial diz que "a plataforma poderá sinalizar
+possíveis duplicidades" e que "a decisão de vincular ou manter
+registros separados caberá ao profissional autorizado" (9.3).
+Faltava definir o "como".
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar sinalização automática sugestiva + decisão humana
+obrigatória. Nenhum vínculo automático.
+
+HEURÍSTICA NO MVP:
+• mesmo local OU mesma atividade  E
+• mesma categoria OU similaridade textual na descrição
+(trigram/Levenshtein simples).
+
+FLUXO:
+
+No momento da criação, backend roda heurística.
+
+Sistema exibe candidatos como sugestão
+("possível duplicidade com risco #123").
+
+Profissional decide: vincular ao existente (registra nova
+origem) OU criar novo (com justificativa).
+
+Decisão registrada em auditoria (12.3).
+
+Nenhum vínculo é criado automaticamente.
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Sem sinalização — descartado: duplicidade silenciosa.
+
+Vinculação automática — descartado: viola 9.3.
+
+Sugestão automática + decisão humana — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: reduz duplicidade sem tirar autonomia.
+Negativas: heurística simples pode gerar falsos positivos
+(aceitável, pois a decisão é humana).
+Técnicas: consulta de similaridade no backend; log em auditoria.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 9.3, 12.3, 13.2.
