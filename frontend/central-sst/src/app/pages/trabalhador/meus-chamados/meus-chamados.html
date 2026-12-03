@@ -1,1 +1,175 @@
-<p>meus-chamados works!</p>
+
+<div class="pagina-chamados">
+
+    <header class="cabecalho">
+      <div>
+        <h1>Meus Chamados</h1>
+        <p>Acompanhe os chamados que você registrou.</p>
+      </div>
+  
+      <button
+        class="botao-novo"
+        (click)="abrirFormulario()"
+      >
+        + Abrir chamado
+      </button>
+    </header>
+  
+    <section class="filtros">
+  
+      <div class="campo">
+        <label for="situacao">Situação</label>
+  
+        <select
+          id="situacao"
+          [(ngModel)]="situacaoSelecionada"
+        >
+          <option value="">Todas as situações</option>
+          <option value="Aberto">Aberto</option>
+          <option value="EmAvaliacao">Em avaliação</option>
+          <option value="AguardandoInspecao">Aguardando inspeção</option>
+          <option value="EmInspecao">Em inspeção</option>
+          <option value="Resolvido">Resolvido</option>
+          <option value="ConvertidoEmOcorrencia">Convertido em ocorrência</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="dataInicio">Data inicial</label>
+  
+        <input
+          id="dataInicio"
+          type="date"
+          [(ngModel)]="dataInicio"
+        >
+      </div>
+  
+      <div class="campo">
+        <label for="dataFim">Data final</label>
+  
+        <input
+          id="dataFim"
+          type="date"
+          [(ngModel)]="dataFim"
+        >
+      </div>
+  
+      <div class="acoes-filtro">
+        <button
+          class="botao-filtrar"
+          (click)="listarChamados()"
+        >
+          Filtrar
+        </button>
+  
+        <button
+          class="botao-limpar"
+          (click)="limparFiltros()"
+        >
+          Limpar
+        </button>
+      </div>
+  
+    </section>
+  
+    @if (carregando) {
+      <div class="mensagem">
+        Carregando chamados...
+      </div>
+    }
+  
+    @if (erro) {
+      <div class="mensagem erro">
+        {{ erro }}
+      </div>
+    }
+  
+    @if (!carregando && !erro) {
+  
+      @if (chamados.length > 0) {
+  
+        <section class="tabela-container">
+  
+          <table>
+            <thead>
+              <tr>
+                <th>Nº</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Tipo</th>
+                <th>Urgência</th>
+                <th>Situação</th>
+                <th>Data de abertura</th>
+              </tr>
+            </thead>
+  
+            <tbody>
+              @for (chamado of chamados; track chamado.id) {
+                <tr
+                  (click)="abrirDetalhes(chamado)"
+                  class="linha-chamado"
+                >
+                  <td>#{{ chamado.id }}</td>
+  
+                  <td class="descricao">
+                    {{ chamado.descricao }}
+                  </td>
+  
+                  <td>{{ chamado.local }}</td>
+  
+                  <td>{{ chamado.tipo }}</td>
+  
+                  <td>
+                    <span
+                      class="urgencia"
+                      [class.urgencia-alta]="chamado.urgencia === 'Alta' || chamado.urgencia === 'Critica'"
+                    >
+                      {{ chamado.urgencia }}
+                    </span>
+                  </td>
+  
+                  <td>
+                    <span class="situacao">
+                      {{ obterNomeSituacao(chamado.situacao_atual) }}
+                    </span>
+                  </td>
+  
+                  <td>
+                    {{ chamado.data_abertura | date:'dd/MM/yyyy' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+  
+        </section>
+  
+      } @else {
+  
+        <div class="estado-vazio">
+          <h2>Nenhum chamado encontrado</h2>
+          <p>Você ainda não possui chamados registrados ou nenhum resultado corresponde aos filtros.</p>
+  
+          <button
+            class="botao-novo"
+            (click)="abrirFormulario()"
+          >
+            Abrir meu primeiro chamado
+          </button>
+        </div>
+  
+      }
+  
+    }
+  
+</div>
+
+
+@if (mostrarFormulario) {
+  <app-abrir-chamado
+    (fechar)="fecharFormulario()"
+    (chamadoCriado)="atualizarChamados()"
+  />
+}
+  
