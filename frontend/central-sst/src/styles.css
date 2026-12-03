@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* PALETA DE CORES - CENTRAL SST */
+
+:root {
+    --cor-primaria: #123B65;
+    --cor-secundaria: #EAF1F8;
+  
+    --cor-branca: #FFFFFF;
+    --cor-preta: #171717;
+  
+    --cor-fundo: #F5F6F8;
+    --cor-borda: #E5E7EB;
+  
+    --cor-texto-secundario: #737373;
+    --cor-azul-claro: #B9CDE0;
+  }
+  
