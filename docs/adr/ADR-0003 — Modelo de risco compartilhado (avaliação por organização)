@@ -1,0 +1,62 @@
+ADR-0003 — Modelo de risco compartilhado
+
+Status: Aceito
+Data: 2026-11-22
+Decisores: João
+Relacionado: Documento Oficial v1.1, seções 9.3 e 11.7
+
+──────────────────────────────
+CONTEXTO
+──────────────────────────────
+O Documento Oficial prevê risco com organização coordenadora e
+participantes, e que cada organização pode ter responsabilidades
+e avaliações específicas (9.3), além de preservar divergências
+(11.7). Faltava o modelo concreto.
+
+──────────────────────────────
+DECISÃO
+──────────────────────────────
+Adotar risco central + avaliações por organização, com preservação
+formal de divergências.
+
+• Um registro central (risco) com organização coordenadora.
+• Cada participante pode ter sua avaliação própria
+(risco_avaliacao_organizacao).
+• Classificação oficial = a da coordenadora; divergências
+preservadas e visíveis.
+• Participante pode discordar formalmente via risco_divergencia,
+com visibilidade e auditoria.
+
+ESTRUTURA DE DADOS (conceitual):
+risco (id, organizacao_coordenadora_id, situacao, ...)
+risco_organizacao_participante (id, risco_id, organizacao_id, papel)
+risco_avaliacao_organizacao (id, risco_id, organizacao_id,
+matriz_id, prob_id, sev_id,
+classificacao, controles_especificos,
+autor, data)
+risco_divergencia (id, risco_id, organizacao_id, descricao, evidencia)
+
+──────────────────────────────
+ALTERNATIVAS CONSIDERADAS
+──────────────────────────────
+
+Um risco por organização (sem central) — descartado: perde
+visão integrada, contraria 9.3.
+
+Risco central com avaliação única — descartado: viola 11.7.
+
+Risco central + avaliações por org + divergência formal — ADOTADO.
+
+──────────────────────────────
+CONSEQUÊNCIAS
+──────────────────────────────
+Positivas: aderência a 9.3 e 11.7; multiorganização real.
+Negativas: modelo de dados mais complexo; UI precisa mostrar
+múltiplas avaliações.
+Técnicas: risco, risco_organizacao_participante,
+risco_avaliacao_organizacao, risco_divergencia.
+
+──────────────────────────────
+REFERÊNCIAS
+──────────────────────────────
+• Documento Oficial v1.1, seções 9.3 e 11.7.
