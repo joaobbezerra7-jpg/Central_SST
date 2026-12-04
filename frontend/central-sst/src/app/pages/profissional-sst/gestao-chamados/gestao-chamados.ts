@@ -37,6 +37,8 @@ export class GestaoChamados implements OnInit {
   dataFim = '';
 
   chamadoParaInspecionar: Chamado | null = null;
+  chamadoSelecionadoId: number | null = null;
+  chamadoParaAvaliar: Chamado | null = null;
 
   ngOnInit(): void {
     this.listarChamados();
@@ -61,7 +63,8 @@ export class GestaoChamados implements OnInit {
 
       error: (erro) => {
         console.error('Erro ao buscar chamados:', erro);
-
+      
+        this.chamados = [];
         this.erro = 'Não foi possível carregar os chamados.';
         this.carregando = false;
       }
@@ -110,7 +113,6 @@ export class GestaoChamados implements OnInit {
     this.chamadoSelecionadoId = chamado.id;
   }
 
-  chamadoSelecionadoId: number | null = null;
 
   fecharDetalhes(): void {
     this.chamadoSelecionadoId = null;
@@ -120,7 +122,6 @@ export class GestaoChamados implements OnInit {
     this.chamadoParaAvaliar = chamado;
   }
 
-  chamadoParaAvaliar: Chamado | null = null;
 
   fecharAvaliacao(): void {
     this.chamadoParaAvaliar = null;
