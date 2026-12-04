@@ -26,8 +26,14 @@ export class DetalheChamado implements OnChanges {
   erro = '';
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['chamadoId'] && this.chamadoId !== null) {
-      this.buscarDetalhes();
+    if (changes['chamadoId']) {
+      if (this.chamadoId !== null) {
+        this.buscarDetalhes();
+      } else {
+        this.chamado = null;
+        this.erro = '';
+        this.carregando = false;
+      }
     }
   }
 
