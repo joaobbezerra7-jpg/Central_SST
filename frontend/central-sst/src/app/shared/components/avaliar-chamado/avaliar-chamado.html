@@ -75,6 +75,7 @@
               type="datetime-local"
               name="dataInspecao"
               [(ngModel)]="dataInspecaoAgendada"
+              [min]="dataMinimaInspecao"
               required
             />
           </div>
@@ -121,6 +122,7 @@
                   name="tipoOcorrencia"
                   [(ngModel)]="tipoOcorrencia"
                   placeholder="Informe o tipo da ocorrência"
+                  required
                 />
               </div>
   
@@ -133,6 +135,7 @@
                   name="gravidadeReal"
                   [(ngModel)]="gravidadeReal"
                   placeholder="Informe a gravidade real"
+                  required
                 />
               </div>
   
@@ -145,6 +148,7 @@
                   name="gravidadePotencial"
                   [(ngModel)]="gravidadePotencial"
                   placeholder="Informe a gravidade potencial"
+                  required
                 />
               </div>
   
@@ -157,6 +161,7 @@
                   [(ngModel)]="descricaoOcorrencia"
                   placeholder="Descreva a ocorrência..."
                   rows="3"
+                  required
                 ></textarea>
               </div>
             </div>
