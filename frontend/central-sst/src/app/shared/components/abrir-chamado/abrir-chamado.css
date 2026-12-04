@@ -46,6 +46,10 @@
   cursor: pointer;
 }
 
+.botao-fechar:hover {
+  color: var(--cor-primaria);
+}
+
 .campo {
   display: flex;
   flex-direction: column;
@@ -111,6 +115,11 @@
 .botao-cancelar {
   background-color: var(--cor-secundaria);
   color: var(--cor-primaria);
+}
+
+.botao-cancelar:hover:not(:disabled) {
+  filter: brightness(0.95);
+  transition: 0.2s;
 }
 
 .botao-enviar {
