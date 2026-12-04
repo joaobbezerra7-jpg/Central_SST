@@ -104,7 +104,22 @@ font-size: 12px !important;
 font-weight: 600;
 }
 
+.urgencia-baixa {
+background-color: #E8F5E9;
+color: #2E7D32 !important;
+}
+
+.urgencia-media {
+background-color: #FFF4D6;
+color: #946200 !important;
+}
+
 .urgencia-alta {
+background-color: #FCE8E6;
+color: #B3261E !important;
+}
+
+.urgencia-critica {
 background-color: #FCE8E6;
 color: #B3261E !important;
 }
@@ -168,6 +183,21 @@ background-color: var(--cor-primaria);
 color: var(--cor-branca);
 font-weight: 600;
 cursor: pointer;
+}
+
+.botao-voltar,
+.botao-atualizar,
+.botao-fechar {
+transition: 0.2s ease;
+}
+
+.botao-voltar:hover,
+.botao-atualizar:hover {
+filter: brightness(1.15);
+}
+
+.botao-fechar:hover {
+color: var(--cor-primaria);
 }
       
 @media (max-width: 600px) {
