@@ -1,1 +1,88 @@
-<p>inspecionar-chamado works!</p>
+
+<div class="modal-fundo">
+
+    <section class="modal-inspecao">
+  
+      <header class="cabecalho">
+        <div>
+          <span class="identificador">
+            CHAMADO #{{ chamado?.id }}
+          </span>
+  
+          <h2>Iniciar inspeção física</h2>
+  
+          <p>
+            Confirme o início da inspeção deste chamado.
+          </p>
+        </div>
+  
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharFormulario()"
+        >
+          &times;
+        </button>
+      </header>
+  
+      @if (chamado) {
+        <div class="resumo">
+          <p>
+            <strong>Local:</strong>
+            {{ chamado.local }}
+          </p>
+  
+          <p>
+            <strong>Descrição:</strong>
+            {{ chamado.descricao }}
+          </p>
+  
+          <p>
+            <strong>Urgência:</strong>
+            {{ chamado.urgencia }}
+          </p>
+  
+          <p>
+            <strong>Situação atual:</strong>
+            Aguardando inspeção
+          </p>
+        </div>
+      }
+  
+      <div class="aviso">
+        Ao confirmar, o chamado passará para a situação
+        <strong>Em inspeção</strong>.
+      </div>
+  
+      @if (erro) {
+        <div class="mensagem-erro">
+          {{ erro }}
+        </div>
+      }
+  
+      <footer class="acoes">
+  
+        <button
+          type="button"
+          class="botao-cancelar"
+          (click)="fecharFormulario()"
+          [disabled]="carregando"
+        >
+          Voltar
+        </button>
+  
+        <button
+          type="button"
+          class="botao-confirmar"
+          (click)="iniciarInspecao()"
+          [disabled]="carregando || chamado?.situacao_atual !== 'AguardandoInspecao'"
+        >
+          {{ carregando ? 'Iniciando...' : 'Iniciar inspeção' }}
+        </button>
+  
+      </footer>
+  
+    </section>
+  
+</div>
+  
