@@ -18,6 +18,22 @@ export const routes: Routes = [
       import('./pages/cadastro-empresa/cadastro-empresa')
         .then(m => m.CadastroEmpresa)
   },
+
+  // MÓDULO 1 — CHAMADOS
+
+  {
+    path: 'trabalhador/chamados',
+    loadComponent: () =>
+      import('./pages/trabalhador/meus-chamados/meus-chamados')
+        .then(m => m.MeusChamados)
+  },
+  {
+    path: 'profissional-sst/chamados',
+    loadComponent: () =>
+      import('./pages/profissional-sst/gestao-chamados/gestao-chamados')
+        .then(m => m.GestaoChamados)
+  },
+
   {
     path: '**',
     redirectTo: 'login'
