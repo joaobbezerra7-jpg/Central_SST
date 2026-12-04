@@ -67,6 +67,14 @@ export class AvaliarChamado {
     }
 
     if (
+      this.decisao === 'InspecaoFisica' &&
+      this.dataInspecaoAgendada < new Date().toISOString().split('T')[0]
+    ) {
+      this.erro = 'A data da inspeção não pode ser anterior à data atual.';
+      return;
+    }
+
+    if (
       this.decisao === 'AnaliseRemota' &&
       this.criarOcorrencia
     ) {
