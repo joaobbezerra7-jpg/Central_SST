@@ -1,0 +1,126 @@
+
+.modal-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .modal-inspecao {
+    width: 100%;
+    max-width: 550px;
+    background: var(--cor-branca);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .cabecalho {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+  
+  .identificador {
+    color: var(--cor-primaria);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .cabecalho h2 {
+    color: var(--cor-primaria);
+    margin: 8px 0;
+  }
+  
+  .cabecalho p {
+    color: var(--cor-texto-secundario);
+    margin: 0;
+  }
+  
+  .botao-fechar {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--cor-texto-secundario);
+  }
+  
+  .resumo {
+    background: var(--cor-secundaria);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+  
+  .resumo p {
+    color: var(--cor-preta);
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+  
+  .aviso {
+    background: var(--cor-fundo);
+    border-left: 4px solid var(--cor-primaria);
+    padding: 14px;
+    border-radius: 5px;
+    line-height: 1.5;
+    color: var(--cor-preta);
+  }
+  
+  .mensagem-erro {
+    color: #b42318;
+    background: #fef3f2;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 18px;
+  }
+  
+  .acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  
+  .acoes button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .botao-cancelar {
+    background: var(--cor-secundaria);
+    color: var(--cor-primaria);
+  }
+  
+  .botao-confirmar {
+    background: var(--cor-primaria);
+    color: var(--cor-branca);
+  }
+  
+  .acoes button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+@media (max-width: 600px) {
+    .modal-inspecao {
+      padding: 20px;
+    }
+  
+    .acoes {
+      flex-direction: column-reverse;
+    }
+  
+    .acoes button {
+      width: 100%;
+    }
+}
+  
