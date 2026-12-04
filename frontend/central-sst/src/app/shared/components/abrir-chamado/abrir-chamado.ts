@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -9,6 +9,9 @@ import {
   UrgenciaChamado
 } from '../../../core/services/chamados';
 
+import { Usuarios } from '../../../core/services/usuarios';
+import { UsuarioAutenticado } from '../../../core/services/usuarios';
+
 @Component({
   selector: 'app-abrir-chamado',
   standalone: true,
@@ -16,9 +19,10 @@ import {
   templateUrl: './abrir-chamado.html',
   styleUrl: './abrir-chamado.css'
 })
-export class AbrirChamado {
+export class AbrirChamado implements OnInit {
 
   private chamadosService = inject(ChamadosService);
+  private usuarios = inject(Usuarios);
 
   @Output() fechar = new EventEmitter<void>();
   @Output() chamadoCriado = new EventEmitter<void>();
@@ -35,6 +39,10 @@ export class AbrirChamado {
   carregando = false;
   mensagem = '';
   erro = '';
+
+  ngOnInit(): void {
+    this.carregarDadosUsuario();
+  }
 
   fecharFormulario(): void {
     this.fechar.emit();
@@ -83,6 +91,19 @@ export class AbrirChamado {
         console.error('Erro ao registrar chamado:', erro);
         this.erro = 'Não foi possível registrar o chamado. Tente novamente.';
         this.carregando = false;
+      }
+    });
+  }
+
+  carregarDadosUsuario(): void {
+    this.usuarios.obterUsuarioAtual().subscribe({
+      next: (usuario: UsuarioAutenticado) => {
+        this.organizacaoId = usuario.organizacao_id;
+        this.setorId = usuario.setor_id;
+      },
+      error: (erro) => {
+        console.error('Erro ao carregar dados do usuário:', erro);
+        this.erro = 'Não foi possível identificar os dados do usuário.';
       }
     });
   }
