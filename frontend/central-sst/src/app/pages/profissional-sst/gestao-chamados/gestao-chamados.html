@@ -172,13 +172,19 @@
                       </button>
                     }
 
-                    @if (chamado.situacao_atual === 'AguardandoInspecao') {
+                    @if (
+                      chamado.situacao_atual === 'AguardandoInspecao' ||
+                      chamado.situacao_atual === 'EmInspecao'
+                    ) {
                       <button
                         type="button"
                         class="botao-inspecionar"
                         (click)="abrirInspecao(chamado)"
                       >
-                        Iniciar inspeção
+                        {{ chamado.situacao_atual === 'AguardandoInspecao'
+                          ? 'Iniciar inspeção'
+                          : 'Continuar inspeção'
+                        }}
                       </button>
                     }
   
