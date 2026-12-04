@@ -52,6 +52,10 @@ cursor: pointer;
 color: var(--cor-texto-secundario);
 }
 
+.botao-fechar:hover {
+  color: var(--cor-primaria);
+}
+
 .resumo-chamado {
 background: var(--cor-secundaria);
 border-radius: 8px;
@@ -111,6 +115,18 @@ border: 1px solid var(--cor-borda);
 border-radius: 8px;
 padding: 14px;
 cursor: pointer;
+}
+
+.opcao:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-secundaria);
+}
+
+
+.opcao,
+.botao-fechar,
+.acoes-modal button {
+  transition: 0.2s ease;
 }
 
 .opcao input {
@@ -180,9 +196,17 @@ background: var(--cor-secundaria);
 color: var(--cor-primaria);
 }
 
+.botao-cancelar:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
 .botao-salvar {
 background: var(--cor-primaria);
 color: var(--cor-branca);
+}
+
+.botao-salvar:hover:not(:disabled) {
+  filter: brightness(1.15);
 }
 
 .acoes-modal button:disabled {
