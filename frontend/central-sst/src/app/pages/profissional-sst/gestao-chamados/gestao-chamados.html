@@ -171,6 +171,16 @@
                         Avaliar
                       </button>
                     }
+
+                    @if (chamado.situacao_atual === 'AguardandoInspecao') {
+                      <button
+                        type="button"
+                        class="botao-inspecionar"
+                        (click)="abrirInspecao(chamado)"
+                      >
+                        Iniciar inspeção
+                      </button>
+                    }
   
                   </td>
   
@@ -210,5 +220,13 @@
       (fechar)="fecharAvaliacao()"
       (avaliacaoConcluida)="atualizarAposAvaliacao()"
     />
+}
+
+@if (chamadoParaInspecionar) {
+  <app-inspecionar-chamado
+    [chamado]="chamadoParaInspecionar"
+    (fechar)="fecharInspecao()"
+    (inspecaoIniciada)="atualizarAposIniciarInspecao()"
+  />
 }
   
