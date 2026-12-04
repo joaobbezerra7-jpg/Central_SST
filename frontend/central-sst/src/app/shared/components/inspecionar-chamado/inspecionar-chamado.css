@@ -8,11 +8,14 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
+    overflow-y: auto;
   }
   
   .modal-inspecao {
     width: 100%;
     max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
     background: var(--cor-branca);
     border-radius: 12px;
     padding: 28px;
@@ -40,6 +43,7 @@
   .cabecalho p {
     color: var(--cor-texto-secundario);
     margin: 0;
+    line-height: 1.5;
   }
   
   .botao-fechar {
@@ -48,6 +52,12 @@
     font-size: 28px;
     cursor: pointer;
     color: var(--cor-texto-secundario);
+    align-self: flex-start;
+  }
+  
+  .botao-fechar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
   
   .resumo {
@@ -70,6 +80,52 @@
     border-radius: 5px;
     line-height: 1.5;
     color: var(--cor-preta);
+    margin-top: 15px;
+  }
+  
+  .formulario-inspecao {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 22px;
+  }
+  
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .campo label {
+    color: var(--cor-preta);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .campo textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+    background: var(--cor-branca);
+    color: var(--cor-preta);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  
+  .campo textarea::placeholder {
+    color: var(--cor-texto-secundario);
+  }
+  
+  .campo textarea:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(18, 59, 101, 0.1);
   }
   
   .mensagem-erro {
@@ -78,6 +134,7 @@
     padding: 12px;
     border-radius: 7px;
     margin-top: 18px;
+    line-height: 1.5;
   }
   
   .acoes {
@@ -93,6 +150,7 @@
     border-radius: 7px;
     font-weight: 600;
     cursor: pointer;
+    transition: opacity 0.2s;
   }
   
   .botao-cancelar {
@@ -105,14 +163,23 @@
     color: var(--cor-branca);
   }
   
+  .acoes button:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+  
   .acoes button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
   }
   
 @media (max-width: 600px) {
+    .modal-fundo {
+      padding: 12px;
+    }
+  
     .modal-inspecao {
       padding: 20px;
+      max-height: 95vh;
     }
   
     .acoes {
