@@ -132,6 +132,10 @@ td {
   font-size: 13px;
 }
 
+tbody tr:hover {
+  background-color: var(--cor-fundo);
+}
+
 .descricao {
   max-width: 220px;
 }
@@ -147,9 +151,46 @@ td {
   font-weight: 600;
 }
 
+.urgencia-baixa {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+.urgencia-media {
+  background-color: #FFF4D6;
+  color: #946200;
+}
+
 .urgencia-alta {
   background-color: #FCE8E6;
   color: #B3261E;
+}
+
+.urgencia-critica {
+  background-color: #B3261E;
+  color: var(--cor-branca);
+}
+
+.botao-filtrar,
+.botao-limpar,
+.botao-detalhes,
+.botao-avaliar,
+.botao-inspecionar {
+  transition: 0.2s ease;
+}
+
+.botao-filtrar:hover,
+.botao-avaliar:hover {
+  filter: brightness(1.15);
+}
+
+.botao-limpar:hover,
+.botao-detalhes:hover {
+  background-color: var(--cor-azul-claro);
+}
+
+.botao-inspecionar:hover {
+  background-color: var(--cor-azul-claro);
 }
 
 .acoes {
