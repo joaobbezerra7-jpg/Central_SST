@@ -53,6 +53,7 @@ export class MeusChamados implements OnInit {
       },
       error: (erro) => {
         console.error('Erro ao buscar chamados:', erro);
+        this.chamados = [];
         this.erro = 'Não foi possível carregar seus chamados.';
         this.carregando = false;
       }
