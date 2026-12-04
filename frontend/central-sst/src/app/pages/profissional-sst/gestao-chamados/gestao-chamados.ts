@@ -12,11 +12,12 @@ import {
 
 import { DetalheChamado } from '../../../shared/components/detalhe-chamado/detalhe-chamado';
 import { AvaliarChamado } from '../../../shared/components/avaliar-chamado/avaliar-chamado';
+import { InspecionarChamado } from '../../../shared/components/inspecionar-chamado/inspecionar-chamado';
 
 @Component({
   selector: 'app-gestao-chamados',
   standalone: true,
-  imports: [CommonModule, FormsModule, DetalheChamado, AvaliarChamado],
+  imports: [CommonModule, FormsModule, DetalheChamado, AvaliarChamado, InspecionarChamado],
   templateUrl: './gestao-chamados.html',
   styleUrl: './gestao-chamados.css'
 })
@@ -34,6 +35,8 @@ export class GestaoChamados implements OnInit {
 
   dataInicio = '';
   dataFim = '';
+
+  chamadoParaInspecionar: Chamado | null = null;
 
   ngOnInit(): void {
     this.listarChamados();
@@ -125,6 +128,19 @@ export class GestaoChamados implements OnInit {
 
   atualizarAposAvaliacao(): void {
     this.chamadoParaAvaliar = null;
+    this.listarChamados();
+  }
+
+  abrirInspecao(chamado: Chamado): void {
+    this.chamadoParaInspecionar = chamado;
+  }
+  
+  fecharInspecao(): void {
+    this.chamadoParaInspecionar = null;
+  }
+  
+  atualizarAposIniciarInspecao(): void {
+    this.chamadoParaInspecionar = null;
     this.listarChamados();
   }
 
