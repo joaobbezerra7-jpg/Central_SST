@@ -18,7 +18,7 @@ export class Usuarios {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5000/usuarios';
+  private apiUrl = '/usuarios';
 
   obterUsuarioAtual(): Observable<UsuarioAutenticado> {
     return this.http.get<UsuarioAutenticado>(

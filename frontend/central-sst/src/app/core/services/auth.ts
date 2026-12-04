@@ -25,7 +25,7 @@ export class AuthService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5000';
+  private apiUrl = '';
 
   entrar(dados: DadosLogin): Observable<RespostaLogin> {
     return this.http.post<RespostaLogin>(
