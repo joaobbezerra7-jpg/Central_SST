@@ -9,24 +9,31 @@
             CHAMADO #{{ chamado?.id }}
           </span>
   
-          <h2>Iniciar inspeção física</h2>
+          @if (chamado?.situacao_atual === 'AguardandoInspecao') {
+            <h2>Iniciar inspeção física</h2>
+            <p>Confirme o início da inspeção deste chamado.</p>
+          }
   
-          <p>
-            Confirme o início da inspeção deste chamado.
-          </p>
+          @if (chamado?.situacao_atual === 'EmInspecao') {
+            <h2>Realizar inspeção física</h2>
+            <p>Registre as informações e conclua a inspeção.</p>
+          }
         </div>
   
         <button
           type="button"
           class="botao-fechar"
           (click)="fecharFormulario()"
+          [disabled]="carregando"
         >
           &times;
         </button>
       </header>
   
       @if (chamado) {
+  
         <div class="resumo">
+  
           <p>
             <strong>Local:</strong>
             {{ chamado.local }}
@@ -44,15 +51,77 @@
   
           <p>
             <strong>Situação atual:</strong>
-            Aguardando inspeção
+            {{ chamado.situacao_atual }}
           </p>
-        </div>
-      }
   
-      <div class="aviso">
-        Ao confirmar, o chamado passará para a situação
-        <strong>Em inspeção</strong>.
-      </div>
+        </div>
+  
+        @if (chamado.situacao_atual === 'AguardandoInspecao') {
+  
+          <div class="aviso">
+            Ao confirmar, o chamado passará para a situação
+            <strong>EmInspecao</strong>.
+          </div>
+  
+        }
+  
+        @if (chamado.situacao_atual === 'EmInspecao') {
+  
+          <div class="formulario-inspecao">
+  
+            <div class="campo">
+              <label for="comentariosInspecao">
+                Comentários da inspeção
+              </label>
+  
+              <textarea
+                id="comentariosInspecao"
+                name="comentariosInspecao"
+                [(ngModel)]="comentariosInspecao"
+                rows="4"
+                placeholder="Descreva o que foi observado durante a inspeção..."
+              ></textarea>
+            </div>
+  
+            <div class="campo">
+              <label for="evidenciaInspecao">
+                Evidências encontradas
+              </label>
+  
+              <textarea
+                id="evidenciaInspecao"
+                name="evidenciaInspecao"
+                [(ngModel)]="evidenciaInspecao"
+                rows="3"
+                placeholder="Descreva as evidências encontradas..."
+              ></textarea>
+            </div>
+  
+            <div class="campo">
+              <label for="justificativaConclusao">
+                Justificativa da conclusão *
+              </label>
+  
+              <textarea
+                id="justificativaConclusao"
+                name="justificativaConclusao"
+                [(ngModel)]="justificativaConclusao"
+                rows="3"
+                placeholder="Explique o resultado da inspeção e por que o chamado pode ser concluído..."
+                required
+              ></textarea>
+            </div>
+  
+            <div class="aviso">
+              Ao concluir, a situação do chamado passará para
+              <strong>Resolvido</strong>.
+            </div>
+  
+          </div>
+  
+        }
+  
+      }
   
       @if (erro) {
         <div class="mensagem-erro">
@@ -71,14 +140,31 @@
           Voltar
         </button>
   
-        <button
-          type="button"
-          class="botao-confirmar"
-          (click)="iniciarInspecao()"
-          [disabled]="carregando || chamado?.situacao_atual !== 'AguardandoInspecao'"
-        >
-          {{ carregando ? 'Iniciando...' : 'Iniciar inspeção' }}
-        </button>
+        @if (chamado?.situacao_atual === 'AguardandoInspecao') {
+  
+          <button
+            type="button"
+            class="botao-confirmar"
+            (click)="iniciarInspecao()"
+            [disabled]="carregando"
+          >
+            {{ carregando ? 'Iniciando...' : 'Iniciar inspeção' }}
+          </button>
+  
+        }
+  
+        @if (chamado?.situacao_atual === 'EmInspecao') {
+  
+          <button
+            type="button"
+            class="botao-confirmar"
+            (click)="concluirInspecao()"
+            [disabled]="carregando"
+          >
+            {{ carregando ? 'Concluindo...' : 'Concluir inspeção' }}
+          </button>
+  
+        }
   
       </footer>
   
