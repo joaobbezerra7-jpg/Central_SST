@@ -22,6 +22,12 @@
       </header>
   
       <form (ngSubmit)="registrarChamado()">
+
+        @if (!organizacaoId || !setorId) {
+          <div class="mensagem">
+            Carregando os dados do usuário...
+          </div>
+        }
   
         <div class="campo">
           <label for="descricao">Descrição do problema *</label>
@@ -125,7 +131,7 @@
           <button
             type="submit"
             class="botao-enviar"
-            [disabled]="carregando"
+            [disabled]="carregando || !organizacaoId || !setorId"
           >
             {{ carregando ? 'Registrando...' : 'Registrar chamado' }}
           </button>
