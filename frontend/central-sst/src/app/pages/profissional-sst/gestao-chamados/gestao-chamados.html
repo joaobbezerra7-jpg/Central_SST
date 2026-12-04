@@ -134,9 +134,12 @@
                   <td>
                     <span
                       class="urgencia"
-                      [class.urgencia-alta]="chamado.urgencia === 'Alta' || chamado.urgencia === 'Critica'"
+                      [class.urgencia-baixa]="chamado.urgencia === 'Baixa'"
+                      [class.urgencia-media]="chamado.urgencia === 'Media'"
+                      [class.urgencia-alta]="chamado.urgencia === 'Alta'"
+                      [class.urgencia-critica]="chamado.urgencia === 'Critica'"
                     >
-                      {{ chamado.urgencia }}
+                      {{ obterNomeUrgencia(chamado.urgencia) }}
                     </span>
                   </td>
   

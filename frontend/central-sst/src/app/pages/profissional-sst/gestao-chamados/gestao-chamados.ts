@@ -109,6 +109,17 @@ export class GestaoChamados implements OnInit {
     return nomes[tipo] ?? tipo;
   }
 
+  obterNomeUrgencia(urgencia: UrgenciaChamado): string {
+    const nomes: Record<UrgenciaChamado, string> = {
+      Baixa: 'Baixa',
+      Media: 'Média',
+      Alta: 'Alta',
+      Critica: 'Crítica'
+    };
+  
+    return nomes[urgencia];
+  }
+
   abrirDetalhes(chamado: Chamado): void {
     this.chamadoSelecionadoId = chamado.id;
   }
