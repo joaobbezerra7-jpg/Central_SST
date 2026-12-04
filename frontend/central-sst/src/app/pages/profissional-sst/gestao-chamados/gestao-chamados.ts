@@ -151,7 +151,7 @@ export class GestaoChamados implements OnInit {
     this.chamadoParaInspecionar = null;
   }
   
-  atualizarAposIniciarInspecao(): void {
+  atualizarAposInspecao(): void {
     this.chamadoParaInspecionar = null;
     this.listarChamados();
   }
