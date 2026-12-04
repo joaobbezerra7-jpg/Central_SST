@@ -101,6 +101,7 @@
                 <th>Urgência</th>
                 <th>Situação</th>
                 <th>Data de abertura</th>
+                <th>Ações</th>
               </tr>
             </thead>
   
@@ -118,7 +119,7 @@
   
                   <td>{{ chamado.local }}</td>
   
-                  <td>{{ chamado.tipo }}</td>
+                  <td>{{ obterNomeTipo(chamado.tipo) }}</td>
   
                   <td>
                     <span
@@ -137,6 +138,16 @@
   
                   <td>
                     {{ chamado.data_abertura | date:'dd/MM/yyyy' }}
+                  </td>
+
+                  <td>
+                    <button
+                      type="button"
+                      class="botao-detalhes"
+                      (click)="abrirDetalhes(chamado); $event.stopPropagation()"
+                    >
+                      Ver detalhes
+                    </button>
                   </td>
                 </tr>
               }
