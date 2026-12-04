@@ -1,204 +1,217 @@
 
 <div class="fundo-drawer" (click)="fecharDrawer()">
 
-    <aside
-      class="drawer"
-      (click)="$event.stopPropagation()"
-    >
-  
-      <header class="drawer-cabecalho">
-        <div>
-          <h2>Detalhes do chamado</h2>
-  
-          @if (chamado) {
-            <p>Chamado #{{ chamado.id }}</p>
+  <aside
+    class="drawer"
+    (click)="$event.stopPropagation()"
+  >
+
+    <header class="drawer-cabecalho">
+      <div>
+        <h2>Detalhes do chamado</h2>
+
+        @if (chamado) {
+          <p>Chamado #{{ chamado.id }}</p>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="botao-fechar"
+        (click)="fecharDrawer()"
+        aria-label="Fechar detalhes"
+      >
+        &times;
+      </button>
+    </header>
+
+    @if (carregando) {
+      <div class="estado">
+        Carregando informações do chamado...
+      </div>
+    }
+
+    @if (erro) {
+      <div class="mensagem-erro">
+        {{ erro }}
+      </div>
+
+      <button
+        type="button"
+        class="botao-atualizar"
+        (click)="buscarDetalhes()"
+      >
+        Tentar novamente
+      </button>
+    }
+
+    @if (chamado && !carregando) {
+
+      <div class="conteudo-drawer">
+
+        <section class="secao">
+          <h3>Informações gerais</h3>
+
+          <div class="informacao">
+            <span>Descrição</span>
+            <p>{{ chamado.descricao }}</p>
+          </div>
+
+          <div class="informacao">
+            <span>Local</span>
+            <p>{{ chamado.local }}</p>
+          </div>
+
+          <div class="informacao">
+            <span>Setor</span>
+            <p>#{{ chamado.setor_id }}</p>
+          </div>
+          
+          <div class="informacao">
+            <span>Organização</span>
+            <p>#{{ chamado.organizacao_id }}</p>
+          </div>
+
+          <div class="informacao">
+            <span>Tipo</span>
+            <p>{{ obterNomeTipo(chamado.tipo) }}</p>
+          </div>
+
+          <div class="informacao">
+            <span>Urgência</span>
+            <p>
+              <span
+                class="etiqueta"
+                [class.urgencia-baixa]="chamado.urgencia === 'Baixa'"
+                [class.urgencia-media]="chamado.urgencia === 'Media'"
+                [class.urgencia-alta]="chamado.urgencia === 'Alta'"
+                [class.urgencia-critica]="chamado.urgencia === 'Critica'"
+              >
+                {{ obterNomeUrgencia(chamado.urgencia) }}
+              </span>
+            </p>
+          </div>
+
+          <div class="informacao">
+            <span>Situação atual</span>
+            <p>
+              <span class="etiqueta">
+                {{ obterNomeSituacao(chamado.situacao_atual) }}
+              </span>
+            </p>
+          </div>
+
+        </section>
+
+        <section class="secao">
+          <h3>Datas</h3>
+
+          <div class="informacao">
+            <span>Data de abertura</span>
+            <p>{{ chamado.data_abertura | date:'dd/MM/yyyy HH:mm' }}</p>
+          </div>
+
+          @if (chamado.data_avaliacao) {
+            <div class="informacao">
+              <span>Data da avaliação</span>
+              <p>{{ chamado.data_avaliacao | date:'dd/MM/yyyy HH:mm' }}</p>
+            </div>
           }
-        </div>
-  
-        <button
-          type="button"
-          class="botao-fechar"
-          (click)="fecharDrawer()"
-          aria-label="Fechar detalhes"
-        >
-          &times;
-        </button>
-      </header>
-  
-      @if (carregando) {
-        <div class="estado">
-          Carregando informações do chamado...
-        </div>
-      }
-  
-      @if (erro) {
-        <div class="mensagem-erro">
-          {{ erro }}
-        </div>
-  
-        <button
-          type="button"
-          class="botao-atualizar"
-          (click)="buscarDetalhes()"
-        >
-          Tentar novamente
-        </button>
-      }
-  
-      @if (chamado && !carregando) {
-  
-        <div class="conteudo-drawer">
-  
-          <section class="secao">
-            <h3>Informações gerais</h3>
-  
+
+          @if (chamado.data_resolucao) {
             <div class="informacao">
-              <span>Descrição</span>
-              <p>{{ chamado.descricao }}</p>
+              <span>Data da resolução</span>
+              <p>{{ chamado.data_resolucao | date:'dd/MM/yyyy HH:mm' }}</p>
             </div>
-  
+          }
+        </section>
+
+        <section class="secao">
+          <h3>Responsáveis</h3>
+
+          <div class="informacao">
+            <span>Trabalhador responsável</span>
+            <p>#{{ chamado.trabalhador_id }}</p>
+          </div>
+
+          <div class="informacao">
+            <span>Profissional SST</span>
+            <p>
+              @if (chamado.profissional_sst_id) {
+                #{{ chamado.profissional_sst_id }}
+              } @else {
+                Ainda não atribuído
+              }
+            </p>
+          </div>
+        </section>
+
+        <section class="secao">
+          <h3>Evidências</h3>
+
+          @if (chamado.evidencia) {
+            <p class="texto-evidencia">
+              {{ chamado.evidencia }}
+            </p>
+          } @else {
+            <p class="texto-vazio">
+              Nenhuma evidência registrada.
+            </p>
+          }
+        </section>
+
+        <section class="secao">
+          <h3>Comentários</h3>
+
+          @if (chamado.comentarios) {
+            <p class="texto-evidencia">
+              {{ chamado.comentarios }}
+            </p>
+          } @else {
+            <p class="texto-vazio">
+              Nenhum comentário registrado.
+            </p>
+          }
+        </section>
+
+        <section class="secao">
+          <h3>Avaliação</h3>
+
+          <div class="informacao">
+            <span>Decisão</span>
+            <p>
+              @if (chamado.decisao === 'AnaliseRemota') {
+                Análise remota
+              } @else if (chamado.decisao === 'InspecaoFisica') {
+                Inspeção física
+              } @else {
+                Aguardando avaliação
+              }
+            </p>
+          </div>
+
+          @if (chamado.justificativa_avaliacao) {
             <div class="informacao">
-              <span>Local</span>
-              <p>{{ chamado.local }}</p>
+              <span>Justificativa</span>
+              <p>{{ chamado.justificativa_avaliacao }}</p>
             </div>
-  
-            <div class="informacao">
-              <span>Tipo</span>
-              <p>{{ obterNomeTipo(chamado.tipo) }}</p>
-            </div>
-  
-            <div class="informacao">
-              <span>Urgência</span>
-              <p>
-                <span
-                  class="etiqueta"
-                  [class.urgencia-alta]="chamado.urgencia === 'Alta' || chamado.urgencia === 'Critica'"
-                >
-                  {{ obterNomeUrgencia(chamado.urgencia) }}
-                </span>
-              </p>
-            </div>
-  
-            <div class="informacao">
-              <span>Situação atual</span>
-              <p>
-                <span class="etiqueta">
-                  {{ obterNomeSituacao(chamado.situacao_atual) }}
-                </span>
-              </p>
-            </div>
-  
-          </section>
-  
-          <section class="secao">
-            <h3>Datas</h3>
-  
-            <div class="informacao">
-              <span>Data de abertura</span>
-              <p>{{ chamado.data_abertura | date:'dd/MM/yyyy HH:mm' }}</p>
-            </div>
-  
-            @if (chamado.data_avaliacao) {
-              <div class="informacao">
-                <span>Data da avaliação</span>
-                <p>{{ chamado.data_avaliacao | date:'dd/MM/yyyy HH:mm' }}</p>
-              </div>
-            }
-  
-            @if (chamado.data_resolucao) {
-              <div class="informacao">
-                <span>Data da resolução</span>
-                <p>{{ chamado.data_resolucao | date:'dd/MM/yyyy HH:mm' }}</p>
-              </div>
-            }
-          </section>
-  
-          <section class="secao">
-            <h3>Responsáveis</h3>
-  
-            <div class="informacao">
-              <span>Trabalhador responsável</span>
-              <p>#{{ chamado.trabalhador_id }}</p>
-            </div>
-  
-            <div class="informacao">
-              <span>Profissional SST</span>
-              <p>
-                @if (chamado.profissional_sst_id) {
-                  #{{ chamado.profissional_sst_id }}
-                } @else {
-                  Ainda não atribuído
-                }
-              </p>
-            </div>
-          </section>
-  
-          <section class="secao">
-            <h3>Evidências</h3>
-  
-            @if (chamado.evidencia) {
-              <p class="texto-evidencia">
-                {{ chamado.evidencia }}
-              </p>
-            } @else {
-              <p class="texto-vazio">
-                Nenhuma evidência registrada.
-              </p>
-            }
-          </section>
-  
-          <section class="secao">
-            <h3>Comentários</h3>
-  
-            @if (chamado.comentarios) {
-              <p class="texto-evidencia">
-                {{ chamado.comentarios }}
-              </p>
-            } @else {
-              <p class="texto-vazio">
-                Nenhum comentário registrado.
-              </p>
-            }
-          </section>
-  
-          <section class="secao">
-            <h3>Avaliação</h3>
-  
-            <div class="informacao">
-              <span>Decisão</span>
-              <p>
-                @if (chamado.decisao === 'AnaliseRemota') {
-                  Análise remota
-                } @else if (chamado.decisao === 'InspecaoFisica') {
-                  Inspeção física
-                } @else {
-                  Aguardando avaliação
-                }
-              </p>
-            </div>
-  
-            @if (chamado.justificativa_avaliacao) {
-              <div class="informacao">
-                <span>Justificativa</span>
-                <p>{{ chamado.justificativa_avaliacao }}</p>
-              </div>
-            }
-          </section>
-  
-        </div>
-      }
-  
-      <footer class="drawer-rodape">
-        <button
-          type="button"
-          class="botao-voltar"
-          (click)="fecharDrawer()"
-        >
-          Voltar
-        </button>
-      </footer>
-  
-    </aside>
+          }
+        </section>
+
+      </div>
+    }
+
+    <footer class="drawer-rodape">
+      <button
+        type="button"
+        class="botao-voltar"
+        (click)="fecharDrawer()"
+      >
+        Voltar
+      </button>
+    </footer>
+
+  </aside>
   
 </div>
   
