@@ -101,4 +101,14 @@ export class MeusChamados implements OnInit {
 
     return nomes[situacao];
   }
+
+  obterNomeTipo(tipo: string): string {
+    const nomes: Record<string, string> = {
+      Momento: 'Momento',
+      Protocolo_Programado: 'Protocolo programado',
+      Protocolo_Nao_Programado: 'Protocolo não programado'
+    };
+  
+    return nomes[tipo] ?? tipo;
+  }
 }
