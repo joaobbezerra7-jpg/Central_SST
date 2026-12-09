@@ -28,6 +28,9 @@ export interface Inspecao {
   data_agendada: string;
   situacao: SituacaoInspecao;
   data_criacao?: string;
+
+  checklist_id: number;
+  checklist_versao: number;
 }
 
 // Dados necessários para cadastrar uma inspeção
@@ -38,6 +41,9 @@ export interface CriarInspecao {
   local: string;
   responsavel_id: number;
   data_agendada: string;
+
+  checklist_id: number;
+  checklist_versao: number;
 }
 
 @Injectable({
