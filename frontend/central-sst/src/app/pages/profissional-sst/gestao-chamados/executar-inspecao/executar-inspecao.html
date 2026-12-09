@@ -1,0 +1,154 @@
+
+<div class="pagina-execucao">
+
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 2 · GESTÃO DE INSPEÇÕES</span>
+        <h1>Execução de Inspeção</h1>
+        <p>Preencha os resultados dos itens avaliados durante a inspeção.</p>
+      </div>
+    </header>
+  
+    <!-- Carregamento -->
+    <div class="mensagem carregando" *ngIf="carregando">
+      Carregando checklist...
+    </div>
+  
+    <!-- Erro -->
+    <div class="mensagem erro" *ngIf="mensagemErro">
+      {{ mensagemErro }}
+    </div>
+  
+    <!-- Conteúdo -->
+    <ng-container *ngIf="checklist && !carregando">
+  
+      <section class="card resumo-checklist">
+        <div>
+          <span class="rotulo">Checklist utilizado</span>
+          <h2>{{ checklist.titulo }}</h2>
+          <p>{{ checklist.descricao }}</p>
+        </div>
+  
+        <div class="informacoes">
+          <span>Categoria: {{ checklist.categoria }}</span>
+          <span>Versão: {{ checklist.versao }}</span>
+          <span>Itens: {{ checklist.itens.length }}</span>
+        </div>
+      </section>
+  
+      <section class="indicadores">
+        <div class="card indicador">
+          <span>Total de itens</span>
+          <strong>{{ checklist.itens.length }}</strong>
+        </div>
+  
+        <div class="card indicador">
+          <span>Não conformidades</span>
+          <strong>{{ totalNaoConformes() }}</strong>
+        </div>
+      </section>
+  
+      <section class="lista-itens">
+  
+        <div class="titulo-secao">
+          <h2>Itens da inspeção</h2>
+          <p>Avalie cada item e registre as informações necessárias.</p>
+        </div>
+  
+        <article
+          class="card item-inspecao"
+          *ngFor="let item of checklist.itens"
+        >
+  
+          <div class="cabecalho-item">
+            <div>
+              <span class="numero-item">Item {{ item.id }}</span>
+              <h3>{{ item.descricao }}</h3>
+            </div>
+  
+            <span
+              class="obrigatorio"
+              *ngIf="item.obrigatorio"
+            >
+              Obrigatório
+            </span>
+          </div>
+  
+          <div class="campo">
+            <label>Resultado da avaliação</label>
+  
+            <select
+              [ngModel]="obterResposta(item)?.resultado"
+              (ngModelChange)="atualizarResultado(item.id, $event)"
+            >
+              <option value="Conforme">Conforme</option>
+              <option value="NaoConforme">Não conforme</option>
+              <option value="NaoAplicavel">Não aplicável</option>
+            </select>
+          </div>
+  
+          <div class="campo">
+            <label>Observações</label>
+  
+            <textarea
+              [(ngModel)]="obterResposta(item)!.observacao"
+              placeholder="Descreva suas observações sobre este item..."
+              rows="3"
+            ></textarea>
+          </div>
+  
+          <div
+            class="campos-achado"
+            *ngIf="obterResposta(item)?.resultado === 'NaoConforme'"
+          >
+  
+            <div class="campo">
+              <label>Gravidade do achado</label>
+  
+              <select
+                [ngModel]="obterResposta(item)?.gravidade"
+                (ngModelChange)="atualizarGravidade(item.id, $event)"
+              >
+                <option [ngValue]="undefined">Selecione a gravidade</option>
+                <option value="Baixa">Baixa</option>
+                <option value="Media">Média</option>
+                <option value="Alta">Alta</option>
+                <option value="Critica">Crítica</option>
+              </select>
+            </div>
+  
+            <div class="campo">
+              <label>Ação recomendada</label>
+  
+              <textarea
+                [(ngModel)]="obterResposta(item)!.acao_recomendada"
+                placeholder="Descreva a ação recomendada..."
+                rows="3"
+              ></textarea>
+            </div>
+  
+          </div>
+  
+        </article>
+  
+      </section>
+  
+        <footer class="rodape-acoes">
+            <div>
+                <strong>{{ totalNaoConformes() }}</strong>
+                <span>não conformidade(s) identificada(s)</span>
+            </div>
+    
+            <button
+                type="button"
+                class="botao-finalizar"
+                (click)="finalizarExecucao()"
+            >
+                Finalizar inspeção
+            </button>
+        </footer>
+  
+    </ng-container>
+  
+</div>
+  
