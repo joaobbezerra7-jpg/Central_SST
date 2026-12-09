@@ -63,6 +63,20 @@ export const routes: Routes = [
       import('./pages/profissional-sst/gestao-inspecoes/gestao-inspecoes')
         .then(m => m.GestaoInspecoes)
   },
+  // GERENCIAMENTO DE CHECKLISTS
+
+  {
+    path: 'profissional-sst/checklists',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/profissional-sst/gerenciar-checklists/gerenciar-checklists')
+        .then(m => m.GerenciarChecklists)
+  },
 
   {
     path: '**',
