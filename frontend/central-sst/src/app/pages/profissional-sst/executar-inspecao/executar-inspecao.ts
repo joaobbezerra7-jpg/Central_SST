@@ -134,6 +134,38 @@ export class ExecutarInspecao implements OnInit {
     }
   }
 
+  adicionarEvidencias(itemId: number, evento: Event): void {
+    const input = evento.target as HTMLInputElement;
+  
+    if (!input.files || input.files.length === 0) {
+      return;
+    }
+  
+    const resposta = this.respostas.find(
+      item => item.item_checklist_id === itemId
+    );
+  
+    if (!resposta) {
+      return;
+    }
+  
+    const arquivos = Array.from(input.files);
+  
+    if (!resposta.evidencias) {
+      resposta.evidencias = [];
+    }
+  
+    arquivos.forEach(arquivo => {
+      resposta.evidencias!.push({
+        nome: arquivo.name,
+        arquivo
+      });
+    });
+  
+    // Permite selecionar novamente o mesmo arquivo.
+    input.value = '';
+  }
+
 
   totalNaoConformes(): number {
     return this.respostas.filter(
