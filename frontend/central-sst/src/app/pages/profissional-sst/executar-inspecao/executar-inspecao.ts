@@ -142,58 +142,48 @@ export class ExecutarInspecao implements OnInit {
   }
 
 
-    validarExecucao(): boolean {
-
-        this.mensagemValidacao = '';
-
-        if (!this.checklist) {
-        this.mensagemValidacao = 'Nenhum checklist foi carregado.';
-        return false;
-        }
-
-        const itensObrigatoriosPendentes = this.checklist.itens.filter(item => {
-
-        if (!item.obrigatorio) {
-            return false;
-        }
-
-        const resposta = this.obterResposta(item);
-
-        return !resposta?.resultado;
-        });
-
-        if (itensObrigatoriosPendentes.length > 0) {
-        this.mensagemValidacao =
-            'Preencha o resultado de todos os itens obrigatórios.';
-        return false;
-        }
-
-        const naoConformidades = this.respostas.filter(
-        resposta => resposta.resultado === 'NaoConforme'
-        );
-
-        const achadosSemGravidade = naoConformidades.filter(
-        resposta => !resposta.gravidade
-        );
-
-        if (achadosSemGravidade.length > 0) {
-        this.mensagemValidacao =
-            'Informe a gravidade de todos os achados não conformes.';
-        return false;
-        }
-
-        const achadosCriticos = naoConformidades.filter(
-        resposta => resposta.gravidade === 'Critica'
-        );
-
-        if (achadosCriticos.length > 0) {
-        this.mensagemValidacao =
-            'Existem achados críticos. Siga o procedimento de comunicação imediata antes de finalizar.';
-        return false;
-        }
-
-        return true;
+  validarExecucao(): boolean {
+    this.mensagemValidacao = '';
+  
+    if (!this.checklist) {
+      this.mensagemValidacao = 'Nenhum checklist foi carregado.';
+      return false;
     }
+  
+    // Verifica se todos os itens obrigatórios foram avaliados.
+    const itensObrigatoriosPendentes = this.checklist.itens.filter(item => {
+      if (!item.obrigatorio) {
+        return false;
+      }
+  
+      const resposta = this.obterResposta(item);
+  
+      return !resposta || resposta.resultado === '';
+    });
+  
+    if (itensObrigatoriosPendentes.length > 0) {
+      this.mensagemValidacao =
+        'Preencha o resultado de todos os itens obrigatórios.';
+      return false;
+    }
+  
+    // Verifica se os achados não conformes possuem gravidade.
+    const naoConformidades = this.respostas.filter(
+      resposta => resposta.resultado === 'NaoConforme'
+    );
+  
+    const achadosSemGravidade = naoConformidades.filter(
+      resposta => !resposta.gravidade
+    );
+  
+    if (achadosSemGravidade.length > 0) {
+      this.mensagemValidacao =
+        'Informe a gravidade de todos os achados não conformes.';
+      return false;
+    }
+  
+    return true;
+  }
   
 
   
