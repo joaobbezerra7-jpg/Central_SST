@@ -24,6 +24,10 @@ export class GerenciarNaoConformidades implements OnInit {
 
   naoConformidades: NaoConformidade[] = [];
 
+  // Controle dos detalhes
+  naoConformidadeSelecionada: NaoConformidade | null = null;
+  mostrarDetalhes = false;
+
   carregando = false;
   mensagemErro = '';
 
@@ -34,6 +38,16 @@ export class GerenciarNaoConformidades implements OnInit {
 
   ngOnInit(): void {
     this.carregarNaoConformidades();
+  }
+
+  abrirDetalhes(item: NaoConformidade): void {
+    this.naoConformidadeSelecionada = item;
+    this.mostrarDetalhes = true;
+  }
+  
+  fecharDetalhes(): void {
+    this.naoConformidadeSelecionada = null;
+    this.mostrarDetalhes = false;
   }
 
   carregarNaoConformidades(): void {
