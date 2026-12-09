@@ -151,6 +151,35 @@ export class ExecutarInspecao implements OnInit {
   
     const arquivos = Array.from(input.files);
   
+    const formatosPermitidos = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ];
+  
+    const tamanhoMaximo = 10 * 1024 * 1024;
+  
+    for (const arquivo of arquivos) {
+      if (!formatosPermitidos.includes(arquivo.type)) {
+        this.mensagemErro =
+          `O arquivo "${arquivo.name}" possui um formato não permitido.`;
+        input.value = '';
+        return;
+      }
+  
+      if (arquivo.size > tamanhoMaximo) {
+        this.mensagemErro =
+          `O arquivo "${arquivo.name}" ultrapassa o limite de 10 MB.`;
+        input.value = '';
+        return;
+      }
+    }
+  
+    this.mensagemErro = '';
+  
     if (!resposta.evidencias) {
       resposta.evidencias = [];
     }
@@ -162,7 +191,6 @@ export class ExecutarInspecao implements OnInit {
       });
     });
   
-    // Permite selecionar novamente o mesmo arquivo.
     input.value = '';
   }
 
