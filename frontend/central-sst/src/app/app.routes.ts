@@ -85,6 +85,13 @@ export const routes: Routes = [
       import('./pages/profissional-sst/gerenciar-nao-conformidades/gerenciar-nao-conformidades')
         .then(m => m.GerenciarNaoConformidades)
   },
+  {
+    path: 'profissional-sst/inspecoes/:id/executar',
+    canActivate: [authGuard, perfilGuard(['ProfissionalSST'])],
+    loadComponent: () =>
+      import('./pages/profissional-sst/executar-inspecao/executar-inspecao')
+        .then(m => m.ExecutarInspecao)
+  },
 
   {
     path: '**',
