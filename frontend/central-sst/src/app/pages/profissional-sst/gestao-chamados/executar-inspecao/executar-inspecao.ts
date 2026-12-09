@@ -35,6 +35,7 @@ export class ExecutarInspecao implements OnInit {
 
   carregando = false;
   mensagemErro = '';
+  mensagemValidacao = '';
 
   respostas: RespostaItemInspecao[] = [];
 
@@ -140,18 +141,80 @@ export class ExecutarInspecao implements OnInit {
     ).length;
   }
 
-  finalizarExecucao(): void {
-    if (!this.checklist) {
-      return;
+
+    validarExecucao(): boolean {
+
+        this.mensagemValidacao = '';
+
+        if (!this.checklist) {
+        this.mensagemValidacao = 'Nenhum checklist foi carregado.';
+        return false;
+        }
+
+        const itensObrigatoriosPendentes = this.checklist.itens.filter(item => {
+
+        if (!item.obrigatorio) {
+            return false;
+        }
+
+        const resposta = this.obterResposta(item);
+
+        return !resposta?.resultado;
+        });
+
+        if (itensObrigatoriosPendentes.length > 0) {
+        this.mensagemValidacao =
+            'Preencha o resultado de todos os itens obrigatórios.';
+        return false;
+        }
+
+        const naoConformidades = this.respostas.filter(
+        resposta => resposta.resultado === 'NaoConforme'
+        );
+
+        const achadosSemGravidade = naoConformidades.filter(
+        resposta => !resposta.gravidade
+        );
+
+        if (achadosSemGravidade.length > 0) {
+        this.mensagemValidacao =
+            'Informe a gravidade de todos os achados não conformes.';
+        return false;
+        }
+
+        const achadosCriticos = naoConformidades.filter(
+        resposta => resposta.gravidade === 'Critica'
+        );
+
+        if (achadosCriticos.length > 0) {
+        this.mensagemValidacao =
+            'Existem achados críticos. Siga o procedimento de comunicação imediata antes de finalizar.';
+        return false;
+        }
+
+        return true;
     }
+  
 
-    const dados = {
-      inspecao_id: this.inspecaoId,
-      checklist_id: this.checklist.id,
-      checklist_versao: this.checklist.versao,
-      respostas: this.respostas
-    };
+  
+    finalizarExecucao(): void {
 
-    console.log('Dados da execução:', dados);
-  }
+        if (!this.validarExecucao()) {
+            return;
+        }
+    
+        if (!this.checklist) {
+            return;
+        }
+    
+        const dados = {
+            inspecao_id: this.inspecaoId,
+            checklist_id: this.checklist.id,
+            checklist_versao: this.checklist.versao,
+            respostas: this.respostas
+        };
+    
+        console.log('Dados da execução:', dados);
+    }
+  
 }
