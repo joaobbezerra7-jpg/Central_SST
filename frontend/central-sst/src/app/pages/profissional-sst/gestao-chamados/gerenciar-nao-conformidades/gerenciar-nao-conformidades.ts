@@ -42,7 +42,7 @@ export class GerenciarNaoConformidades implements OnInit {
 
     // A listagem geral depende da definição do endpoint pelo backend.
     // Por enquanto, a consulta utiliza a rota geral provisória.
-    this.service['listarPorInspecao'](0).subscribe({
+    this.service.listar().subscribe({
       next: (dados) => {
         this.naoConformidades = dados;
         this.carregando = false;

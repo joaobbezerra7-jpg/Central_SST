@@ -71,6 +71,10 @@ export class NaoConformidadesService {
   // Endpoint provisório, aguardando definição do backend.
   private apiUrl = '/nao-conformidades';
 
+  listar(): Observable<NaoConformidade[]> {
+    return this.http.get<NaoConformidade[]>(this.apiUrl);
+  }
+
   listarPorInspecao(
     inspecaoId: number
   ): Observable<NaoConformidade[]> {
