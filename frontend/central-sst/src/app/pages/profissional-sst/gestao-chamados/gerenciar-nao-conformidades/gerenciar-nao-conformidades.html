@@ -108,36 +108,47 @@
             <table>
                 <thead>
                     <tr>
-                    <th>Título</th>
-                    <th>Inspeção</th>
-                    <th>Gravidade</th>
-                    <th>Tratamento</th>
-                    <th>Situação</th>
+                        <th>Título</th>
+                        <th>Inspeção</th>
+                        <th>Gravidade</th>
+                        <th>Tratamento</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
         
                 <tbody>
                     <tr *ngFor="let item of naoConformidadesFiltradas">
         
-                    <td>
-                        <strong>{{ item.titulo }}</strong>
-                        <small>{{ item.descricao }}</small>
-                    </td>
-        
-                    <td>#{{ item.inspecao_id }}</td>
-        
-                    <td>
-                        <span
-                        class="badge-gravidade"
-                        [ngClass]="'gravidade-' + item.gravidade.toLowerCase()"
-                        >
-                        {{ formatarGravidade(item.gravidade) }}
-                        </span>
-                    </td>
-        
-                    <td>{{ formatarTratamento(item.tipo_tratamento) }}</td>
-        
-                    <td>{{ formatarSituacao(item.situacao) }}</td>
+                        <td>
+                            <strong>{{ item.titulo }}</strong>
+                            <small>{{ item.descricao }}</small>
+                        </td>
+            
+                        <td>#{{ item.inspecao_id }}</td>
+            
+                        <td>
+                            <span
+                            class="badge-gravidade"
+                            [ngClass]="'gravidade-' + item.gravidade.toLowerCase()"
+                            >
+                            {{ formatarGravidade(item.gravidade) }}
+                            </span>
+                        </td>
+            
+                        <td>{{ formatarTratamento(item.tipo_tratamento) }}</td>
+            
+                        <td>{{ formatarSituacao(item.situacao) }}</td>
+
+                        <td>
+                            <button
+                            type="button"
+                            class="botao-detalhes"
+                            (click)="abrirDetalhes(item)"
+                            >
+                                Ver detalhes
+                            </button>
+                        </td>
         
                     </tr>
                 </tbody>
