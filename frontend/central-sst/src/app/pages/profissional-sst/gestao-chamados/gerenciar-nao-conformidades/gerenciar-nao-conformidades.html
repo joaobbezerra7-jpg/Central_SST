@@ -1,0 +1,151 @@
+
+<div class="pagina-nao-conformidades">
+
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 2 · GESTÃO DE INSPEÇÕES</span>
+        <h1>Não Conformidades</h1>
+        <p>Visualize e acompanhe os achados identificados nas inspeções.</p>
+      </div>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">
+      {{ mensagemErro }}
+    </div>
+  
+    <!-- Indicadores -->
+    <section class="indicadores">
+  
+      <div class="card indicador">
+        <span>Total de achados</span>
+        <strong>{{ naoConformidades.length }}</strong>
+      </div>
+  
+      <div class="card indicador">
+        <span>Achados críticos</span>
+        <strong>{{ totalCriticas }}</strong>
+      </div>
+  
+      <div class="card indicador">
+        <span>Achados abertos</span>
+        <strong>{{ totalAbertas }}</strong>
+      </div>
+  
+      <div class="card indicador">
+        <span>Encaminhamentos</span>
+        <strong>{{ totalEncaminhamentos }}</strong>
+      </div>
+  
+    </section>
+  
+    <!-- Filtros -->
+    <section class="card filtros">
+  
+      <div class="campo pesquisa">
+        <label for="pesquisa">Pesquisar achado</label>
+        <input
+          id="pesquisa"
+          type="text"
+          [(ngModel)]="pesquisa"
+          placeholder="Pesquise pelo título ou descrição..."
+        >
+      </div>
+  
+      <div class="campo">
+        <label for="gravidade">Gravidade</label>
+        <select id="gravidade" [(ngModel)]="filtroGravidade">
+          <option value="">Todas</option>
+          <option value="Baixa">Baixa</option>
+          <option value="Media">Média</option>
+          <option value="Alta">Alta</option>
+          <option value="Critica">Crítica</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="situacao">Situação</label>
+        <select id="situacao" [(ngModel)]="filtroSituacao">
+          <option value="">Todas</option>
+          <option value="Aberta">Aberta</option>
+          <option value="EmTratamento">Em tratamento</option>
+          <option value="AguardandoRetorno">Aguardando retorno</option>
+          <option value="Resolvida">Resolvida</option>
+          <option value="Cancelada">Cancelada</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="tratamento">Tipo de tratamento</label>
+        <select id="tratamento" [(ngModel)]="filtroTratamento">
+          <option value="">Todos</option>
+          <option value="Observacao">Observação</option>
+          <option value="Encaminhamento">Encaminhamento</option>
+        </select>
+      </div>
+  
+    </section>
+  
+    <!-- Tabela -->
+    <section class="card tabela-container">
+  
+        <div class="titulo-tabela">
+            <h2>Achados registrados</h2>
+            <span>{{ naoConformidadesFiltradas.length }} registro(s)</span>
+        </div>
+    
+        <div class="estado-carregamento" *ngIf="carregando">
+            Carregando não conformidades...
+        </div>
+    
+        <div class="tabela-vazia"
+            *ngIf="!carregando && naoConformidadesFiltradas.length === 0">
+            Nenhuma não conformidade encontrada.
+        </div>
+  
+        <div class="tabela-responsiva"
+            *ngIf="!carregando && naoConformidadesFiltradas.length > 0">
+    
+            <table>
+                <thead>
+                    <tr>
+                    <th>Título</th>
+                    <th>Inspeção</th>
+                    <th>Gravidade</th>
+                    <th>Tratamento</th>
+                    <th>Situação</th>
+                    </tr>
+                </thead>
+        
+                <tbody>
+                    <tr *ngFor="let item of naoConformidadesFiltradas">
+        
+                    <td>
+                        <strong>{{ item.titulo }}</strong>
+                        <small>{{ item.descricao }}</small>
+                    </td>
+        
+                    <td>#{{ item.inspecao_id }}</td>
+        
+                    <td>
+                        <span
+                        class="badge-gravidade"
+                        [ngClass]="'gravidade-' + item.gravidade.toLowerCase()"
+                        >
+                        {{ formatarGravidade(item.gravidade) }}
+                        </span>
+                    </td>
+        
+                    <td>{{ formatarTratamento(item.tipo_tratamento) }}</td>
+        
+                    <td>{{ formatarSituacao(item.situacao) }}</td>
+        
+                    </tr>
+                </tbody>
+            </table>
+    
+        </div>
+  
+    </section>
+  
+</div>
+  
