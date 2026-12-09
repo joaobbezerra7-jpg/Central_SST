@@ -187,24 +187,23 @@ export class ExecutarInspecao implements OnInit {
   
 
   
-    finalizarExecucao(): void {
-
-        if (!this.validarExecucao()) {
-            return;
-        }
-    
-        if (!this.checklist) {
-            return;
-        }
-    
-        const dados = {
-            inspecao_id: this.inspecaoId,
-            checklist_id: this.checklist.id,
-            checklist_versao: this.checklist.versao,
-            respostas: this.respostas
-        };
-    
-        console.log('Dados da execução:', dados);
+  finalizarExecucao(): void {
+    if (!this.validarExecucao()) {
+      return;
     }
+  
+    if (!this.checklist) {
+      return;
+    }
+  
+    const dados = {
+      inspecao_id: this.inspecaoId,
+      checklist_id: this.checklist.id,
+      checklist_versao: this.checklist.versao,
+      respostas: this.respostas
+    };
+  
+    console.log('Dados da execução:', dados);
+  }
   
 }
