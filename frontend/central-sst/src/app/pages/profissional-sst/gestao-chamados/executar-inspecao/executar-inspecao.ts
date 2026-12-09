@@ -1,0 +1,135 @@
+
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+
+import {
+  ChecklistsService,
+  Checklist,
+  ItemChecklist
+} from '../../../../core/services/checklists';
+
+import {
+  ResultadoItemInspecao,
+  GravidadeAchado,
+  RespostaItemInspecao
+} from '../../../../core/services/execucoes-inspecoes';
+
+@Component({
+  selector: 'app-executar-inspecao',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './executar-inspecao.html',
+  styleUrl: './executar-inspecao.css'
+})
+export class ExecutarInspecao implements OnInit {
+
+  private route = inject(ActivatedRoute);
+  private checklistsService = inject(ChecklistsService);
+
+  inspecaoId = 0;
+  checklistId = 0;
+
+  checklist?: Checklist;
+
+  carregando = false;
+  mensagemErro = '';
+
+  respostas: RespostaItemInspecao[] = [];
+
+  ngOnInit(): void {
+    this.inspecaoId = Number(
+      this.route.snapshot.paramMap.get('id')
+    );
+
+    this.carregarChecklist();
+  }
+
+  carregarChecklist(): void {
+    this.carregando = true;
+    this.mensagemErro = '';
+
+    // O ID do checklist será recebido pela rota.
+    this.checklistId = Number(
+      this.route.snapshot.queryParamMap.get('checklistId')
+    );
+
+    if (!this.checklistId) {
+      this.mensagemErro = 'Nenhum checklist foi informado.';
+      this.carregando = false;
+      return;
+    }
+
+    this.checklistsService.buscarPorId(this.checklistId).subscribe({
+      next: (dados) => {
+        this.checklist = dados;
+
+        this.respostas = dados.itens.map((item) => ({
+          item_checklist_id: item.id,
+          resultado: 'Conforme',
+          observacao: ''
+        }));
+
+        this.carregando = false;
+      },
+      error: () => {
+        this.mensagemErro = 'Não foi possível carregar o checklist.';
+        this.carregando = false;
+      }
+    });
+  }
+
+  obterResposta(item: ItemChecklist): RespostaItemInspecao | undefined {
+    return this.respostas.find(
+      resposta => resposta.item_checklist_id === item.id
+    );
+  }
+
+  atualizarResultado(
+    itemId: number,
+    resultado: ResultadoItemInspecao
+  ): void {
+    const resposta = this.respostas.find(
+      item => item.item_checklist_id === itemId
+    );
+
+    if (resposta) {
+      resposta.resultado = resultado;
+    }
+  }
+
+  atualizarGravidade(
+    itemId: number,
+    gravidade: GravidadeAchado
+  ): void {
+    const resposta = this.respostas.find(
+      item => item.item_checklist_id === itemId
+    );
+
+    if (resposta) {
+      resposta.gravidade = gravidade;
+    }
+  }
+
+  totalNaoConformes(): number {
+    return this.respostas.filter(
+      resposta => resposta.resultado === 'NaoConforme'
+    ).length;
+  }
+
+  finalizarExecucao(): void {
+    if (!this.checklist) {
+      return;
+    }
+
+    const dados = {
+      inspecao_id: this.inspecaoId,
+      checklist_id: this.checklist.id,
+      checklist_versao: this.checklist.versao,
+      respostas: this.respostas
+    };
+
+    console.log('Dados da execução:', dados);
+  }
+}
