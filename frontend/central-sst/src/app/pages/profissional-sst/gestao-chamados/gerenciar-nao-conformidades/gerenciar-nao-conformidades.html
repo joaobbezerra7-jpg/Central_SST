@@ -157,6 +157,112 @@
         </div>
   
     </section>
+
+    <!-- Modal de detalhes da não conformidade -->
+    <div
+    class="sobreposicao-modal"
+    *ngIf="mostrarDetalhes && naoConformidadeSelecionada"
+    >
+        <section
+        class="modal-detalhes"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-detalhes"
+        >
+            <header class="cabecalho-modal">
+                <div>
+                <span class="identificacao">DETALHES DO ACHADO</span>
+                <h2 id="titulo-detalhes">
+                    {{ naoConformidadeSelecionada.titulo }}
+                </h2>
+                </div>
+
+                <button
+                type="button"
+                class="botao-fechar"
+                (click)="fecharDetalhes()"
+                aria-label="Fechar"
+                >
+                ×
+                </button>
+            </header>
+
+            <div class="conteudo-modal">
+                <div class="detalhe-campo">
+                <span>Descrição</span>
+                <p>{{ naoConformidadeSelecionada.descricao }}</p>
+                </div>
+
+                <div class="grade-detalhes">
+                <div class="detalhe-campo">
+                    <span>Inspeção</span>
+                    <p>#{{ naoConformidadeSelecionada.inspecao_id }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Item do checklist</span>
+                    <p>{{ naoConformidadeSelecionada.item_checklist_id ?? 'Não informado' }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Gravidade</span>
+                    <p>{{ formatarGravidade(naoConformidadeSelecionada.gravidade) }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Tipo de tratamento</span>
+                    <p>{{ formatarTratamento(naoConformidadeSelecionada.tipo_tratamento) }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Situação</span>
+                    <p>{{ formatarSituacao(naoConformidadeSelecionada.situacao) }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Responsável</span>
+                    <p>{{ naoConformidadeSelecionada.responsavel_nome || 'Não definido' }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Risco relacionado</span>
+                    <p>{{ naoConformidadeSelecionada.risco_id ?? 'Nenhum risco relacionado' }}</p>
+                </div>
+
+                <div class="detalhe-campo">
+                    <span>Data de criação</span>
+                    <p>
+                    {{
+                        naoConformidadeSelecionada.data_criacao
+                        ? (naoConformidadeSelecionada.data_criacao | date:'dd/MM/yyyy HH:mm')
+                        : 'Não informada'
+                    }}
+                    </p>
+                </div>
+                </div>
+
+                <div class="detalhe-campo">
+                <span>Ação recomendada</span>
+                <p>
+                    {{
+                    naoConformidadeSelecionada.acao_recomendada ||
+                    'Nenhuma ação recomendada registrada.'
+                    }}
+                </p>
+                </div>
+            </div>
+
+            <footer class="rodape-modal">
+                <button
+                type="button"
+                class="botao-secundario"
+                (click)="fecharDetalhes()"
+                >
+                    Fechar
+                </button>
+            </footer>
+        </section>
+    </div>
   
 </div>
   
