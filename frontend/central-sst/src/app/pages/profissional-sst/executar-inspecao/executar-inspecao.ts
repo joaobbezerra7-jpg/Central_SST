@@ -68,7 +68,7 @@ export class ExecutarInspecao implements OnInit {
 
         this.respostas = dados.itens.map((item) => ({
           item_checklist_id: item.id,
-          resultado: 'Conforme',
+          resultado: '',
           observacao: ''
         }));
 

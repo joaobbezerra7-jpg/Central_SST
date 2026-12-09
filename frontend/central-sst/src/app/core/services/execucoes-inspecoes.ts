@@ -6,7 +6,8 @@ import { Observable } from 'rxjs';
 export type ResultadoItemInspecao =
   | 'Conforme'
   | 'NaoConforme'
-  | 'NaoAplicavel';
+  | 'NaoAplicavel'
+  | '';
 
 // Gravidade de um achado
 export type GravidadeAchado =
