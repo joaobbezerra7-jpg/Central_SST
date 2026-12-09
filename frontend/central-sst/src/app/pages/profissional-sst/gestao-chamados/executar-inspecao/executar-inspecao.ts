@@ -112,6 +112,28 @@ export class ExecutarInspecao implements OnInit {
     }
   }
 
+
+  atualizarObservacao(itemId: number, observacao: string): void {
+    const resposta = this.respostas.find(
+      item => item.item_checklist_id === itemId
+    );
+
+    if (resposta) {
+      resposta.observacao = observacao;
+    }
+  }
+
+  atualizarAcaoRecomendada(itemId: number, acao: string): void {
+    const resposta = this.respostas.find(
+      item => item.item_checklist_id === itemId
+    );
+
+    if (resposta) {
+      resposta.acao_recomendada = acao;
+    }
+  }
+
+
   totalNaoConformes(): number {
     return this.respostas.filter(
       resposta => resposta.resultado === 'NaoConforme'
