@@ -91,9 +91,10 @@
             <label>Observações</label>
   
             <textarea
-              [(ngModel)]="obterResposta(item)!.observacao"
-              placeholder="Descreva suas observações sobre este item..."
-              rows="3"
+                [ngModel]="obterResposta(item)?.observacao"
+                (ngModelChange)="atualizarObservacao(item.id, $event)"
+                placeholder="Descreva suas observações sobre este item..."
+                rows="3"
             ></textarea>
           </div>
   
@@ -120,11 +121,12 @@
             <div class="campo">
               <label>Ação recomendada</label>
   
-              <textarea
-                [(ngModel)]="obterResposta(item)!.acao_recomendada"
-                placeholder="Descreva a ação recomendada..."
-                rows="3"
-              ></textarea>
+                <textarea
+                    [ngModel]="obterResposta(item)?.acao_recomendada"
+                    (ngModelChange)="atualizarAcaoRecomendada(item.id, $event)"
+                    placeholder="Descreva a ação recomendada..."
+                    rows="3"
+                ></textarea>
             </div>
   
           </div>
