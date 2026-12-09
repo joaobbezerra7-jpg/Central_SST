@@ -7,7 +7,7 @@ import {
   ChecklistsService,
   Checklist,
   CriarChecklist
-} from '../../../../core/services/checklists';
+} from '../../../core/services/checklists';
 
 @Component({
   selector: 'app-gerenciar-checklists',
