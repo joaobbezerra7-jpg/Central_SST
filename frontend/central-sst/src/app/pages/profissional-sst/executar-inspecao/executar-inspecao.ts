@@ -8,13 +8,13 @@ import {
   ChecklistsService,
   Checklist,
   ItemChecklist
-} from '../../../../core/services/checklists';
+} from '../../../core/services/checklists';
 
 import {
   ResultadoItemInspecao,
   GravidadeAchado,
   RespostaItemInspecao
-} from '../../../../core/services/execucoes-inspecoes';
+} from '../../../core/services/execucoes-inspecoes';
 
 @Component({
   selector: 'app-executar-inspecao',
