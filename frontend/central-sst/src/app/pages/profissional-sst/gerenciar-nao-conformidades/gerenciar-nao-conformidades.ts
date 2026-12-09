@@ -9,7 +9,7 @@ import {
   GravidadeNaoConformidade,
   TipoTratamento,
   SituacaoNaoConformidade
-} from '../../../../core/services/nao-conformidades';
+} from '../../../core/services/nao-conformidades';
 
 @Component({
   selector: 'app-gerenciar-nao-conformidades',
