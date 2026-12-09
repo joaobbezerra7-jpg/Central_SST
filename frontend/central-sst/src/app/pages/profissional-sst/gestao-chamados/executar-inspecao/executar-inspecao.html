@@ -18,6 +18,10 @@
     <div class="mensagem erro" *ngIf="mensagemErro">
       {{ mensagemErro }}
     </div>
+
+    <div class="mensagem erro" *ngIf="mensagemValidacao">
+        {{ mensagemValidacao }}
+    </div>
   
     <!-- Conteúdo -->
     <ng-container *ngIf="checklist && !carregando">
