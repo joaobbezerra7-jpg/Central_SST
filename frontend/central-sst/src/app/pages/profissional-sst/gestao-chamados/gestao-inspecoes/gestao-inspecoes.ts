@@ -8,7 +8,7 @@ import {
   Inspecao,
   TipoInspecao,
   SituacaoInspecao
-} from '../../../core/services/inspecoes';
+} from '../../../../core/services/inspecoes';
 
 @Component({
   selector: 'app-gestao-inspecoes',
