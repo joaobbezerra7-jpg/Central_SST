@@ -139,10 +139,18 @@
               </span>
             </td>
   
-            <td>
-              <button class="botao-acao" type="button">
-                Detalhes
-              </button>
+            <td class="acoes-inspecao">
+                <button
+                  class="botao-acao"
+                  type="button"
+                  [routerLink]="[
+                    '/profissional-sst/inspecoes',
+                    inspecao.id,
+                    'executar'
+                  ]"
+                >
+                  Executar
+                </button>
             </td>
   
           </tr>

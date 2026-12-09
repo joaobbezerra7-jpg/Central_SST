@@ -32,6 +32,7 @@ export class ExecutarInspecao implements OnInit {
   checklistId = 0;
 
   checklist?: Checklist;
+  semChecklist = false;
 
   carregando = false;
   mensagemErro = '';
@@ -50,28 +51,33 @@ export class ExecutarInspecao implements OnInit {
   carregarChecklist(): void {
     this.carregando = true;
     this.mensagemErro = '';
-
-    // O ID do checklist será recebido pela rota.
+    this.mensagemValidacao = '';
+  
     this.checklistId = Number(
       this.route.snapshot.queryParamMap.get('checklistId')
     );
-
+  
+    // Permite executar a inspeção sem checklist.
     if (!this.checklistId) {
-      this.mensagemErro = 'Nenhum checklist foi informado.';
+      this.checklist = undefined;
+      this.respostas = [];
+      this.semChecklist = true;
       this.carregando = false;
       return;
     }
-
+  
+    this.semChecklist = false;
+  
     this.checklistsService.buscarPorId(this.checklistId).subscribe({
       next: (dados) => {
         this.checklist = dados;
-
+  
         this.respostas = dados.itens.map((item) => ({
           item_checklist_id: item.id,
           resultado: 'Conforme',
           observacao: ''
         }));
-
+  
         this.carregando = false;
       },
       error: () => {
