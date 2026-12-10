@@ -152,6 +152,10 @@
                   inspecao.id,
                   'executar'
                 ]"
+                [disabled]="
+                  inspecao.situacao === 'Concluida' ||
+                  inspecao.situacao === 'Cancelada'
+                "
               >
                 Executar
               </button>
