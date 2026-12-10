@@ -1,9 +1,11 @@
 ﻿import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-dashboard-trabalhador',
-  styleUrl: './dashboard-trabalhador.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './dashboard-trabalhador.html',
+  styleUrl: './dashboard-trabalhador.css'
 })
 export class DashboardTrabalhador {}
