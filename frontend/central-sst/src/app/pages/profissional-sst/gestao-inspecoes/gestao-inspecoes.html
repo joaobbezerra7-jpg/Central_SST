@@ -158,6 +158,18 @@
             >
               Executar
             </button>
+
+            <button
+              class="botao-acao botao-cancelar-inspecao"
+              type="button"
+              (click)="abrirCancelamento(inspecao)"
+              [disabled]="
+                inspecao.situacao === 'Concluida' ||
+                inspecao.situacao === 'Cancelada'
+              "
+            >
+              Cancelar
+            </button>
           </td>
 
         </tr>
@@ -395,6 +407,73 @@
           (click)="fecharDetalhes()"
         >
           Fechar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+    <!-- Modal de cancelamento -->
+  <div class="modal-fundo" *ngIf="mostrarCancelamento">
+
+    <div class="modal" *ngIf="inspecaoSelecionada">
+
+      <div class="modal-cabecalho">
+        <div>
+          <h2>Cancelar inspeção</h2>
+          <p>Informe o motivo do cancelamento.</p>
+        </div>
+
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharCancelamento()"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="campo">
+        <label>Inspeção</label>
+        <p>{{ inspecaoSelecionada.titulo }}</p>
+      </div>
+
+      <div class="campo">
+        <label for="justificativaCancelamento">
+          Justificativa do cancelamento *
+        </label>
+
+        <textarea
+          id="justificativaCancelamento"
+          name="justificativaCancelamento"
+          [(ngModel)]="justificativaCancelamento"
+          placeholder="Explique por que esta inspeção será cancelada..."
+          rows="4"
+          required
+          minlength="10"
+        ></textarea>
+
+        <small>
+          A justificativa deve conter pelo menos 10 caracteres.
+        </small>
+      </div>
+
+      <div class="modal-acoes">
+        <button
+          type="button"
+          class="botao-cancelar"
+          (click)="fecharCancelamento()"
+        >
+          Voltar
+        </button>
+
+        <button
+          type="button"
+          class="botao-salvar"
+          [disabled]="justificativaCancelamento.trim().length < 10"
+        >
+          Confirmar cancelamento
         </button>
       </div>
 

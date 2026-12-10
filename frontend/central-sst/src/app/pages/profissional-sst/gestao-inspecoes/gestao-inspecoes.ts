@@ -38,6 +38,10 @@ export class GestaoInspecoes implements OnInit {
   inspecaoSelecionada: Inspecao | null = null;
   mostrarDetalhes = false;
 
+  // Controle do cancelamento da inspeção
+  mostrarCancelamento = false;
+  justificativaCancelamento = '';
+
   carregando = false;
   mensagemErro = '';
 
@@ -108,6 +112,18 @@ export class GestaoInspecoes implements OnInit {
   
   fecharDetalhes(): void {
     this.mostrarDetalhes = false;
+    this.inspecaoSelecionada = null;
+  }
+
+  abrirCancelamento(inspecao: Inspecao): void {
+    this.inspecaoSelecionada = inspecao;
+    this.justificativaCancelamento = '';
+    this.mostrarCancelamento = true;
+  }
+  
+  fecharCancelamento(): void {
+    this.mostrarCancelamento = false;
+    this.justificativaCancelamento = '';
     this.inspecaoSelecionada = null;
   }
 
