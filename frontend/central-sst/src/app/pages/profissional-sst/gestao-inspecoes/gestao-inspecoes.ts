@@ -152,10 +152,12 @@ export class GestaoInspecoes implements OnInit {
         !this.filtroTipo ||
         inspecao.tipo === this.filtroTipo;
 
+      const termoPesquisa = this.pesquisa.trim().toLowerCase();
+
       const correspondePesquisa =
-        !this.pesquisa ||
-        inspecao.titulo.toLowerCase().includes(this.pesquisa.toLowerCase()) ||
-        inspecao.local.toLowerCase().includes(this.pesquisa.toLowerCase());
+        !termoPesquisa ||
+        inspecao.titulo.toLowerCase().includes(termoPesquisa) ||
+        inspecao.local.toLowerCase().includes(termoPesquisa);
 
       return correspondeSituacao && correspondeTipo && correspondePesquisa;
     });
