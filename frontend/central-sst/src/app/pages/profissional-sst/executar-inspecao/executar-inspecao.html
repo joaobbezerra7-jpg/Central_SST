@@ -18,6 +18,10 @@
     {{ mensagemErro }}
   </div>
 
+  <div class="mensagem sucesso" *ngIf="mensagemSucesso">
+    {{ mensagemSucesso }}
+  </div>
+
   <div class="mensagem erro" *ngIf="mensagemValidacao">
     {{ mensagemValidacao }}
   </div>
@@ -174,9 +178,10 @@
       <button
         type="button"
         class="botao-finalizar"
+        [disabled]="salvando"
         (click)="finalizarExecucao()"
       >
-        Finalizar inspeção
+        {{ salvando ? 'Salvando...' : 'Finalizar inspeção' }}
       </button>
     </footer>
 

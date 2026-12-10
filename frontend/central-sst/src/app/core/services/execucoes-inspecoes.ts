@@ -35,8 +35,9 @@ export interface RespostaItemInspecao {
 // Dados enviados ao finalizar a execução
 export interface FinalizarExecucaoInspecao {
   inspecao_id: number;
-  checklist_id: number;
-  checklist_versao: number;
+  checklist_id?: number;
+  checklist_versao?: number;
+  observacao_geral?: string;
   respostas: RespostaItemInspecao[];
 }
 

@@ -13,7 +13,8 @@ import {
 import {
   ResultadoItemInspecao,
   GravidadeAchado,
-  RespostaItemInspecao
+  RespostaItemInspecao,
+  ExecucoesInspecoesService
 } from '../../../core/services/execucoes-inspecoes';
 
 import { InspecoesService } from '../../../core/services/inspecoes';
@@ -30,6 +31,7 @@ export class ExecutarInspecao implements OnInit {
   private route = inject(ActivatedRoute);
   private checklistsService = inject(ChecklistsService);
   private inspecoesService = inject(InspecoesService);
+  private execucoesService = inject(ExecucoesInspecoesService);
 
   inspecaoId = 0;
   checklistId = 0;
@@ -42,6 +44,9 @@ export class ExecutarInspecao implements OnInit {
   carregando = false;
   mensagemErro = '';
   mensagemValidacao = '';
+  mensagemSucesso = '';
+
+  salvando = false;
 
   respostas: RespostaItemInspecao[] = [];
 
@@ -278,23 +283,48 @@ export class ExecutarInspecao implements OnInit {
   
 
   
+  
+  
   finalizarExecucao(): void {
-    if (!this.validarExecucao()) {
+    if (this.salvando || !this.validarExecucao()) {
       return;
     }
-  
-    if (!this.checklist) {
-      return;
-    }
-  
-    const dados = {
-      inspecao_id: this.inspecaoId,
-      checklist_id: this.checklist.id,
-      checklist_versao: this.checklist.versao,
-      respostas: this.respostas
-    };
-  
-    console.log('Dados da execução:', dados);
+
+    const dados = this.semChecklist
+      ? {
+          inspecao_id: this.inspecaoId,
+          observacao_geral: this.observacaoGeral.trim(),
+          respostas: []
+        }
+      : {
+          inspecao_id: this.inspecaoId,
+          checklist_id: this.checklist!.id,
+          checklist_versao: this.checklist!.versao,
+          respostas: this.respostas
+        };
+
+    this.salvando = true;
+    this.mensagemErro = '';
+    this.mensagemSucesso = '';
+
+    this.execucoesService.finalizar(dados).subscribe({
+      next: () => {
+        this.mensagemSucesso =
+          'Execução da inspeção registrada com sucesso.';
+
+        this.salvando = false;
+      },
+      error: (erro) => {
+        console.error('Erro ao finalizar inspeção:', erro);
+
+        this.mensagemErro =
+          'Não foi possível registrar a execução. Verifique a disponibilidade da API.';
+
+        this.salvando = false;
+      }
+    });
   }
+
+
   
 }
