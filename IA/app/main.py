@@ -1,9 +1,5 @@
-"""
-Central SST — Serviço de Inteligência Artificial.
-Ponto de entrada do serviço FastAPI.
-"""
-
 from fastapi import FastAPI
+from app.routers import chamados, riscos, inspecoes, indicadores, integracao
 
 app = FastAPI(
     title="Central SST — IA",
@@ -12,14 +8,20 @@ app = FastAPI(
         "A IA NÃO decide, NÃO valida e NÃO altera estado. "
         "Revisão humana é obrigatória em todas as análises."
     ),
-    version="0.1.0",
+    version="0.2.0",
 )
+
+app.include_router(chamados.router)
+app.include_router(riscos.router)
+app.include_router(inspecoes.router)
+app.include_router(indicadores.router)
+app.include_router(integracao.router)
 
 @app.get("/health")
 def health_check():
-    """Endpoint de saúde: confirma que o serviço está no ar."""
     return {
         "status": "ok",
         "servico": "central-sst-ia",
+        "versao": "0.2.0",
         "revisao_humana_obrigatoria": True,
     }
