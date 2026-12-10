@@ -8,8 +8,13 @@ import {
   InspecoesService,
   Inspecao,
   TipoInspecao,
-  SituacaoInspecao
+  SituacaoInspecao,
 } from '../../../core/services/inspecoes';
+
+import {
+  ChecklistsService,
+  Checklist
+} from '../../../core/services/checklists'
 
 @Component({
   selector: 'app-gestao-inspecoes',
@@ -21,6 +26,11 @@ import {
 export class GestaoInspecoes implements OnInit {
 
   private inspecoesService = inject(InspecoesService);
+  private checklistsService = inject(ChecklistsService);
+  
+
+  checklists: Checklist[] = [];
+  checklistSelecionadoId: number | null = null;
 
   inspecoes: Inspecao[] = [];
 
@@ -47,6 +57,7 @@ export class GestaoInspecoes implements OnInit {
 
   ngOnInit(): void {
     this.carregarInspecoes();
+    this.carregarChecklists();
   }
 
   carregarInspecoes(): void {
@@ -61,6 +72,19 @@ export class GestaoInspecoes implements OnInit {
       error: () => {
         this.mensagemErro = 'Não foi possível carregar as inspeções.';
         this.carregando = false;
+      }
+    });
+  }
+
+  carregarChecklists(): void {
+    this.checklistsService.listar().subscribe({
+      next: (dados) => {
+        this.checklists = dados.filter(
+          checklist => checklist.ativo
+        );
+      },
+      error: () => {
+        this.mensagemErro = 'Não foi possível carregar os checklists.';
       }
     });
   }
@@ -82,9 +106,24 @@ export class GestaoInspecoes implements OnInit {
       return;
     }
 
-    this.inspecoesService.criar(this.novaInspecao).subscribe({
+    const checklistSelecionado = this.checklists.find(
+      checklist => checklist.id === this.checklistSelecionadoId
+    );
+    
+    const dados = {
+      ...this.novaInspecao,
+      ...(checklistSelecionado
+        ? {
+            checklist_id: checklistSelecionado.id,
+            checklist_versao: checklistSelecionado.versao
+          }
+        : {})
+    };
+    
+    this.inspecoesService.criar(dados).subscribe({
       next: () => {
         this.fecharFormulario();
+        this.checklistSelecionadoId = null;
         this.novaInspecao = {
           titulo: '',
           descricao: '',

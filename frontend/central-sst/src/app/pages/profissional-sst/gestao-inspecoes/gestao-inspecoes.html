@@ -250,6 +250,30 @@
                     required
                     >
                 </div>
+
+                <div class="campo">
+                  <label for="checklist">Checklist da inspeção</label>
+                
+                  <select
+                    id="checklist"
+                    name="checklist"
+                    [(ngModel)]="checklistSelecionadoId"
+                  >
+                    <option [ngValue]="null">Sem checklist</option>
+                
+                    <option
+                      *ngFor="let checklist of checklists"
+                      [ngValue]="checklist.id"
+                    >
+                      {{ checklist.titulo }} — Versão {{ checklist.versao }}
+                    </option>
+                  </select>
+                
+                  <small>
+                    Selecione um checklist para utilizar durante a execução.
+                    A seleção é opcional.
+                  </small>
+                </div>
         
                 <div class="campo">
                     <label for="responsavel">ID do responsável</label>

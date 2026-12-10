@@ -16,6 +16,8 @@ import {
   RespostaItemInspecao
 } from '../../../core/services/execucoes-inspecoes';
 
+import { InspecoesService } from '../../../core/services/inspecoes';
+
 @Component({
   selector: 'app-executar-inspecao',
   standalone: true,
@@ -27,11 +29,15 @@ export class ExecutarInspecao implements OnInit {
 
   private route = inject(ActivatedRoute);
   private checklistsService = inject(ChecklistsService);
+  private inspecoesService = inject(InspecoesService);
 
   inspecaoId = 0;
   checklistId = 0;
 
   checklist?: Checklist;
+
+  semChecklist = false;
+  observacaoGeral = '';
 
   carregando = false;
   mensagemErro = '';
@@ -50,32 +56,47 @@ export class ExecutarInspecao implements OnInit {
   carregarChecklist(): void {
     this.carregando = true;
     this.mensagemErro = '';
-
-    // O ID do checklist será recebido pela rota.
-    this.checklistId = Number(
-      this.route.snapshot.queryParamMap.get('checklistId')
-    );
-
-    if (!this.checklistId) {
-      this.mensagemErro = 'Nenhum checklist foi informado.';
-      this.carregando = false;
-      return;
-    }
-
-    this.checklistsService.buscarPorId(this.checklistId).subscribe({
-      next: (dados) => {
-        this.checklist = dados;
-
-        this.respostas = dados.itens.map((item) => ({
-          item_checklist_id: item.id,
-          resultado: '',
-          observacao: ''
-        }));
-
-        this.carregando = false;
+  
+    // Primeiro, busca os dados da inspeção.
+    this.inspecoesService.buscarPorId(this.inspecaoId).subscribe({
+      next: (inspecao) => {
+  
+        // Verifica se existe checklist associado.
+        if (!inspecao.checklist_id) {
+          this.semChecklist = true;
+          this.checklist = undefined;
+          this.respostas = [];
+          this.carregando = false;
+          return;
+        }
+  
+        this.checklistId = inspecao.checklist_id;
+  
+        // Depois, carrega o checklist associado.
+        this.checklistsService.buscarPorId(this.checklistId).subscribe({
+          next: (dados) => {
+            this.checklist = dados;
+  
+            this.respostas = dados.itens.map((item) => ({
+              item_checklist_id: item.id,
+              resultado: '',
+              observacao: ''
+            }));
+  
+            this.carregando = false;
+          },
+          error: () => {
+            this.mensagemErro =
+              'Não foi possível carregar o checklist da inspeção.';
+  
+            this.carregando = false;
+          }
+        });
       },
       error: () => {
-        this.mensagemErro = 'Não foi possível carregar o checklist.';
+        this.mensagemErro =
+          'Não foi possível localizar a inspeção.';
+  
         this.carregando = false;
       }
     });
@@ -205,12 +226,23 @@ export class ExecutarInspecao implements OnInit {
   validarExecucao(): boolean {
     this.mensagemValidacao = '';
   
+    // Inspeção sem checklist
+    if (this.semChecklist) {
+      if (!this.observacaoGeral.trim()) {
+        this.mensagemValidacao =
+          'Registre uma observação sobre a execução da inspeção.';
+        return false;
+      }
+  
+      return true;
+    }
+  
+    // Inspeção com checklist
     if (!this.checklist) {
       this.mensagemValidacao = 'Nenhum checklist foi carregado.';
       return false;
     }
   
-    // Verifica se todos os itens obrigatórios foram avaliados.
     const itensObrigatoriosPendentes = this.checklist.itens.filter(item => {
       if (!item.obrigatorio) {
         return false;
@@ -227,7 +259,6 @@ export class ExecutarInspecao implements OnInit {
       return false;
     }
   
-    // Verifica se os achados não conformes possuem gravidade.
     const naoConformidades = this.respostas.filter(
       resposta => resposta.resultado === 'NaoConforme'
     );

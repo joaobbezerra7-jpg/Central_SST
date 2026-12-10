@@ -1,4 +1,3 @@
-
 <div class="pagina-execucao">
 
   <header class="cabecalho">
@@ -182,5 +181,44 @@
     </footer>
 
   </ng-container>
+
+
+  <section
+  class="card execucao-sem-checklist"
+  *ngIf="semChecklist && !carregando"
+  >
+    <div class="titulo-secao">
+      <h2>Registro da inspeção</h2>
+      <p>
+        Esta inspeção não possui checklist associado.
+        Registre as observações gerais da avaliação.
+      </p>
+    </div>
+
+    <div class="campo">
+      <label for="observacaoGeral">
+        Observações da inspeção
+      </label>
+
+      <textarea
+        id="observacaoGeral"
+        name="observacaoGeral"
+        [(ngModel)]="observacaoGeral"
+        placeholder="Descreva as condições encontradas, atividades avaliadas e observações relevantes..."
+        rows="6"
+      ></textarea>
+    </div>
+
+    <footer class="rodape-acoes">
+      <button
+        type="button"
+        class="botao-finalizar"
+        (click)="finalizarExecucao()"
+      >
+        Finalizar inspeção
+      </button>
+    </footer>
+  </section>
+
 
 </div>
