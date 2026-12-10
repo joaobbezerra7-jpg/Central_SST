@@ -49,11 +49,11 @@ export class Login {
             break;
 
           case 'Trabalhador':
-            this.router.navigate(['/trabalhador/chamados']);
+            this.router.navigate(['/trabalhador/dashboard']);
             break;
-
+          
           case 'Administrador':
-            this.mensagem = 'Login realizado! O painel do administrador ainda está em integração.';
+            this.router.navigate(['/admin/dashboard']);
             break;
 
         }
