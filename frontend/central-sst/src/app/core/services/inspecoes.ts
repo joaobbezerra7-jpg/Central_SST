@@ -46,6 +46,11 @@ export interface CriarInspecao {
   checklist_versao?: number;
 }
 
+export interface AtualizarSituacaoInspecao {
+  situacao: SituacaoInspecao;
+  justificativa?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
