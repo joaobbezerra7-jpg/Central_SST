@@ -2,6 +2,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '../../../../../node_modules/@angular/router/types/_router_module-chunk';
 
 import {
   InspecoesService,
@@ -13,7 +14,7 @@ import {
 @Component({
   selector: 'app-gestao-inspecoes',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './gestao-inspecoes.html',
   styleUrl: './gestao-inspecoes.css'
 })
