@@ -93,6 +93,23 @@ export const routes: Routes = [
         .then(m => m.GerenciarChecklists)
   },
 
+
+  // MÓDULO 2 — NÃO CONFORMIDADES
+
+  {
+    path: 'profissional-sst/nao-conformidades',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/profissional-sst/gerenciar-nao-conformidades/gerenciar-nao-conformidades')
+        .then(m => m.GerenciarNaoConformidades)
+  },
+
+
   {
     path: '**',
     redirectTo: 'login'
