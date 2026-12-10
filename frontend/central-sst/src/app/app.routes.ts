@@ -137,6 +137,20 @@ export const routes: Routes = [
         .then(m => m.DashboardAdmin)
   },
 
+  // DASHBOARD — TRABALHADOR
+  {
+    path: 'trabalhador/dashboard',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['Trabalhador'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/dashboard-trabalhador/dashboard-trabalhador')
+        .then(m => m.DashboardTrabalhador)
+  },
+
 
   {
     path: '**',
