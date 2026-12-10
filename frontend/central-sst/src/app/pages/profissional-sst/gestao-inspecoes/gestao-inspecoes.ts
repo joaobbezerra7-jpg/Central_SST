@@ -2,7 +2,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '../../../../../node_modules/@angular/router/types/_router_module-chunk';
+import { RouterLink } from '@angular/router';
 
 import {
   InspecoesService,
