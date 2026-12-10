@@ -123,6 +123,20 @@ export const routes: Routes = [
         .then(m => m.DashboardSst)
   },
 
+  // DASHBOARD — ADMINISTRADOR
+  {
+    path: 'admin/dashboard',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['Administrador'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/dashboard-admin/dashboard-admin')
+        .then(m => m.DashboardAdmin)
+  },
+
 
   {
     path: '**',
