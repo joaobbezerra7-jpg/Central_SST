@@ -3,6 +3,8 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth';
 
+import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-login',
   imports: [FormsModule],
@@ -12,6 +14,7 @@ import { AuthService } from '../../core/services/auth';
 export class Login {
 
   private authService = inject(AuthService);
+  private router = inject(Router);
 
   email: string = '';
   senha: string = '';
@@ -38,6 +41,22 @@ export class Login {
         this.mensagem = 'Login realizado com sucesso!';
 
         this.carregando = false;
+
+        switch (resposta.usuario.perfil) {
+
+          case 'ProfissionalSST':
+            this.router.navigate(['/profissional-sst/dashboard']);
+            break;
+
+          case 'Trabalhador':
+            this.router.navigate(['/trabalhador/chamados']);
+            break;
+
+          case 'Administrador':
+            this.mensagem = 'Login realizado! O painel do administrador ainda está em integração.';
+            break;
+
+        }
 
       },
 
