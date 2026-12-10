@@ -34,6 +34,10 @@ export class GestaoInspecoes implements OnInit {
 
   inspecoes: Inspecao[] = [];
 
+  // Controle dos detalhes da inspeção
+  inspecaoSelecionada: Inspecao | null = null;
+  mostrarDetalhes = false;
+
   carregando = false;
   mensagemErro = '';
 
@@ -95,6 +99,16 @@ export class GestaoInspecoes implements OnInit {
 
   fecharFormulario(): void {
     this.mostrarFormulario = false;
+  }
+
+  abrirDetalhes(inspecao: Inspecao): void {
+    this.inspecaoSelecionada = inspecao;
+    this.mostrarDetalhes = true;
+  }
+  
+  fecharDetalhes(): void {
+    this.mostrarDetalhes = false;
+    this.inspecaoSelecionada = null;
   }
 
   cadastrarInspecao(): void {

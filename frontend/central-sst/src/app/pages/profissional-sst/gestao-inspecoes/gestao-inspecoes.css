@@ -340,6 +340,31 @@ border: none;
 background: var(--cor-primaria);
 color: var(--cor-branca);
 }
+
+/* Detalhes da inspeção */
+.detalhes-conteudo {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 16px;
+margin-top: 20px;
+}
+
+.detalhes-conteudo .campo {
+margin-bottom: 0;
+}
+
+.detalhes-conteudo .campo p {
+margin: 6px 0 0;
+color: var(--cor-preta);
+font-size: 14px;
+overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .detalhes-conteudo {
+    grid-template-columns: 1fr;
+  }
+}
   
   /* Responsividade */
 @media (max-width: 1000px) {

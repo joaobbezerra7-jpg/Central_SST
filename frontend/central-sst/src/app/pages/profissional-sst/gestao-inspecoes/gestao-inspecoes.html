@@ -1,314 +1,406 @@
-
 <div class="pagina-inspecoes">
 
-    <!-- Cabeçalho -->
-    <header class="cabecalho">
+  <!-- Cabeçalho -->
+  <header class="cabecalho">
+    <div>
+      <h1>Gestão de Inspeções</h1>
+      <p>Organize, acompanhe e gerencie as inspeções de segurança do trabalho.</p>
+    </div>
+
+    <button class="botao-nova" (click)="abrirFormulario()">
+      + Nova inspeção
+    </button>
+  </header>
+
+  <!-- Indicadores -->
+  <section class="indicadores">
+
+    <div class="card-indicador">
+      <div class="indicador-icone">📋</div>
       <div>
-        <h1>Gestão de Inspeções</h1>
-        <p>Organize, acompanhe e gerencie as inspeções de segurança do trabalho.</p>
+        <span>Total de inspeções</span>
+        <h2>{{ inspecoes.length }}</h2>
       </div>
-  
-      <button class="botao-nova" (click)="abrirFormulario()">
-        + Nova inspeção
-      </button>
-    </header>
-  
-    <!-- Indicadores -->
-    <section class="indicadores">
-  
-      <div class="card-indicador">
-        <div class="indicador-icone">📋</div>
-        <div>
-          <span>Total de inspeções</span>
-          <h2>{{ inspecoes.length }}</h2>
-        </div>
-      </div>
-  
-      <div class="card-indicador">
-        <div class="indicador-icone">⏳</div>
-        <div>
-          <span>Pendentes</span>
-          <h2>{{ totalPendentes }}</h2>
-        </div>
-      </div>
-  
-      <div class="card-indicador">
-        <div class="indicador-icone">📅</div>
-        <div>
-          <span>Agendadas</span>
-          <h2>{{ totalAgendadas }}</h2>
-        </div>
-      </div>
-  
-      <div class="card-indicador">
-        <div class="indicador-icone">✅</div>
-        <div>
-          <span>Concluídas</span>
-          <h2>{{ totalConcluidas }}</h2>
-        </div>
-      </div>
-  
-    </section>
-  
-    <!-- Pesquisa e filtros -->
-    <section class="filtros">
-  
-      <div class="campo-pesquisa">
-        <label for="pesquisa">Pesquisar inspeção</label>
-        <input
-          id="pesquisa"
-          type="text"
-          placeholder="Digite o título ou local..."
-          [(ngModel)]="pesquisa"
-        >
-      </div>
-  
-      <div class="campo-filtro">
-        <label for="filtroTipo">Tipo de inspeção</label>
-        <select id="filtroTipo" [(ngModel)]="filtroTipo">
-          <option value="">Todos os tipos</option>
-          <option value="Programada">Programada</option>
-          <option value="Extraordinaria">Extraordinária</option>
-        </select>
-      </div>
-  
-      <div class="campo-filtro">
-        <label for="filtroSituacao">Situação</label>
-        <select id="filtroSituacao" [(ngModel)]="filtroSituacao">
-          <option value="">Todas as situações</option>
-          <option value="Pendente">Pendente</option>
-          <option value="Agendada">Agendada</option>
-          <option value="EmAndamento">Em andamento</option>
-          <option value="AguardandoValidacao">Aguardando validação</option>
-          <option value="Concluida">Concluída</option>
-          <option value="Cancelada">Cancelada</option>
-        </select>
-      </div>
-  
-    </section>
-  
-    <!-- Mensagem de carregamento -->
-    <div class="mensagem-carregamento" *ngIf="carregando">
-      Carregando inspeções...
     </div>
-  
-    <!-- Mensagem de erro -->
-    <div class="mensagem-erro" *ngIf="mensagemErro">
-      {{ mensagemErro }}
+
+    <div class="card-indicador">
+      <div class="indicador-icone">⏳</div>
+      <div>
+        <span>Pendentes</span>
+        <h2>{{ totalPendentes }}</h2>
+      </div>
     </div>
-  
-    <!-- Tabela -->
-    <section class="tabela-container" *ngIf="!carregando">
-  
-      <table>
-        <thead>
-          <tr>
-            <th>Título</th>
-            <th>Local</th>
-            <th>Tipo</th>
-            <th>Responsável</th>
-            <th>Data agendada</th>
-            <th>Situação</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-  
-        <tbody>
-  
-          <tr *ngFor="let inspecao of inspecoesFiltradas">
-  
-            <td>{{ inspecao.titulo }}</td>
-  
-            <td>{{ inspecao.local }}</td>
-  
-            <td>
-              {{ inspecao.tipo === 'Extraordinaria' ? 'Extraordinária' : 'Programada' }}
-            </td>
-  
-            <td>
-              {{ inspecao.responsavel_nome || 'Não informado' }}
-            </td>
-  
-            <td>
-              {{ inspecao.data_agendada | date:'dd/MM/yyyy' }}
-            </td>
-  
-            <td>
-              <span class="situacao" [ngClass]="inspecao.situacao">
-                {{ formatarSituacao(inspecao.situacao) }}
-              </span>
-            </td>
-  
-            <td class="acoes-inspecao">
-              <button class="botao-acao" type="button">
-                Detalhes
-              </button>
-            
-              <button
-                class="botao-acao"
-                type="button"
-                [routerLink]="[
-                  '/profissional-sst/inspecoes',
-                  inspecao.id,
-                  'executar'
-                ]"
-                [disabled]="
-                  inspecao.situacao === 'Concluida' ||
-                  inspecao.situacao === 'Cancelada'
-                "
-              >
-                Executar
-              </button>
-            </td>
-  
-          </tr>
-  
-          <tr *ngIf="inspecoesFiltradas.length === 0">
-            <td colspan="7" class="sem-registros">
-              Nenhuma inspeção encontrada.
-            </td>
-          </tr>
-  
-        </tbody>
-      </table>
-  
-    </section>
+
+    <div class="card-indicador">
+      <div class="indicador-icone">📅</div>
+      <div>
+        <span>Agendadas</span>
+        <h2>{{ totalAgendadas }}</h2>
+      </div>
+    </div>
+
+    <div class="card-indicador">
+      <div class="indicador-icone">✅</div>
+      <div>
+        <span>Concluídas</span>
+        <h2>{{ totalConcluidas }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Pesquisa e filtros -->
+  <section class="filtros">
+
+    <div class="campo-pesquisa">
+      <label for="pesquisa">Pesquisar inspeção</label>
+      <input
+        id="pesquisa"
+        type="text"
+        placeholder="Digite o título ou local..."
+        [(ngModel)]="pesquisa"
+      >
+    </div>
+
+    <div class="campo-filtro">
+      <label for="filtroTipo">Tipo de inspeção</label>
+      <select id="filtroTipo" [(ngModel)]="filtroTipo">
+        <option value="">Todos os tipos</option>
+        <option value="Programada">Programada</option>
+        <option value="Extraordinaria">Extraordinária</option>
+      </select>
+    </div>
+
+    <div class="campo-filtro">
+      <label for="filtroSituacao">Situação</label>
+      <select id="filtroSituacao" [(ngModel)]="filtroSituacao">
+        <option value="">Todas as situações</option>
+        <option value="Pendente">Pendente</option>
+        <option value="Agendada">Agendada</option>
+        <option value="EmAndamento">Em andamento</option>
+        <option value="AguardandoValidacao">Aguardando validação</option>
+        <option value="Concluida">Concluída</option>
+        <option value="Cancelada">Cancelada</option>
+      </select>
+    </div>
+
+  </section>
+
+  <!-- Mensagem de carregamento -->
+  <div class="mensagem-carregamento" *ngIf="carregando">
+    Carregando inspeções...
+  </div>
+
+  <!-- Mensagem de erro -->
+  <div class="mensagem-erro" *ngIf="mensagemErro">
+    {{ mensagemErro }}
+  </div>
+
+  <!-- Tabela -->
+  <section class="tabela-container" *ngIf="!carregando">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Local</th>
+          <th>Tipo</th>
+          <th>Responsável</th>
+          <th>Data agendada</th>
+          <th>Situação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let inspecao of inspecoesFiltradas">
+
+          <td>{{ inspecao.titulo }}</td>
+
+          <td>{{ inspecao.local }}</td>
+
+          <td>
+            {{ inspecao.tipo === 'Extraordinaria' ? 'Extraordinária' : 'Programada' }}
+          </td>
+
+          <td>
+            {{ inspecao.responsavel_nome || 'Não informado' }}
+          </td>
+
+          <td>
+            {{ inspecao.data_agendada | date:'dd/MM/yyyy' }}
+          </td>
+
+          <td>
+            <span class="situacao" [ngClass]="inspecao.situacao">
+              {{ formatarSituacao(inspecao.situacao) }}
+            </span>
+          </td>
+
+          <td class="acoes-inspecao">
+            <button class="botao-acao" type="button" (click)="abrirDetalhes(inspecao)">
+              Detalhes
+            </button>
+          
+            <button
+              class="botao-acao"
+              type="button"
+              [routerLink]="[
+                '/profissional-sst/inspecoes',
+                inspecao.id,
+                'executar'
+              ]"
+              [disabled]="
+                inspecao.situacao === 'Concluida' ||
+                inspecao.situacao === 'Cancelada'
+              "
+            >
+              Executar
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="inspecoesFiltradas.length === 0">
+          <td colspan="7" class="sem-registros">
+            Nenhuma inspeção encontrada.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </section>
   
     <!-- Formulário de cadastro -->
-    <div class="modal-fundo" *ngIf="mostrarFormulario">
-  
-        <div class="modal">
-  
-            <div class="modal-cabecalho">
-                <div>
-                    <h2>Nova inspeção</h2>
-                    <p>Preencha os dados para cadastrar uma inspeção.</p>
-                </div>
-        
-                <button
-                    type="button"
-                    class="botao-fechar"
-                    (click)="fecharFormulario()"
-                >
-                    ×
-                </button>
-            </div>
-  
-            <form (ngSubmit)="cadastrarInspecao()">
-  
-                <div class="campo">
-                    <label for="titulo">Título da inspeção *</label>
-                    <input
-                    id="titulo"
-                    type="text"
-                    name="titulo"
-                    [(ngModel)]="novaInspecao.titulo"
-                    placeholder="Ex.: Inspeção de equipamentos"
-                    required
-                    >
-                </div>
-        
-                <div class="campo">
-                    <label for="descricao">Descrição</label>
-                    <textarea
-                    id="descricao"
-                    name="descricao"
-                    [(ngModel)]="novaInspecao.descricao"
-                    placeholder="Descreva o objetivo da inspeção..."
-                    rows="3"
-                    ></textarea>
-                </div>
-        
-                <div class="campo">
-                    <label for="tipo">Tipo de inspeção *</label>
-                    <select
-                    id="tipo"
-                    name="tipo"
-                    [(ngModel)]="novaInspecao.tipo"
-                    required
-                    >
-                    <option value="Programada">Programada</option>
-                    <option value="Extraordinaria">Extraordinária</option>
-                    </select>
-                </div>
-        
-                <div class="campo">
-                    <label for="local">Local da inspeção *</label>
-                    <input
-                    id="local"
-                    type="text"
-                    name="local"
-                    [(ngModel)]="novaInspecao.local"
-                    placeholder="Ex.: Setor de produção"
-                    required
-                    >
-                </div>
-        
-                <div class="campo">
-                    <label for="dataAgendada">Data prevista *</label>
-                    <input
-                    id="dataAgendada"
-                    type="date"
-                    name="dataAgendada"
-                    [(ngModel)]="novaInspecao.data_agendada"
-                    required
-                    >
-                </div>
+  <div class="modal-fundo" *ngIf="mostrarFormulario">
 
-                <div class="campo">
-                  <label for="checklist">Checklist da inspeção</label>
-                
-                  <select
-                    id="checklist"
-                    name="checklist"
-                    [(ngModel)]="checklistSelecionadoId"
+      <div class="modal">
+
+          <div class="modal-cabecalho">
+              <div>
+                  <h2>Nova inspeção</h2>
+                  <p>Preencha os dados para cadastrar uma inspeção.</p>
+              </div>
+      
+              <button
+                  type="button"
+                  class="botao-fechar"
+                  (click)="fecharFormulario()"
+              >
+                  ×
+              </button>
+          </div>
+
+          <form (ngSubmit)="cadastrarInspecao()">
+
+              <div class="campo">
+                  <label for="titulo">Título da inspeção *</label>
+                  <input
+                  id="titulo"
+                  type="text"
+                  name="titulo"
+                  [(ngModel)]="novaInspecao.titulo"
+                  placeholder="Ex.: Inspeção de equipamentos"
+                  required
                   >
-                    <option [ngValue]="null">Sem checklist</option>
-                
-                    <option
-                      *ngFor="let checklist of checklists"
-                      [ngValue]="checklist.id"
-                    >
-                      {{ checklist.titulo }} — Versão {{ checklist.versao }}
-                    </option>
+              </div>
+      
+              <div class="campo">
+                  <label for="descricao">Descrição</label>
+                  <textarea
+                  id="descricao"
+                  name="descricao"
+                  [(ngModel)]="novaInspecao.descricao"
+                  placeholder="Descreva o objetivo da inspeção..."
+                  rows="3"
+                  ></textarea>
+              </div>
+      
+              <div class="campo">
+                  <label for="tipo">Tipo de inspeção *</label>
+                  <select
+                  id="tipo"
+                  name="tipo"
+                  [(ngModel)]="novaInspecao.tipo"
+                  required
+                  >
+                  <option value="Programada">Programada</option>
+                  <option value="Extraordinaria">Extraordinária</option>
                   </select>
-                
-                  <small>
-                    Selecione um checklist para utilizar durante a execução.
-                    A seleção é opcional.
-                  </small>
-                </div>
-        
-                <div class="campo">
-                    <label for="responsavel">ID do responsável</label>
-                    <input
-                    id="responsavel"
-                    type="number"
-                    name="responsavel"
-                    [(ngModel)]="novaInspecao.responsavel_id"
-                    min="1"
-                    >
-                </div>
-        
-                <div class="modal-acoes">
-                    <button
-                    type="button"
-                    class="botao-cancelar"
-                    (click)="fecharFormulario()"
-                    >
-                    Cancelar
-                    </button>
-        
-                    <button type="submit" class="botao-salvar">
-                    Cadastrar inspeção
-                    </button>
-                </div>
-    
-            </form>
-    
-        </div>
+              </div>
+      
+              <div class="campo">
+                  <label for="local">Local da inspeção *</label>
+                  <input
+                  id="local"
+                  type="text"
+                  name="local"
+                  [(ngModel)]="novaInspecao.local"
+                  placeholder="Ex.: Setor de produção"
+                  required
+                  >
+              </div>
+      
+              <div class="campo">
+                  <label for="dataAgendada">Data prevista *</label>
+                  <input
+                  id="dataAgendada"
+                  type="date"
+                  name="dataAgendada"
+                  [(ngModel)]="novaInspecao.data_agendada"
+                  required
+                  >
+              </div>
+
+              <div class="campo">
+                <label for="checklist">Checklist da inspeção</label>
+              
+                <select
+                  id="checklist"
+                  name="checklist"
+                  [(ngModel)]="checklistSelecionadoId"
+                >
+                  <option [ngValue]="null">Sem checklist</option>
+              
+                  <option
+                    *ngFor="let checklist of checklists"
+                    [ngValue]="checklist.id"
+                  >
+                    {{ checklist.titulo }} — Versão {{ checklist.versao }}
+                  </option>
+                </select>
+              
+                <small>
+                  Selecione um checklist para utilizar durante a execução.
+                  A seleção é opcional.
+                </small>
+              </div>
+      
+              <div class="campo">
+                  <label for="responsavel">ID do responsável</label>
+                  <input
+                  id="responsavel"
+                  type="number"
+                  name="responsavel"
+                  [(ngModel)]="novaInspecao.responsavel_id"
+                  min="1"
+                  >
+              </div>
+      
+              <div class="modal-acoes">
+                  <button
+                  type="button"
+                  class="botao-cancelar"
+                  (click)="fecharFormulario()"
+                  >
+                  Cancelar
+                  </button>
+      
+                  <button type="submit" class="botao-salvar">
+                  Cadastrar inspeção
+                  </button>
+              </div>
   
+          </form>
+  
+      </div>
+
+  </div>
+
+    <!-- Modal de detalhes da inspeção -->
+  <div class="modal-fundo" *ngIf="mostrarDetalhes">
+
+    <div class="modal" *ngIf="inspecaoSelecionada">
+
+      <div class="modal-cabecalho">
+        <div>
+          <h2>Detalhes da inspeção</h2>
+          <p>Informações completas da inspeção selecionada.</p>
+        </div>
+
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharDetalhes()"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="detalhes-conteudo">
+
+        <div class="campo">
+          <label>Título</label>
+          <p>{{ inspecaoSelecionada.titulo }}</p>
+        </div>
+
+        <div class="campo">
+          <label>Descrição</label>
+          <p>{{ inspecaoSelecionada.descricao || 'Não informada' }}</p>
+        </div>
+
+        <div class="campo">
+          <label>Tipo</label>
+          <p>
+            {{ inspecaoSelecionada.tipo === 'Extraordinaria' ? 'Extraordinária' : 'Programada' }}
+          </p>
+        </div>
+
+        <div class="campo">
+          <label>Local</label>
+          <p>{{ inspecaoSelecionada.local }}</p>
+        </div>
+
+        <div class="campo">
+          <label>Responsável</label>
+          <p>{{ inspecaoSelecionada.responsavel_nome || 'Não informado' }}</p>
+        </div>
+
+        <div class="campo">
+          <label>Data agendada</label>
+          <p>{{ inspecaoSelecionada.data_agendada | date:'dd/MM/yyyy' }}</p>
+        </div>
+
+        <div class="campo">
+          <label>Situação</label>
+          <p>{{ formatarSituacao(inspecaoSelecionada.situacao) }}</p>
+        </div>
+
+        <div class="campo">
+          <label>Data de criação</label>
+          <p>
+            {{ inspecaoSelecionada.data_criacao
+              ? (inspecaoSelecionada.data_criacao | date:'dd/MM/yyyy')
+              : 'Não informada' }}
+          </p>
+        </div>
+
+        <div class="campo">
+          <label>Checklist vinculado</label>
+          <p>
+            {{ inspecaoSelecionada.checklist_id
+              ? 'Checklist #' + inspecaoSelecionada.checklist_id + ' — Versão ' + inspecaoSelecionada.checklist_versao
+              : 'Sem checklist' }}
+          </p>
+        </div>
+
+      </div>
+
+      <div class="modal-acoes">
+        <button
+          type="button"
+          class="botao-cancelar"
+          (click)="fecharDetalhes()"
+        >
+          Fechar
+        </button>
+      </div>
+
     </div>
+
+  </div>
   
 </div>
   
