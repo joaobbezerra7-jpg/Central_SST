@@ -43,11 +43,15 @@
 }
 
 .cartao {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background-color: var(--cor-branca);
   padding: 25px;
   border: 1px solid var(--cor-borda);
   border-radius: 10px;
   transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
 }
 
 .cartao:hover {

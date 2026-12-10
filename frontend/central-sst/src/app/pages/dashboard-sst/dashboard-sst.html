@@ -1,34 +1,38 @@
 ﻿
 <div class="dashboard">
-    <header class="cabecalho">
-      <h1>Central SST</h1>
-      <span>Profissional SST</span>
-    </header>
-  
-    <main class="conteudo">
-      <h2>Painel do Profissional SST</h2>
-  
-      <p>
-        Acompanhe as atividades de Seguran├ºa e Sa├║de
-        no Trabalho da sua organiza├º├úo.
-      </p>
-  
-      <section class="cartoes">
-        <article class="cartao">
-          <h3>Chamados</h3>
-          <p>Acompanhe e avalie os chamados recebidos.</p>
-        </article>
-  
-        <article class="cartao">
-          <h3>Ocorrências</h3>
-          <p>Consulte e gerencie as ocorr├¬ncias.</p>
-        </article>
-  
-        <article class="cartao">
-          <h3>Riscos e Medidas</h3>
-          <p>Acompanhe os riscos e as medidas de controle.</p>
-        </article>
-      </section>
-    </main>
+  <header class="cabecalho">
+    <h1>Central SST</h1>
+    <span>Profissional SST</span>
+  </header>
+
+  <main class="conteudo">
+    <h2>Painel do Profissional SST</h2>
+
+    <p>
+      Acompanhe as atividades de Segurança e Saúde
+      no Trabalho da sua organização.
+    </p>
+
+    <section class="cartoes">
+      <a class="cartao" routerLink="/profissional-sst/chamados">
+        <h3>Chamados</h3>
+        <p>Acompanhe e avalie os chamados recebidos.</p>
+      </a>
+
+      <a class="cartao" routerLink="/profissional-sst/inspecoes">
+        <h3>Inspeções</h3>
+        <p>Organize e acompanhe as inspeções de segurança.</p>
+      </a>
+
+      <a class="cartao" routerLink="/profissional-sst/checklists">
+        <h3>Checklists</h3>
+        <p>Gerencie os checklists utilizados nas inspeções.</p>
+      </a>
+
+      <a class="cartao" routerLink="/profissional-sst/nao-conformidades">
+        <h3>Não Conformidades</h3>
+        <p>Consulte e acompanhe as não conformidades identificadas.</p>
+      </a>
+    </section>
+  </main>
 </div>
-  

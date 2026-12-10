@@ -109,6 +109,20 @@ export const routes: Routes = [
         .then(m => m.GerenciarNaoConformidades)
   },
 
+  // DASHBOARD — PROFISSIONAL SST
+  {
+    path: 'profissional-sst/dashboard',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/dashboard-sst/dashboard-sst')
+        .then(m => m.DashboardSst)
+  },
+
 
   {
     path: '**',
