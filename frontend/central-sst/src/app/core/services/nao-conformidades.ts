@@ -14,7 +14,7 @@ export type TipoTratamento =
   | 'Observacao'
   | 'Encaminhamento';
 
-// Situa├º├úo do achado
+// Situação do achado
 export type SituacaoNaoConformidade =
   | 'Aberta'
   | 'EmTratamento'
@@ -22,7 +22,7 @@ export type SituacaoNaoConformidade =
   | 'Resolvida'
   | 'Cancelada';
 
-// Registro de uma n├úo conformidade
+// Registro de uma não conformidade
 export interface NaoConformidade {
   id: number;
   inspecao_id: number;
@@ -36,6 +36,7 @@ export interface NaoConformidade {
   situacao: SituacaoNaoConformidade;
 
   acao_recomendada?: string;
+  observacao_retorno?: string;
 
   risco_id?: number;
 
@@ -61,6 +62,14 @@ export interface CriarNaoConformidade {
   risco_id?: number;
 }
 
+// Dados para atualizar tratamento e retorno
+export interface AtualizarTratamentoNaoConformidade {
+  tipo_tratamento: TipoTratamento;
+  situacao: SituacaoNaoConformidade;
+  responsavel_id?: number;
+  observacao_retorno?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -68,7 +77,7 @@ export class NaoConformidadesService {
 
   private http = inject(HttpClient);
 
-  // Endpoint provis├│rio, aguardando defini├º├úo do backend.
+  // Endpoint provisório, aguardando definição do backend.
   private apiUrl = '/nao-conformidades';
 
   listar(): Observable<NaoConformidade[]> {
@@ -94,6 +103,16 @@ export class NaoConformidadesService {
   ): Observable<NaoConformidade> {
     return this.http.post<NaoConformidade>(
       this.apiUrl,
+      dados
+    );
+  }
+
+  atualizarTratamento(
+    id: number,
+    dados: AtualizarTratamentoNaoConformidade
+  ): Observable<NaoConformidade> {
+    return this.http.patch<NaoConformidade>(
+      `${this.apiUrl}/${id}/tratamento`,
       dados
     );
   }

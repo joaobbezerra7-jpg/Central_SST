@@ -630,7 +630,7 @@
         <button
           type="button"
           class="botao-salvar"
-          [disabled]="justificativaCancelamento.trim().length < 10"
+          [disabled]="justificativaCancelamento.trim().length"
           (click)="confirmarCancelamento()"
         >
           Confirmar cancelamento
