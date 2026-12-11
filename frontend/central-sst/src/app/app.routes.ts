@@ -141,7 +141,7 @@ export const routes: Routes = [
       perfilGuard(['Administrador'])
     ],
     loadComponent: () =>
-      import('./pages/admin/gestao-usuarios/gestao-usuarios')
+      import('./pages/admin/gestao-usuario/gestao-usuarios')
         .then(m => m.GestaoUsuarios)
   },
 

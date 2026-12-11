@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
-import { AuthService, UsuarioLogado } from '../../core/services/auth';
+import { AuthService, UsuarioLogado } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-perfil-usuario-drawer',
