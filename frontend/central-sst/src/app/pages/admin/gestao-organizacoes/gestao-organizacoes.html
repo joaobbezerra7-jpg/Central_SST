@@ -1,0 +1,125 @@
+<div class="pagina-admin">
+    <nav class="breadcrumb">
+      <a routerLink="/admin/dashboard">← Painel Administrativo</a>
+    </nav>
+  
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 5 · ADMINISTRAÇÃO</span>
+        <h1>Organizações</h1>
+        <p>Cadastre e gerencie a organização principal e as empresas parceiras.</p>
+      </div>
+  
+      <button type="button" class="botao-principal" (click)="abrirModalCriar()">
+        + Nova organização
+      </button>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+    <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+    <section class="card filtros">
+      <div class="campo">
+        <label for="filtroTipoOrg">Tipo</label>
+        <select id="filtroTipoOrg" [(ngModel)]="filtros.tipo" (change)="carregarOrganizacoes()">
+          <option value="">Todos</option>
+          <option value="Principal">Principal</option>
+          <option value="Parceira">Parceira</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroAtivoOrg">Status</label>
+        <select id="filtroAtivoOrg" [(ngModel)]="filtros.ativo" (change)="carregarOrganizacoes()">
+          <option value="">Todos</option>
+          <option value="true">Ativas</option>
+          <option value="false">Inativas</option>
+        </select>
+      </div>
+    </section>
+  
+    <section class="card tabela-container">
+      <div class="estado-vazio" *ngIf="carregando">Carregando organizações...</div>
+  
+      <table *ngIf="!carregando">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>CNPJ</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let org of organizacoes">
+            <td>#{{ org.id }}</td>
+            <td><strong>{{ org.nome }}</strong></td>
+            <td>{{ org.tipo }}</td>
+            <td>{{ org.cnpj }}</td>
+            <td>
+              <span class="badge" [class.inativo]="!org.ativo">
+                {{ org.ativo ? 'Ativa' : 'Inativa' }}
+              </span>
+            </td>
+            <td class="acoes-linha">
+              <button type="button" class="botao-acao" (click)="abrirModalEditar(org)">Editar</button>
+              <button type="button" class="botao-acao" (click)="alternarStatus(org)">
+                {{ org.ativo ? 'Desativar' : 'Ativar' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="organizacoes.length === 0">
+            <td colspan="6" class="estado-vazio">Nenhuma organização encontrada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  
+    <div class="modal-fundo" *ngIf="modalAberto">
+      <div class="modal">
+        <header class="modal-cabecalho">
+          <div>
+            <span class="identificacao">CADASTRO DE ORGANIZAÇÃO</span>
+            <h2>{{ organizacaoEmEdicao ? 'Editar Organização' : 'Nova Organização' }}</h2>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModal()">×</button>
+        </header>
+  
+        <div class="campo">
+          <label for="nomeOrg">Nome da organização *</label>
+          <input id="nomeOrg" type="text" [(ngModel)]="formulario.nome" placeholder="Ex.: Metalúrgica Alfa Ltda">
+        </div>
+  
+        <div class="grade-2">
+          <div class="campo">
+            <label for="tipoOrg">Tipo *</label>
+            <select id="tipoOrg" [(ngModel)]="formulario.tipo">
+              <option value="Principal">Principal</option>
+              <option value="Parceira">Parceira</option>
+            </select>
+          </div>
+  
+          <div class="campo">
+            <label for="cnpjOrg">CNPJ * (14 dígitos)</label>
+            <input id="cnpjOrg" type="text" [(ngModel)]="formulario.cnpj" placeholder="00.000.000/0001-00">
+          </div>
+        </div>
+  
+        <div class="campo">
+          <label class="check-inline">
+            <input type="checkbox" [(ngModel)]="formulario.ativo">
+            Organização ativa
+          </label>
+        </div>
+  
+        <footer class="modal-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModal()">Cancelar</button>
+          <button type="button" class="botao-principal" [disabled]="salvando || !formularioValido" (click)="salvar()">
+            {{ salvando ? 'Salvando...' : 'Salvar' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+</div>
