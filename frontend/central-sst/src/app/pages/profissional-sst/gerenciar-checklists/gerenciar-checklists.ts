@@ -31,6 +31,10 @@ export class GerenciarChecklists implements OnInit {
 
   mostrarFormulario = false;
 
+  // Controle da visualização do checklist
+  mostrarDetalhes = false;
+  checklistSelecionado: Checklist | null = null;
+
   novoChecklist: CriarChecklist = {
     titulo: '',
     descricao: '',
@@ -69,6 +73,16 @@ export class GerenciarChecklists implements OnInit {
 
   fecharFormulario(): void {
     this.mostrarFormulario = false;
+  }
+
+  abrirDetalhes(checklist: Checklist): void {
+    this.checklistSelecionado = checklist;
+    this.mostrarDetalhes = true;
+  }
+  
+  fecharDetalhes(): void {
+    this.mostrarDetalhes = false;
+    this.checklistSelecionado = null;
   }
 
   adicionarItem(): void {
