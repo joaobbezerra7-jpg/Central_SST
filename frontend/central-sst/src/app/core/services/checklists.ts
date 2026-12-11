@@ -40,6 +40,18 @@ export interface CriarChecklist {
   itens: Omit<ItemChecklist, 'id' | 'resultado' | 'observacao'>[];
 }
 
+// Representa uma versão do histórico de um checklist
+export interface VersaoChecklist {
+  id: number;
+  checklist_id: number;
+  versao: number;
+  titulo: string;
+  descricao: string;
+  categoria: string;
+  itens: ItemChecklist[];
+  data_criacao: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -56,6 +68,12 @@ export class ChecklistsService {
 
   buscarPorId(id: number): Observable<Checklist> {
     return this.http.get<Checklist>(`${this.apiUrl}/${id}`);
+  }
+
+  listarVersoes(id: number): Observable<VersaoChecklist[]> {
+    return this.http.get<VersaoChecklist[]>(
+      `${this.apiUrl}/${id}/versoes`
+    );
   }
 
   criar(dados: CriarChecklist): Observable<Checklist> {
