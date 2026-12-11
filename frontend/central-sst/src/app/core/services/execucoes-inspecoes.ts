@@ -19,6 +19,9 @@ export type GravidadeAchado =
 // Evidência anexada a um item
 export interface EvidenciaInspecao {
   nome: string;
+  tipo: 'Foto' | 'Documento' | 'Video';
+  autor: string;
+  data_hora: string;
   arquivo: File;
 }
 
@@ -29,6 +32,7 @@ export interface RespostaItemInspecao {
   observacao: string;
   gravidade?: GravidadeAchado;
   acao_recomendada?: string;
+  risco_id?: number;
   evidencias?: EvidenciaInspecao[];
 }
 

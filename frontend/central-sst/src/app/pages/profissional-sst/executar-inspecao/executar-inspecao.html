@@ -13,7 +13,7 @@
     Carregando checklist...
   </div>
 
-  <!-- Erro -->
+  <!-- Mensagens -->
   <div class="mensagem erro" *ngIf="mensagemErro">
     {{ mensagemErro }}
   </div>
@@ -26,7 +26,7 @@
     {{ mensagemValidacao }}
   </div>
 
-  <!-- Conteúdo -->
+  <!-- Conteúdo com checklist -->
   <ng-container *ngIf="checklist && !carregando">
 
     <section class="card resumo-checklist">
@@ -110,22 +110,22 @@
 
         <!-- Evidências -->
         <div class="campo">
-          <label>Evidências (fotos e documentos)</label>
+          <label>Evidências (fotos, vídeos e documentos)</label>
 
           <input
             type="file"
             multiple
-            accept="image/*,.pdf,.doc,.docx"
+            accept="image/*,video/*,.pdf,.doc,.docx"
             (change)="adicionarEvidencias(item.id, $event)"
           />
 
           <small>
-            Você pode anexar fotos ou documentos relacionados a este item.
+            Anexe fotos, vídeos ou documentos (máx. 50 MB). Autoria e data são registradas automaticamente.
           </small>
 
           <ul *ngIf="obterResposta(item)?.evidencias?.length">
             <li *ngFor="let evidencia of obterResposta(item)?.evidencias">
-              {{ evidencia.nome }}
+              [{{ evidencia.tipo }}] {{ evidencia.nome }} — por {{ evidencia.autor }} em {{ evidencia.data_hora }}
             </li>
           </ul>
         </div>
@@ -137,7 +137,7 @@
         >
 
           <div class="campo">
-            <label>Gravidade do achado</label>
+            <label>Gravidade do achado *</label>
 
             <select
               [ngModel]="obterResposta(item)?.gravidade"
@@ -162,10 +162,52 @@
             ></textarea>
           </div>
 
+          <div class="campo">
+            <label>Risco relacionado (ID opcional)</label>
+
+            <input
+              type="number"
+              min="1"
+              [ngModel]="obterResposta(item)?.risco_id"
+              (ngModelChange)="atualizarRisco(item.id, $event)"
+              placeholder="Ex.: 12"
+            />
+
+            <small>
+              Vincule a um risco já mapeado. Um achado não cria um risco oficialmente avaliado automaticamente.
+            </small>
+          </div>
+
         </div>
 
       </article>
 
+    </section>
+
+    <!-- Assistente de Revisão (IA - MVP) -->
+    <section class="card" style="margin-top: 20px;">
+      <div class="cabecalho-item">
+        <div>
+          <h3>Resumo e Revisão de Pendências (IA)</h3>
+          <p>Organiza os registros e aponta informações ou evidências ausentes antes de finalizar.</p>
+        </div>
+
+        <button
+          type="button"
+          class="botao-finalizar"
+          (click)="gerarResumoIA()"
+        >
+          Gerar resumo
+        </button>
+      </div>
+
+      <div class="campo" *ngIf="resumoIA" style="margin-top: 14px;">
+        <label>Resumo gerado para revisão</label>
+        <textarea
+          [(ngModel)]="resumoIA"
+          rows="4"
+        ></textarea>
+      </div>
     </section>
 
     <!-- Ações finais -->
@@ -187,10 +229,10 @@
 
   </ng-container>
 
-
+  <!-- Conteúdo sem checklist -->
   <section
-  class="card execucao-sem-checklist"
-  *ngIf="semChecklist && !carregando"
+    class="card execucao-sem-checklist"
+    *ngIf="semChecklist && !carregando"
   >
     <div class="titulo-secao">
       <h2>Registro da inspeção</h2>
@@ -218,12 +260,12 @@
       <button
         type="button"
         class="botao-finalizar"
+        [disabled]="salvando"
         (click)="finalizarExecucao()"
       >
-        Finalizar inspeção
+        {{ salvando ? 'Salvando...' : 'Finalizar inspeção' }}
       </button>
     </footer>
   </section>
-
 
 </div>
