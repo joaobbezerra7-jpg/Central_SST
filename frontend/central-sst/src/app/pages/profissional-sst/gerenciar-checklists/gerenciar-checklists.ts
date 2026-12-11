@@ -23,6 +23,7 @@ export class GerenciarChecklists implements OnInit {
   checklists: Checklist[] = [];
 
   carregando = false;
+  salvando = false;
   mensagemErro = '';
 
   pesquisa = '';
@@ -143,7 +144,12 @@ export class GerenciarChecklists implements OnInit {
     this.novoChecklist.itens.splice(index, 1);
   }
 
+  
   cadastrarChecklist(): void {
+    if (this.salvando) {
+      return;
+    }
+
     if (
       !this.novoChecklist.titulo.trim() ||
       !this.novoChecklist.categoria.trim() ||
@@ -153,21 +159,27 @@ export class GerenciarChecklists implements OnInit {
     }
 
     const requisicao = this.modoEdicao && this.checklistEditandoId !== null
-  ? this.checklistsService.atualizar(this.checklistEditandoId, this.novoChecklist)
-  : this.checklistsService.criar(this.novoChecklist);
+      ? this.checklistsService.atualizar(this.checklistEditandoId, this.novoChecklist)
+      : this.checklistsService.criar(this.novoChecklist);
+
+    this.salvando = true;
+    this.mensagemErro = '';
 
     requisicao.subscribe({
       next: () => {
+        this.salvando = false;
         this.fecharFormulario();
         this.carregarChecklists();
       },
       error: () => {
+        this.salvando = false;
         this.mensagemErro = this.modoEdicao
           ? 'Não foi possível atualizar o checklist.'
           : 'Não foi possível cadastrar o checklist.';
       }
     });
   }
+
 
   get checklistsFiltrados(): Checklist[] {
     return this.checklists.filter((checklist) => {
