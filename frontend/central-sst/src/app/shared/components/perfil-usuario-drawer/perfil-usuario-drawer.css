@@ -1,0 +1,144 @@
+.drawer-overlay {
+position: fixed;
+inset: 0;
+background: rgba(23, 23, 23, 0.45);
+display: flex;
+justify-content: flex-end;
+z-index: 1200;
+}
+
+.drawer-painel {
+width: 100%;
+max-width: 440px;
+height: 100%;
+background: var(--cor-branca);
+padding: 20px;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+}
+
+.drawer-cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+border-bottom: 1px solid var(--cor-borda);
+padding-bottom: 12px;
+margin-bottom: 14px;
+}
+
+.identificacao {
+font-size: 0.72rem;
+font-weight: 700;
+color: var(--cor-primaria);
+}
+
+.botao-fechar {
+background: transparent;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--cor-texto-secundario);
+}
+
+.bloco-info {
+background: var(--cor-secundaria);
+border: 1px solid var(--cor-azul-claro);
+border-radius: 8px;
+padding: 12px;
+margin-bottom: 14px;
+font-size: 0.88rem;
+}
+
+.bloco-info p {
+margin: 4px 0;
+}
+
+.campo {
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-bottom: 12px;
+}
+
+.campo label {
+font-size: 0.85rem;
+font-weight: 600;
+color: var(--cor-preta);
+}
+
+.campo input,
+.campo textarea {
+padding: 8px 10px;
+border: 1px solid var(--cor-borda);
+border-radius: 8px;
+font-family: inherit;
+font-size: 0.9rem;
+}
+
+.check-inline {
+display: flex;
+flex-direction: row !important;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+}
+
+.acoes-perfil {
+margin-top: 8px;
+}
+
+.botao-principal {
+background: var(--cor-primaria);
+color: var(--cor-branca);
+border: none;
+padding: 9px 16px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-secundario {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+border: 1px solid var(--cor-azul-claro);
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-sair {
+background: #fee2e2;
+color: #991b1b;
+border: 1px solid #fecaca;
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.drawer-rodape {
+margin-top: auto;
+padding-top: 14px;
+border-top: 1px solid var(--cor-borda);
+display: flex;
+justify-content: space-between;
+gap: 10px;
+}
+
+.mensagem.erro {
+background: #fee2e2;
+color: #991b1b;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.mensagem.sucesso {
+background: #dcfce7;
+color: #166534;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}

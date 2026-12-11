@@ -1,0 +1,78 @@
+<div class="drawer-overlay" *ngIf="aberto" (click)="fechar.emit()">
+    <aside class="drawer-painel" (click)="$event.stopPropagation()">
+  
+      <header class="drawer-cabecalho">
+        <div>
+          <span class="identificacao">CONTA E ACESSO</span>
+          <h2>Meu Perfil</h2>
+        </div>
+        <button type="button" class="botao-fechar" (click)="fechar.emit()">×</button>
+      </header>
+  
+      <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+      <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+      <div class="bloco-info" *ngIf="usuario">
+        <p><strong>Perfil de acesso:</strong> {{ usuario.perfil }}</p>
+        <p><strong>Organização:</strong> {{ usuario.organizacao_nome || ('Organização #' + usuario.organizacao_id) }}</p>
+        <p><strong>Setor:</strong> {{ usuario.setor_nome || (usuario.setor_id ? 'Setor #' + usuario.setor_id : 'Não vinculado') }}</p>
+      </div>
+  
+      <form (ngSubmit)="salvarAlteracoes()">
+        <div class="campo">
+          <label for="perfilNome">Nome completo *</label>
+          <input id="perfilNome" type="text" name="perfilNome" [(ngModel)]="formulario.nome" required>
+        </div>
+  
+        <div class="campo">
+          <label for="perfilEmail">E-mail *</label>
+          <input id="perfilEmail" type="email" name="perfilEmail" [(ngModel)]="formulario.email" required>
+        </div>
+  
+        <div class="campo">
+          <label for="perfilDesc">Observações / Descrição</label>
+          <textarea id="perfilDesc" name="perfilDesc" rows="2" [(ngModel)]="formulario.descricao"></textarea>
+        </div>
+  
+        <div class="campo">
+          <label class="check-inline">
+            <input type="checkbox" name="alterarSenha" [(ngModel)]="alterarSenhaAtivo">
+            Alterar minha senha
+          </label>
+        </div>
+  
+        <ng-container *ngIf="alterarSenhaAtivo">
+          <div class="campo">
+            <label for="senhaAtual">Senha atual *</label>
+            <input id="senhaAtual" type="password" name="senhaAtual" [(ngModel)]="formulario.senha_atual" required>
+          </div>
+  
+          <div class="campo">
+            <label for="novaSenha">Nova senha * (mínimo 8 caracteres)</label>
+            <input id="novaSenha" type="password" name="novaSenha" [(ngModel)]="formulario.nova_senha" minlength="8" required>
+          </div>
+  
+          <div class="campo">
+            <label for="confirmarSenha">Confirmar nova senha *</label>
+            <input id="confirmarSenha" type="password" name="confirmarSenha" [(ngModel)]="formulario.confirmar_nova_senha" required>
+          </div>
+        </ng-container>
+  
+        <div class="acoes-perfil">
+          <button type="submit" class="botao-principal" [disabled]="salvando">
+            {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
+          </button>
+        </div>
+      </form>
+  
+      <footer class="drawer-rodape">
+        <button type="button" class="botao-sair" (click)="sairDoSistema()">
+          Sair do sistema
+        </button>
+        <button type="button" class="botao-secundario" (click)="fechar.emit()">
+          Fechar
+        </button>
+      </footer>
+  
+    </aside>
+</div>
