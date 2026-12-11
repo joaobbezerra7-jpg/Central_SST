@@ -151,6 +151,28 @@ export const routes: Routes = [
         .then(m => m.DashboardTrabalhador)
   },
 
+  // MÓDULO 3 — RISCOS
+  {
+    path: 'profissional-sst/riscos',
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST', 'Administrador'])
+    ],
+    loadComponent: () =>
+      import('./pages/profissional-sst/gestao-riscos/gestao-riscos')
+        .then(m => m.GestaoRiscos)
+  },
+  {
+    path: 'profissional-sst/riscos/criar',
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+    loadComponent: () =>
+      import('./pages/profissional-sst/criar-risco/criar-risco')
+        .then(m => m.CriarRisco)
+  },
+
 
   {
     path: '**',
