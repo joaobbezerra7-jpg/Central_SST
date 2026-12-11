@@ -1,0 +1,210 @@
+<div class="pagina-admin">
+    <nav class="breadcrumb">
+      <a routerLink="/admin/dashboard">← Painel Administrativo</a>
+    </nav>
+  
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 5 · ADMINISTRAÇÃO</span>
+        <h1>Usuários e Perfis</h1>
+        <p>Gerencie contas de Administrador, Profissional SST e Trabalhador.</p>
+      </div>
+  
+      <button type="button" class="botao-principal" (click)="abrirModalCriar()">
+        + Novo usuário
+      </button>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+    <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+    <section class="card filtros">
+      <div class="campo">
+        <label for="filtroOrgUser">Organização</label>
+        <select id="filtroOrgUser" [(ngModel)]="filtros.organizacao_id" (change)="carregarUsuarios()">
+          <option value="">Todas</option>
+          <option *ngFor="let org of organizacoes" [value]="org.id">{{ org.nome }}</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroPerfilUser">Perfil</label>
+        <select id="filtroPerfilUser" [(ngModel)]="filtros.perfil" (change)="carregarUsuarios()">
+          <option value="">Todos</option>
+          <option value="Administrador">Administrador</option>
+          <option value="ProfissionalSST">Profissional SST</option>
+          <option value="Trabalhador">Trabalhador</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroAtivoUser">Status</label>
+        <select id="filtroAtivoUser" [(ngModel)]="filtros.ativo" (change)="carregarUsuarios()">
+          <option value="">Todos</option>
+          <option value="true">Ativos</option>
+          <option value="false">Inativos</option>
+        </select>
+      </div>
+    </section>
+  
+    <section class="card tabela-container">
+      <div class="estado-vazio" *ngIf="carregando">Carregando usuários...</div>
+  
+      <table *ngIf="!carregando">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Perfil</th>
+            <th>Tipo</th>
+            <th>Organização / Setor</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of usuarios">
+            <td><strong>{{ u.nome }}</strong></td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.perfil }}</td>
+            <td>{{ u.tipo }}</td>
+            <td>
+              {{ u.organizacao_nome || ('Org #' + u.organizacao_id) }}
+              <small *ngIf="u.setor_nome || u.setor_id"> · {{ u.setor_nome || ('Setor #' + u.setor_id) }}</small>
+            </td>
+            <td>
+              <span class="badge" [class.inativo]="!u.ativo">
+                {{ u.ativo ? 'Ativo' : 'Inativo' }}
+              </span>
+            </td>
+            <td class="acoes-linha">
+              <button type="button" class="botao-acao" (click)="abrirModalEditar(u)">Editar</button>
+              <button type="button" class="botao-acao" (click)="alternarStatus(u)">
+                {{ u.ativo ? 'Desativar' : 'Ativar' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="usuarios.length === 0">
+            <td colspan="7" class="estado-vazio">Nenhum usuário encontrado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  
+    <div class="modal-fundo" *ngIf="modalAberto">
+      <div class="modal modal-largo">
+        <header class="modal-cabecalho">
+          <div>
+            <span class="identificacao">CADASTRO DE USUÁRIO</span>
+            <h2>{{ usuarioEmEdicao ? 'Editar Usuário' : 'Novo Usuário' }}</h2>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModal()">×</button>
+        </header>
+  
+        <div class="grade-2">
+          <div class="campo">
+            <label for="nomeUser">Nome completo *</label>
+            <input id="nomeUser" type="text" [(ngModel)]="formulario.nome">
+          </div>
+  
+          <div class="campo">
+            <label for="emailUser">E-mail *</label>
+            <input id="emailUser" type="email" [(ngModel)]="formulario.email">
+          </div>
+        </div>
+  
+        <div class="grade-2">
+          <div class="campo">
+            <label for="senhaUser">
+              {{ usuarioEmEdicao ? 'Nova senha (deixe em branco para manter)' : 'Senha forte * (mín. 8 chars, letras e números)' }}
+            </label>
+            <input id="senhaUser" type="password" [(ngModel)]="formulario.senha">
+          </div>
+  
+          <div class="campo">
+            <label for="tipoUser">Tipo de vínculo *</label>
+            <select id="tipoUser" [(ngModel)]="formulario.tipo">
+              <option value="Interno">Interno</option>
+              <option value="Externo">Externo</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="grade-3">
+          <div class="campo">
+            <label for="perfilUser">Perfil *</label>
+            <select id="perfilUser" [(ngModel)]="formulario.perfil">
+              <option value="Administrador">Administrador</option>
+              <option value="ProfissionalSST">Profissional SST</option>
+              <option value="Trabalhador">Trabalhador</option>
+            </select>
+          </div>
+  
+          <div class="campo">
+            <label for="orgUser">Organização *</label>
+            <select
+              id="orgUser"
+              [(ngModel)]="formulario.organizacao_id"
+              (ngModelChange)="carregarSetoresDaOrganizacao($event)"
+            >
+              <option [ngValue]="null">Selecione</option>
+              <option *ngFor="let org of organizacoes" [ngValue]="org.id">{{ org.nome }}</option>
+            </select>
+          </div>
+  
+          <div class="campo">
+            <label for="setorUser">Setor</label>
+            <select id="setorUser" [(ngModel)]="formulario.setor_id">
+              <option [ngValue]="null">Nenhum</option>
+              <option *ngFor="let s of setoresFiltradosModal" [ngValue]="s.id">{{ s.nome }}</option>
+            </select>
+          </div>
+        </div>
+  
+        <!-- Campos condicionais: ProfissionalSST -->
+        <div class="grade-2 bloco-condicional" *ngIf="formulario.perfil === 'ProfissionalSST'">
+          <div class="campo">
+            <label for="regProf">Registro profissional (CREA / MTE / COREN)</label>
+            <input id="regProf" type="text" [(ngModel)]="formulario.registro_profissional">
+          </div>
+  
+          <div class="campo">
+            <label for="espProf">Especialidade</label>
+            <input id="espProf" type="text" [(ngModel)]="formulario.especialidade" placeholder="Ex.: Engenharia de Segurança do Trabalho">
+          </div>
+        </div>
+  
+        <!-- Campos condicionais: Trabalhador -->
+        <div class="grade-2 bloco-condicional" *ngIf="formulario.perfil === 'Trabalhador'">
+          <div class="campo">
+            <label for="cargoTrab">Cargo</label>
+            <input id="cargoTrab" type="text" [(ngModel)]="formulario.cargo" placeholder="Ex.: Operador de Prensa">
+          </div>
+  
+          <div class="campo">
+            <label for="admTrab">Data de admissão</label>
+            <input id="admTrab" type="date" [(ngModel)]="formulario.data_admissao">
+          </div>
+        </div>
+  
+        <div class="campo">
+          <label for="descUser">Descrição / Observações</label>
+          <textarea id="descUser" rows="2" [(ngModel)]="formulario.descricao"></textarea>
+        </div>
+  
+        <div class="campo">
+          <label class="check-inline">
+            <input type="checkbox" [(ngModel)]="formulario.ativo">
+            Usuário ativo
+          </label>
+        </div>
+  
+        <footer class="modal-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModal()">Cancelar</button>
+          <button type="button" class="botao-principal" [disabled]="salvando || !formularioValido" (click)="salvar()">
+            {{ salvando ? 'Salvando...' : 'Salvar usuário' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+</div>
