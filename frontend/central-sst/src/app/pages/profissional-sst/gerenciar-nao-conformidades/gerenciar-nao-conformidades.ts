@@ -1,5 +1,4 @@
-﻿
-import { Component, OnInit, inject } from '@angular/core';
+﻿import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -8,7 +7,8 @@ import {
   NaoConformidade,
   GravidadeNaoConformidade,
   TipoTratamento,
-  SituacaoNaoConformidade
+  SituacaoNaoConformidade,
+  AtualizarTratamentoNaoConformidade
 } from '../../../core/services/nao-conformidades';
 
 @Component({
@@ -24,12 +24,21 @@ export class GerenciarNaoConformidades implements OnInit {
 
   naoConformidades: NaoConformidade[] = [];
 
-  // Controle dos detalhes
+  // Controle dos detalhes e tratamento
   naoConformidadeSelecionada: NaoConformidade | null = null;
   mostrarDetalhes = false;
+  salvandoTratamento = false;
+
+  tratamentoEditando: AtualizarTratamentoNaoConformidade = {
+    tipo_tratamento: 'Observacao',
+    situacao: 'Aberta',
+    responsavel_id: undefined,
+    observacao_retorno: ''
+  };
 
   carregando = false;
   mensagemErro = '';
+  mensagemSucesso = '';
 
   pesquisa = '';
   filtroGravidade = '';
@@ -42,9 +51,15 @@ export class GerenciarNaoConformidades implements OnInit {
 
   abrirDetalhes(item: NaoConformidade): void {
     this.naoConformidadeSelecionada = item;
+    this.tratamentoEditando = {
+      tipo_tratamento: item.tipo_tratamento,
+      situacao: item.situacao,
+      responsavel_id: item.responsavel_id,
+      observacao_retorno: item.observacao_retorno || ''
+    };
     this.mostrarDetalhes = true;
   }
-  
+
   fecharDetalhes(): void {
     this.naoConformidadeSelecionada = null;
     this.mostrarDetalhes = false;
@@ -54,8 +69,6 @@ export class GerenciarNaoConformidades implements OnInit {
     this.carregando = true;
     this.mensagemErro = '';
 
-    // A listagem geral depende da defini├º├úo do endpoint pelo backend.
-    // Por enquanto, a consulta utiliza a rota geral provis├│ria.
     this.service.listar().subscribe({
       next: (dados) => {
         this.naoConformidades = dados;
@@ -63,19 +76,46 @@ export class GerenciarNaoConformidades implements OnInit {
       },
       error: () => {
         this.mensagemErro =
-          'N├úo foi poss├¡vel carregar as n├úo conformidades.';
+          'Não foi possível carregar as não conformidades.';
         this.carregando = false;
+      }
+    });
+  }
+
+  salvarTratamento(): void {
+    if (!this.naoConformidadeSelecionada || this.salvandoTratamento) {
+      return;
+    }
+
+    this.salvandoTratamento = true;
+    this.mensagemErro = '';
+    this.mensagemSucesso = '';
+
+    this.service.atualizarTratamento(
+      this.naoConformidadeSelecionada.id,
+      this.tratamentoEditando
+    ).subscribe({
+      next: () => {
+        this.salvandoTratamento = false;
+        this.mensagemSucesso = 'Tratamento e acompanhamento atualizados com sucesso.';
+        this.fecharDetalhes();
+        this.carregarNaoConformidades();
+      },
+      error: () => {
+        this.salvandoTratamento = false;
+        this.mensagemErro = 'Não foi possível atualizar o tratamento da não conformidade.';
       }
     });
   }
 
   get naoConformidadesFiltradas(): NaoConformidade[] {
     return this.naoConformidades.filter((item) => {
+      const termo = this.pesquisa.trim().toLowerCase();
 
       const correspondePesquisa =
-        !this.pesquisa ||
-        item.titulo.toLowerCase().includes(this.pesquisa.toLowerCase()) ||
-        item.descricao.toLowerCase().includes(this.pesquisa.toLowerCase());
+        !termo ||
+        item.titulo.toLowerCase().includes(termo) ||
+        item.descricao.toLowerCase().includes(termo);
 
       const correspondeGravidade =
         !this.filtroGravidade ||
@@ -117,9 +157,9 @@ export class GerenciarNaoConformidades implements OnInit {
   formatarGravidade(gravidade: GravidadeNaoConformidade): string {
     const nomes: Record<GravidadeNaoConformidade, string> = {
       Baixa: 'Baixa',
-      Media: 'M├®dia',
+      Media: 'Média',
       Alta: 'Alta',
-      Critica: 'Cr├¡tica'
+      Critica: 'Crítica'
     };
 
     return nomes[gravidade];
@@ -139,7 +179,7 @@ export class GerenciarNaoConformidades implements OnInit {
 
   formatarTratamento(tipo: TipoTratamento): string {
     return tipo === 'Observacao'
-      ? 'Observa├º├úo'
+      ? 'Observação'
       : 'Encaminhamento';
   }
 }

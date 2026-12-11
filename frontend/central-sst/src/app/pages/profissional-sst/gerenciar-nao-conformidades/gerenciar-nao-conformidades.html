@@ -1,268 +1,336 @@
-﻿
-<div class="pagina-nao-conformidades">
+﻿<div class="pagina-nao-conformidades">
 
-    <header class="cabecalho">
-      <div>
-        <span class="identificacao">M├ôDULO 2 ┬À GEST├âO DE INSPE├ç├òES</span>
-        <h1>N├úo Conformidades</h1>
-        <p>Visualize e acompanhe os achados identificados nas inspe├º├Áes.</p>
-      </div>
-    </header>
-  
-    <div class="mensagem erro" *ngIf="mensagemErro">
-      {{ mensagemErro }}
+  <header class="cabecalho">
+    <div>
+      <span class="identificacao">MÓDULO 2 · GESTÃO DE INSPEÇÕES</span>
+      <h1>Não Conformidades</h1>
+      <p>Visualize e acompanhe os achados identificados nas inspeções.</p>
     </div>
-  
-    <!-- Indicadores -->
-    <section class="indicadores">
-  
-      <div class="card indicador">
-        <span>Total de achados</span>
-        <strong>{{ naoConformidades.length }}</strong>
-      </div>
-  
-      <div class="card indicador">
-        <span>Achados cr├¡ticos</span>
-        <strong>{{ totalCriticas }}</strong>
-      </div>
-  
-      <div class="card indicador">
-        <span>Achados abertos</span>
-        <strong>{{ totalAbertas }}</strong>
-      </div>
-  
-      <div class="card indicador">
-        <span>Encaminhamentos</span>
-        <strong>{{ totalEncaminhamentos }}</strong>
-      </div>
-  
-    </section>
-  
-    <!-- Filtros -->
-    <section class="card filtros">
-  
-      <div class="campo pesquisa">
-        <label for="pesquisa">Pesquisar achado</label>
-        <input
-          id="pesquisa"
-          type="text"
-          [(ngModel)]="pesquisa"
-          placeholder="Pesquise pelo t├¡tulo ou descri├º├úo..."
-        >
-      </div>
-  
-      <div class="campo">
-        <label for="gravidade">Gravidade</label>
-        <select id="gravidade" [(ngModel)]="filtroGravidade">
-          <option value="">Todas</option>
-          <option value="Baixa">Baixa</option>
-          <option value="Media">M├®dia</option>
-          <option value="Alta">Alta</option>
-          <option value="Critica">Cr├¡tica</option>
-        </select>
-      </div>
-  
-      <div class="campo">
-        <label for="situacao">Situa├º├úo</label>
-        <select id="situacao" [(ngModel)]="filtroSituacao">
-          <option value="">Todas</option>
-          <option value="Aberta">Aberta</option>
-          <option value="EmTratamento">Em tratamento</option>
-          <option value="AguardandoRetorno">Aguardando retorno</option>
-          <option value="Resolvida">Resolvida</option>
-          <option value="Cancelada">Cancelada</option>
-        </select>
-      </div>
-  
-      <div class="campo">
-        <label for="tratamento">Tipo de tratamento</label>
-        <select id="tratamento" [(ngModel)]="filtroTratamento">
-          <option value="">Todos</option>
-          <option value="Observacao">Observa├º├úo</option>
-          <option value="Encaminhamento">Encaminhamento</option>
-        </select>
-      </div>
-  
-    </section>
-  
-    <!-- Tabela -->
-    <section class="card tabela-container">
-  
-        <div class="titulo-tabela">
-            <h2>Achados registrados</h2>
-            <span>{{ naoConformidadesFiltradas.length }} registro(s)</span>
-        </div>
-    
-        <div class="estado-carregamento" *ngIf="carregando">
-            Carregando n├úo conformidades...
-        </div>
-    
-        <div class="tabela-vazia"
-            *ngIf="!carregando && naoConformidadesFiltradas.length === 0">
-            Nenhuma n├úo conformidade encontrada.
-        </div>
-  
-        <div class="tabela-responsiva"
-            *ngIf="!carregando && naoConformidadesFiltradas.length > 0">
-    
-            <table>
-                <thead>
-                    <tr>
-                        <th>T├¡tulo</th>
-                        <th>Inspe├º├úo</th>
-                        <th>Gravidade</th>
-                        <th>Tratamento</th>
-                        <th>Situa├º├úo</th>
-                        <th>A├º├Áes</th>
-                    </tr>
-                </thead>
-        
-                <tbody>
-                    <tr *ngFor="let item of naoConformidadesFiltradas">
-        
-                        <td>
-                            <strong>{{ item.titulo }}</strong>
-                            <small>{{ item.descricao }}</small>
-                        </td>
-            
-                        <td>#{{ item.inspecao_id }}</td>
-            
-                        <td>
-                            <span
-                            class="badge-gravidade"
-                            [ngClass]="'gravidade-' + item.gravidade.toLowerCase()"
-                            >
-                            {{ formatarGravidade(item.gravidade) }}
-                            </span>
-                        </td>
-            
-                        <td>{{ formatarTratamento(item.tipo_tratamento) }}</td>
-            
-                        <td>{{ formatarSituacao(item.situacao) }}</td>
+  </header>
 
-                        <td>
-                            <button
-                            type="button"
-                            class="botao-detalhes"
-                            (click)="abrirDetalhes(item)"
-                            >
-                                Ver detalhes
-                            </button>
-                        </td>
-        
-                    </tr>
-                </tbody>
-            </table>
-    
-        </div>
-  
-    </section>
+  <div class="mensagem erro" *ngIf="mensagemErro">
+    {{ mensagemErro }}
+  </div>
 
-    <!-- Modal de detalhes da n├úo conformidade -->
+  <div class="mensagem sucesso" *ngIf="mensagemSucesso">
+    {{ mensagemSucesso }}
+  </div>
+
+  <!-- Indicadores -->
+  <section class="indicadores">
+
+    <div class="card indicador">
+      <span>Total de achados</span>
+      <strong>{{ naoConformidades.length }}</strong>
+    </div>
+
+    <div class="card indicador">
+      <span>Achados críticos</span>
+      <strong>{{ totalCriticas }}</strong>
+    </div>
+
+    <div class="card indicador">
+      <span>Achados abertos</span>
+      <strong>{{ totalAbertas }}</strong>
+    </div>
+
+    <div class="card indicador">
+      <span>Encaminhamentos</span>
+      <strong>{{ totalEncaminhamentos }}</strong>
+    </div>
+
+  </section>
+
+  <!-- Filtros -->
+  <section class="card filtros">
+
+    <div class="campo pesquisa">
+      <label for="pesquisa">Pesquisar achado</label>
+      <input
+        id="pesquisa"
+        type="text"
+        [(ngModel)]="pesquisa"
+        placeholder="Pesquise pelo título ou descrição..."
+      >
+    </div>
+
+    <div class="campo">
+      <label for="gravidade">Gravidade</label>
+      <select id="gravidade" [(ngModel)]="filtroGravidade">
+        <option value="">Todas</option>
+        <option value="Baixa">Baixa</option>
+        <option value="Media">Média</option>
+        <option value="Alta">Alta</option>
+        <option value="Critica">Crítica</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="situacao">Situação</label>
+      <select id="situacao" [(ngModel)]="filtroSituacao">
+        <option value="">Todas</option>
+        <option value="Aberta">Aberta</option>
+        <option value="EmTratamento">Em tratamento</option>
+        <option value="AguardandoRetorno">Aguardando retorno</option>
+        <option value="Resolvida">Resolvida</option>
+        <option value="Cancelada">Cancelada</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="tratamento">Tipo de tratamento</label>
+      <select id="tratamento" [(ngModel)]="filtroTratamento">
+        <option value="">Todos</option>
+        <option value="Observacao">Observação</option>
+        <option value="Encaminhamento">Encaminhamento</option>
+      </select>
+    </div>
+
+  </section>
+
+  <!-- Tabela -->
+  <section class="card tabela-container">
+
+    <div class="titulo-tabela">
+      <h2>Achados registrados</h2>
+      <span>{{ naoConformidadesFiltradas.length }} registro(s)</span>
+    </div>
+
+    <div class="estado-carregamento" *ngIf="carregando">
+      Carregando não conformidades...
+    </div>
+
     <div
+      class="tabela-vazia"
+      *ngIf="!carregando && naoConformidadesFiltradas.length === 0"
+    >
+      Nenhuma não conformidade encontrada.
+    </div>
+
+    <div
+      class="tabela-responsiva"
+      *ngIf="!carregando && naoConformidadesFiltradas.length > 0"
+    >
+
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Inspeção</th>
+            <th>Gravidade</th>
+            <th>Tratamento</th>
+            <th>Situação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of naoConformidadesFiltradas">
+
+            <td>
+              <strong>
+                {{ item.titulo }}
+                <span
+                  *ngIf="item.gravidade === 'Critica'"
+                  class="badge-gravidade gravidade-critica"
+                >
+                  Prioridade imediata
+                </span>
+              </strong>
+              <small>{{ item.descricao }}</small>
+            </td>
+
+            <td>#{{ item.inspecao_id }}</td>
+
+            <td>
+              <span
+                class="badge-gravidade"
+                [ngClass]="'gravidade-' + item.gravidade.toLowerCase()"
+              >
+                {{ formatarGravidade(item.gravidade) }}
+              </span>
+            </td>
+
+            <td>{{ formatarTratamento(item.tipo_tratamento) }}</td>
+
+            <td>{{ formatarSituacao(item.situacao) }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="botao-detalhes"
+                (click)="abrirDetalhes(item)"
+              >
+                Tratar / Detalhes
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Modal de detalhes e tratamento da não conformidade -->
+  <div
     class="sobreposicao-modal"
     *ngIf="mostrarDetalhes && naoConformidadeSelecionada"
+  >
+    <section
+      class="modal-detalhes"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-detalhes"
     >
-        <section
-        class="modal-detalhes"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-detalhes"
+      <header class="cabecalho-modal">
+        <div>
+          <span class="identificacao">DETALHES E TRATAMENTO DO ACHADO</span>
+          <h2 id="titulo-detalhes">
+            {{ naoConformidadeSelecionada.titulo }}
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharDetalhes()"
+          aria-label="Fechar"
         >
-            <header class="cabecalho-modal">
-                <div>
-                <span class="identificacao">DETALHES DO ACHADO</span>
-                <h2 id="titulo-detalhes">
-                    {{ naoConformidadeSelecionada.titulo }}
-                </h2>
-                </div>
+          ×
+        </button>
+      </header>
 
-                <button
-                type="button"
-                class="botao-fechar"
-                (click)="fecharDetalhes()"
-                aria-label="Fechar"
-                >
-                ├ù
-                </button>
-            </header>
+      <div class="conteudo-modal">
+        <div class="detalhe-campo">
+          <span>Descrição</span>
+          <p>{{ naoConformidadeSelecionada.descricao }}</p>
+        </div>
 
-            <div class="conteudo-modal">
-                <div class="detalhe-campo">
-                <span>Descri├º├úo</span>
-                <p>{{ naoConformidadeSelecionada.descricao }}</p>
-                </div>
+        <div class="grade-detalhes">
+          <div class="detalhe-campo">
+            <span>Inspeção</span>
+            <p>#{{ naoConformidadeSelecionada.inspecao_id }}</p>
+          </div>
 
-                <div class="grade-detalhes">
-                <div class="detalhe-campo">
-                    <span>Inspe├º├úo</span>
-                    <p>#{{ naoConformidadeSelecionada.inspecao_id }}</p>
-                </div>
+          <div class="detalhe-campo">
+            <span>Item do checklist</span>
+            <p>{{ naoConformidadeSelecionada.item_checklist_id ?? 'Não informado' }}</p>
+          </div>
 
-                <div class="detalhe-campo">
-                    <span>Item do checklist</span>
-                    <p>{{ naoConformidadeSelecionada.item_checklist_id ?? 'N├úo informado' }}</p>
-                </div>
+          <div class="detalhe-campo">
+            <span>Gravidade</span>
+            <p>{{ formatarGravidade(naoConformidadeSelecionada.gravidade) }}</p>
+          </div>
 
-                <div class="detalhe-campo">
-                    <span>Gravidade</span>
-                    <p>{{ formatarGravidade(naoConformidadeSelecionada.gravidade) }}</p>
-                </div>
+          <div class="detalhe-campo">
+            <span>Responsável atual</span>
+            <p>{{ naoConformidadeSelecionada.responsavel_nome || 'Não definido' }}</p>
+          </div>
 
-                <div class="detalhe-campo">
-                    <span>Tipo de tratamento</span>
-                    <p>{{ formatarTratamento(naoConformidadeSelecionada.tipo_tratamento) }}</p>
-                </div>
+          <div class="detalhe-campo">
+            <span>Risco relacionado</span>
+            <p>{{ naoConformidadeSelecionada.risco_id ?? 'Nenhum risco relacionado' }}</p>
+          </div>
 
-                <div class="detalhe-campo">
-                    <span>Situa├º├úo</span>
-                    <p>{{ formatarSituacao(naoConformidadeSelecionada.situacao) }}</p>
-                </div>
+          <div class="detalhe-campo">
+            <span>Data de criação</span>
+            <p>
+              {{
+                naoConformidadeSelecionada.data_criacao
+                  ? (naoConformidadeSelecionada.data_criacao | date:'dd/MM/yyyy HH:mm')
+                  : 'Não informada'
+              }}
+            </p>
+          </div>
+        </div>
 
-                <div class="detalhe-campo">
-                    <span>Respons├ível</span>
-                    <p>{{ naoConformidadeSelecionada.responsavel_nome || 'N├úo definido' }}</p>
-                </div>
+        <div class="detalhe-campo">
+          <span>Ação recomendada</span>
+          <p>
+            {{
+              naoConformidadeSelecionada.acao_recomendada ||
+              'Nenhuma ação recomendada registrada.'
+            }}
+          </p>
+        </div>
 
-                <div class="detalhe-campo">
-                    <span>Risco relacionado</span>
-                    <p>{{ naoConformidadeSelecionada.risco_id ?? 'Nenhum risco relacionado' }}</p>
-                </div>
+        <!-- Tratamento e encaminhamento -->
+        <div
+          class="detalhe-campo"
+          style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cor-borda);"
+        >
+          <h3>Tratamento e Acompanhamento</h3>
 
-                <div class="detalhe-campo">
-                    <span>Data de cria├º├úo</span>
-                    <p>
-                    {{
-                        naoConformidadeSelecionada.data_criacao
-                        ? (naoConformidadeSelecionada.data_criacao | date:'dd/MM/yyyy HH:mm')
-                        : 'N├úo informada'
-                    }}
-                    </p>
-                </div>
-                </div>
-
-                <div class="detalhe-campo">
-                <span>A├º├úo recomendada</span>
-                <p>
-                    {{
-                    naoConformidadeSelecionada.acao_recomendada ||
-                    'Nenhuma a├º├úo recomendada registrada.'
-                    }}
-                </p>
-                </div>
+          <div class="grade-detalhes">
+            <div class="detalhe-campo">
+              <label for="tipoTratamento">Tipo de tratamento</label>
+              <select
+                id="tipoTratamento"
+                [(ngModel)]="tratamentoEditando.tipo_tratamento"
+              >
+                <option value="Observacao">Observação (achado simples)</option>
+                <option value="Encaminhamento">Encaminhamento formal</option>
+              </select>
             </div>
 
-            <footer class="rodape-modal">
-                <button
-                type="button"
-                class="botao-secundario"
-                (click)="fecharDetalhes()"
-                >
-                    Fechar
-                </button>
-            </footer>
-        </section>
-    </div>
-  
+            <div class="detalhe-campo">
+              <label for="situacaoTratamento">Situação do retorno</label>
+              <select
+                id="situacaoTratamento"
+                [(ngModel)]="tratamentoEditando.situacao"
+              >
+                <option value="Aberta">Aberta</option>
+                <option value="EmTratamento">Em tratamento</option>
+                <option value="AguardandoRetorno">Aguardando retorno</option>
+                <option value="Resolvida">Resolvida</option>
+                <option value="Cancelada">Cancelada</option>
+              </select>
+            </div>
+
+            <div class="detalhe-campo">
+              <label for="respTratamento">ID do responsável (opcional)</label>
+              <input
+                id="respTratamento"
+                type="number"
+                min="1"
+                [(ngModel)]="tratamentoEditando.responsavel_id"
+              >
+            </div>
+          </div>
+
+          <div class="detalhe-campo">
+            <label for="obsRetorno">Registro de encaminhamento / retorno</label>
+            <textarea
+              id="obsRetorno"
+              rows="3"
+              [(ngModel)]="tratamentoEditando.observacao_retorno"
+              placeholder="Descreva o encaminhamento formal ou o retorno da atividade..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <footer class="rodape-modal">
+        <button
+          type="button"
+          class="botao-secundario"
+          (click)="fecharDetalhes()"
+        >
+          Fechar
+        </button>
+
+        <button
+          type="button"
+          class="botao-detalhes"
+          [disabled]="salvandoTratamento"
+          (click)="salvarTratamento()"
+        >
+          {{ salvandoTratamento ? 'Salvando...' : 'Salvar tratamento' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+
 </div>
-  
