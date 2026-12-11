@@ -1,27 +1,32 @@
 ﻿<div class="dashboard">
   <header class="cabecalho">
     <h1>Central SST</h1>
-    <span>Trabalhador</span>
+
+    <div class="acoes-cabecalho">
+      <span>{{ authService.obterUsuario()?.nome || 'Trabalhador' }}</span>
+      <button type="button" class="botao-perfil" (click)="perfilDrawerAberto = true">
+        Meu Perfil
+      </button>
+    </div>
   </header>
 
   <main class="conteudo">
-    <h2>Meu Painel</h2>
+    <h2>Painel do Trabalhador</h2>
 
     <p>
-      Bem-vindo ao Central SST. Aqui você poderá
-      acompanhar seus próprios chamados.
+      Registre e acompanhe seus chamados de Segurança e Saúde no Trabalho.
     </p>
 
     <section class="cartoes">
-      <a class="cartao" routerLink="/trabalhador/chamados">
+      <a class="cartao" routerLink="/trabalhador/chamados" *ngIf="authService.possuiPermissaoModulo('chamados')">
         <h3>Meus Chamados</h3>
-        <p>Consulte e acompanhe seus chamados.</p>
-      </a>
-
-      <a class="cartao" routerLink="/trabalhador/chamados">
-        <h3>Novo Chamado</h3>
-        <p>Registre uma solicitação de segurança do trabalho.</p>
+        <p>Abra novos chamados e acompanhe o andamento dos seus registros.</p>
       </a>
     </section>
   </main>
+
+  <app-perfil-usuario-drawer
+    [aberto]="perfilDrawerAberto"
+    (fechar)="perfilDrawerAberto = false"
+  ></app-perfil-usuario-drawer>
 </div>

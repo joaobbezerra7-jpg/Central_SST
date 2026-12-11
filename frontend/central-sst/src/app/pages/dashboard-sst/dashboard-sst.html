@@ -1,7 +1,13 @@
 ﻿<div class="dashboard">
   <header class="cabecalho">
     <h1>Central SST</h1>
-    <span>Profissional SST</span>
+
+    <div class="acoes-cabecalho">
+      <span>{{ authService.obterUsuario()?.nome || 'Profissional SST' }}</span>
+      <button type="button" class="botao-perfil" (click)="perfilDrawerAberto = true">
+        Meu Perfil
+      </button>
+    </div>
   </header>
 
   <main class="conteudo">
@@ -13,30 +19,35 @@
     </p>
 
     <section class="cartoes">
-      <a class="cartao" routerLink="/profissional-sst/chamados">
+      <a class="cartao" routerLink="/profissional-sst/chamados" *ngIf="authService.possuiPermissaoModulo('chamados')">
         <h3>Chamados</h3>
         <p>Acompanhe e avalie os chamados recebidos.</p>
       </a>
 
-      <a class="cartao" routerLink="/profissional-sst/inspecoes">
+      <a class="cartao" routerLink="/profissional-sst/inspecoes" *ngIf="authService.possuiPermissaoModulo('inspecoes')">
         <h3>Inspeções</h3>
         <p>Organize e acompanhe as inspeções de segurança.</p>
       </a>
 
-      <a class="cartao" routerLink="/profissional-sst/checklists">
+      <a class="cartao" routerLink="/profissional-sst/checklists" *ngIf="authService.possuiPermissaoModulo('checklists')">
         <h3>Checklists</h3>
         <p>Gerencie os checklists utilizados nas inspeções.</p>
       </a>
 
-      <a class="cartao" routerLink="/profissional-sst/nao-conformidades">
+      <a class="cartao" routerLink="/profissional-sst/nao-conformidades" *ngIf="authService.possuiPermissaoModulo('nao-conformidades')">
         <h3>Não Conformidades</h3>
         <p>Consulte e acompanhe as não conformidades identificadas.</p>
       </a>
 
-      <a class="cartao" routerLink="/profissional-sst/riscos">
+      <a class="cartao" routerLink="/profissional-sst/riscos" *ngIf="authService.possuiPermissaoModulo('riscos')">
         <h3>Riscos</h3>
-        <p>Registre, avalie e acompanhe os riscos ocupacionais.</p>
+        <p>Registre, avalie, acompanhe e verifique medidas de controle.</p>
       </a>
     </section>
   </main>
+
+  <app-perfil-usuario-drawer
+    [aberto]="perfilDrawerAberto"
+    (fechar)="perfilDrawerAberto = false"
+  ></app-perfil-usuario-drawer>
 </div>

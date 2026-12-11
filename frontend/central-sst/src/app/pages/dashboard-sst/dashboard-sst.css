@@ -68,6 +68,23 @@
   color: var(--cor-texto-secundario);
   line-height: 1.5;
 }
+
+.acoes-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.botao-perfil {
+  background-color: var(--cor-branca);
+  color: var(--cor-primaria);
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
   
 @media (max-width: 600px) {
   .cabecalho {

@@ -1,7 +1,13 @@
 ﻿<div class="dashboard">
   <header class="cabecalho">
     <h1>Central SST</h1>
-    <span>Administrador</span>
+
+    <div class="acoes-cabecalho">
+      <span>{{ authService.obterUsuario()?.nome || 'Administrador' }}</span>
+      <button type="button" class="botao-perfil" (click)="perfilDrawerAberto = true">
+        Meu Perfil
+      </button>
+    </div>
   </header>
 
   <main class="conteudo">
@@ -12,25 +18,30 @@
     </p>
 
     <section class="cartoes">
-      <article class="cartao">
+      <a class="cartao" routerLink="/admin/organizacoes" *ngIf="authService.possuiPermissaoModulo('organizacoes')">
         <h3>Organizações</h3>
-        <p>Gerencie as organizações cadastradas.</p>
-      </article>
+        <p>Gerencie a organização principal e as empresas parceiras.</p>
+      </a>
 
-      <article class="cartao">
+      <a class="cartao" routerLink="/admin/setores" *ngIf="authService.possuiPermissaoModulo('setores')">
         <h3>Setores</h3>
         <p>Gerencie os setores das organizações.</p>
-      </article>
+      </a>
 
-      <article class="cartao">
+      <a class="cartao" routerLink="/admin/usuarios" *ngIf="authService.possuiPermissaoModulo('usuarios')">
         <h3>Usuários</h3>
         <p>Gerencie os usuários e seus perfis de acesso.</p>
-      </article>
+      </a>
 
-      <a class="cartao" routerLink="/profissional-sst/riscos">
+      <a class="cartao" routerLink="/profissional-sst/riscos" *ngIf="authService.possuiPermissaoModulo('riscos')">
         <h3>Riscos</h3>
         <p>Consulte os riscos e gerencie reaberturas excepcionais.</p>
       </a>
     </section>
   </main>
+
+  <app-perfil-usuario-drawer
+    [aberto]="perfilDrawerAberto"
+    (fechar)="perfilDrawerAberto = false"
+  ></app-perfil-usuario-drawer>
 </div>
