@@ -1,0 +1,115 @@
+<div class="pagina-admin">
+    <nav class="breadcrumb">
+      <a routerLink="/admin/dashboard">← Painel Administrativo</a>
+    </nav>
+  
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 5 · ADMINISTRAÇÃO</span>
+        <h1>Setores</h1>
+        <p>Gerencie os setores vinculados a cada organização.</p>
+      </div>
+  
+      <button type="button" class="botao-principal" (click)="abrirModalCriar()">
+        + Novo setor
+      </button>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+    <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+    <section class="card filtros">
+      <div class="campo">
+        <label for="filtroOrgSetor">Organização</label>
+        <select id="filtroOrgSetor" [(ngModel)]="filtros.organizacao_id" (change)="carregarSetores()">
+          <option value="">Todas</option>
+          <option *ngFor="let org of organizacoes" [value]="org.id">{{ org.nome }}</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroAtivoSetor">Status</label>
+        <select id="filtroAtivoSetor" [(ngModel)]="filtros.ativo" (change)="carregarSetores()">
+          <option value="">Todos</option>
+          <option value="true">Ativos</option>
+          <option value="false">Inativos</option>
+        </select>
+      </div>
+    </section>
+  
+    <section class="card tabela-container">
+      <div class="estado-vazio" *ngIf="carregando">Carregando setores...</div>
+  
+      <table *ngIf="!carregando">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Setor</th>
+            <th>Organização</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let setor of setores">
+            <td>#{{ setor.id }}</td>
+            <td><strong>{{ setor.nome }}</strong></td>
+            <td>{{ obterNomeOrganizacao(setor.organizacao_id, setor.organizacao_nome) }}</td>
+            <td>
+              <span class="badge" [class.inativo]="!setor.ativo">
+                {{ setor.ativo ? 'Ativo' : 'Inativo' }}
+              </span>
+            </td>
+            <td class="acoes-linha">
+              <button type="button" class="botao-acao" (click)="abrirModalEditar(setor)">Editar</button>
+              <button type="button" class="botao-acao" (click)="alternarStatus(setor)">
+                {{ setor.ativo ? 'Desativar' : 'Ativar' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="setores.length === 0">
+            <td colspan="5" class="estado-vazio">Nenhum setor encontrado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  
+    <div class="modal-fundo" *ngIf="modalAberto">
+      <div class="modal">
+        <header class="modal-cabecalho">
+          <div>
+            <span class="identificacao">CADASTRO DE SETOR</span>
+            <h2>{{ setorEmEdicao ? 'Editar Setor' : 'Novo Setor' }}</h2>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModal()">×</button>
+        </header>
+  
+        <div class="campo">
+          <label for="orgSetor">Organização *</label>
+          <select id="orgSetor" [(ngModel)]="formulario.organizacao_id">
+            <option [ngValue]="null">Selecione uma organização</option>
+            <option *ngFor="let org of organizacoes" [ngValue]="org.id">{{ org.nome }}</option>
+          </select>
+        </div>
+  
+        <div class="campo">
+          <label for="nomeSetor">Nome do setor *</label>
+          <input id="nomeSetor" type="text" [(ngModel)]="formulario.nome" placeholder="Ex.: Setor de Prensas">
+        </div>
+  
+        <div class="campo">
+          <label class="check-inline">
+            <input type="checkbox" [(ngModel)]="formulario.ativo">
+            Setor ativo
+          </label>
+        </div>
+  
+        <footer class="modal-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModal()">Cancelar</button>
+          <button type="button" class="botao-principal" [disabled]="salvando || !formularioValido" (click)="salvar()">
+            {{ salvando ? 'Salvando...' : 'Salvar' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+</div>
