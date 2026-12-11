@@ -7,7 +7,7 @@ router = APIRouter(
     tags=["Riscos (9.3)"]
 )
 
-# --- Análise de Risco consolidada (seção 9.3) ---
+# --- Análise de Risco consolidada  ---
 class AnaliseRiscoOutput(BaseModel):
     resumo: str
     lacunas: List[str]            # Informações ausentes
@@ -32,7 +32,7 @@ def analisar_risco(id: str):
         limitacoes="Análise assistiva. A classificação oficial do risco permanece inalterada e deve ser revisada por profissional habilitado."
     )
 
-# --- Relatório de Risco (conforme 9.3: apoiar elaboração de relatórios) ---
+# --- Relatório de Risco (apoiar elaboração de relatórios) ---
 class RelatorioRiscoOutput(BaseModel):
     relatorio: str
 

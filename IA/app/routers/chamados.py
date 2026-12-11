@@ -7,7 +7,7 @@ router = APIRouter(
     tags=["Ocorrências (9.1)"]
 )
 
-# --- Contrato do /resumo consolidado (seção 9.1) ---
+# --- Contrato do /resumo consolidado 
 class ResumoOcorrenciaOutput(BaseModel):
     resumo: str
     lacunas: List[str]                  # Informações faltantes
@@ -15,7 +15,7 @@ class ResumoOcorrenciaOutput(BaseModel):
     hipoteses: List[str]                # Hipóteses claramente identificadas
     perguntas: List[str]                # Perguntas para apoiar a investigação
     alertas: List[str]                  # Alertas adicionais
-    limitacoes: str                     # Governança (13.3)
+    limitacoes: str                     # Governança 
 
 @router.post("/{id}/resumo", response_model=ResumoOcorrenciaOutput)
 def gerar_resumo(id: str):
