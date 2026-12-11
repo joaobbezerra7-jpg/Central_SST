@@ -274,12 +274,21 @@
             type="button"
             class="botao-cancelar"
             (click)="fecharFormulario()"
+            [disabled]="salvando"
           >
             Cancelar
           </button>
 
-          <button type="submit" class="botao-salvar">
-            {{ modoEdicao ? 'Salvar alterações' : 'Cadastrar checklist' }}
+          <button
+            type="submit"
+            class="botao-salvar"
+            [disabled]="salvando"
+          >
+            {{
+              salvando
+                ? 'Salvando...'
+                : (modoEdicao ? 'Salvar alterações' : 'Cadastrar checklist')
+            }}
           </button>
         </div>
 
