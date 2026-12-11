@@ -1,0 +1,443 @@
+<div class="pagina-riscos">
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 3 · GESTÃO DE RISCOS</span>
+        <h1>Riscos Ocupacionais</h1>
+        <p>Registre, avalie, acompanhe o ciclo de vida e controle os riscos de SST.</p>
+      </div>
+  
+      <button
+        *ngIf="ehProfissionalSST"
+        type="button"
+        class="botao-principal"
+        routerLink="/profissional-sst/riscos/criar"
+        [queryParams]="{ origem: 'manual' }"
+      >
+        + Cadastrar risco manual
+      </button>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+    <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+    <!-- Filtros (Tela 3.1) -->
+    <section class="card filtros">
+      <div class="campo">
+        <label for="filtroSituacao">Situação atual</label>
+        <select id="filtroSituacao" [(ngModel)]="filtros.situacao_atual" (change)="carregarRiscos(1)">
+          <option value="">Todas</option>
+          <option value="EmIdentificacao">Em identificação</option>
+          <option value="EmAvaliacao">Em avaliação</option>
+          <option value="Ativo">Ativo</option>
+          <option value="EmTratamento">Em tratamento</option>
+          <option value="Controlado">Controlado</option>
+          <option value="ReavaliacaoNecessaria">Reavaliação necessária</option>
+          <option value="Inativado">Inativado</option>
+          <option value="Encerrado">Encerrado</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroClassificacao">Classificação</label>
+        <select id="filtroClassificacao" [(ngModel)]="filtros.classificacao" (change)="carregarRiscos(1)">
+          <option value="">Todas</option>
+          <option value="Baixa">Baixa</option>
+          <option value="Media">Média</option>
+          <option value="Alta">Alta</option>
+          <option value="Critica">Crítica</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroSetor">Setor</label>
+        <input
+          id="filtroSetor"
+          type="text"
+          [(ngModel)]="filtros.setor"
+          placeholder="Nome ou ID do setor..."
+          (keyup.enter)="carregarRiscos(1)"
+        >
+      </div>
+  
+      <div class="campo">
+        <label for="filtroDataInicio">Data inicial</label>
+        <input id="filtroDataInicio" type="date" [(ngModel)]="filtros.data_inicio" (change)="carregarRiscos(1)">
+      </div>
+  
+      <div class="campo">
+        <label for="filtroDataFim">Data final</label>
+        <input id="filtroDataFim" type="date" [(ngModel)]="filtros.data_fim" (change)="carregarRiscos(1)">
+      </div>
+  
+      <div class="acoes-filtro">
+        <button type="button" class="botao-secundario" (click)="carregarRiscos(1)">Filtrar</button>
+        <button type="button" class="botao-link" (click)="limparFiltros()">Limpar</button>
+      </div>
+    </section>
+  
+    <!-- Tabela de Riscos (Tela 3.1) -->
+    <section class="card tabela-container">
+      <div class="estado-vazio" *ngIf="carregando">Carregando riscos...</div>
+  
+      <table *ngIf="!carregando">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Perigo</th>
+            <th>Classificação</th>
+            <th>Situação atual</th>
+            <th>Setor</th>
+            <th>Data criação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let risco of riscos">
+            <td>#{{ risco.id }}</td>
+  
+            <td class="coluna-perigo">
+              <strong>{{ risco.perigo | slice:0:80 }}{{ risco.perigo.length > 80 ? '...' : '' }}</strong>
+              <small>Origem: {{ risco.origem_tipo }}{{ risco.origem_id ? ' #' + risco.origem_id : '' }}</small>
+            </td>
+  
+            <td>
+              <span class="badge-nivel" [ngClass]="'nivel-' + risco.classificacao.toLowerCase()">
+                {{ formatarNivel(risco.classificacao) }}
+              </span>
+            </td>
+  
+            <td>
+              <span class="badge-situacao" [ngClass]="'sit-' + risco.situacao_atual.toLowerCase()">
+                {{ formatarSituacao(risco.situacao_atual) }}
+              </span>
+            </td>
+  
+            <td>{{ risco.setor_nome || ('Setor #' + risco.setor_id) }}</td>
+  
+            <td>{{ risco.criado_em | date:'dd/MM/yyyy' }}</td>
+  
+            <td class="acoes-linha">
+              <button type="button" class="botao-acao" (click)="abrirDrawer(risco.id)">
+                Detalhes
+              </button>
+  
+              <ng-container *ngFor="let t of obterTransicoesDisponiveis(risco)">
+                <button
+                  type="button"
+                  class="botao-acao"
+                  [class.botao-reabrir]="t.codigo === 'T15'"
+                  (click)="abrirModalTransicao(risco, t)"
+                >
+                  {{ t.rotulo }}
+                </button>
+              </ng-container>
+            </td>
+          </tr>
+  
+          <tr *ngIf="riscos.length === 0">
+            <td colspan="7" class="estado-vazio">Nenhum risco encontrado para os filtros selecionados.</td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <!-- Paginação (20 por página) -->
+      <footer class="paginacao" *ngIf="!carregando && totalRegistros > 0">
+        <span>Total: {{ totalRegistros }} risco(s) · Página {{ paginaAtual }} de {{ totalPaginas }}</span>
+        <div class="botoes-paginacao">
+          <button type="button" class="botao-secundario" [disabled]="paginaAtual === 1" (click)="carregarRiscos(paginaAtual - 1)">
+            Anterior
+          </button>
+          <button type="button" class="botao-secundario" [disabled]="paginaAtual >= totalPaginas" (click)="carregarRiscos(paginaAtual + 1)">
+            Próxima
+          </button>
+        </div>
+      </footer>
+    </section>
+  
+    <!-- Drawer Lateral: Detalhe do Risco (Tela 3.2) -->
+    <div class="drawer-overlay" *ngIf="drawerAberto" (click)="fecharDrawer()">
+      <aside class="drawer-painel" (click)="$event.stopPropagation()">
+  
+        <header class="drawer-cabecalho">
+          <div>
+            <span class="identificacao">DETALHE DO RISCO</span>
+            <h2 *ngIf="riscoSelecionado">Risco #{{ riscoSelecionado.id }} — {{ formatarSituacao(riscoSelecionado.situacao_atual) }}</h2>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharDrawer()">×</button>
+        </header>
+  
+        <div class="estado-vazio" *ngIf="carregandoDetalhe">Carregando detalhes...</div>
+  
+        <ng-container *ngIf="riscoSelecionado && !carregandoDetalhe">
+  
+          <!-- Alerta Controlado != Eliminado -->
+          <div class="alerta-controlado" *ngIf="riscoSelecionado.situacao_atual === 'Controlado'">
+            <strong>Atenção: "Controlado" ≠ "Eliminado".</strong> O perigo permanece existente no ambiente e exige monitoramento contínuo e reavaliação periódica.
+          </div>
+  
+          <!-- Abas do Drawer -->
+          <nav class="drawer-abas">
+            <button type="button" [class.ativa]="abaAtiva === 'visao-geral'" (click)="abaAtiva = 'visao-geral'">
+              Visão Geral
+            </button>
+            <button type="button" [class.ativa]="abaAtiva === 'medidas'" (click)="abaAtiva = 'medidas'">
+              Medidas de Controle ({{ medidasRisco.length }})
+            </button>
+            <button type="button" [class.ativa]="abaAtiva === 'comentarios'" (click)="abaAtiva = 'comentarios'">
+              Comentários
+            </button>
+            <button type="button" [class.ativa]="abaAtiva === 'ia'" (click)="abaAtiva = 'ia'">
+              Assistente IA
+            </button>
+          </nav>
+  
+          <!-- ABA 1: VISÃO GERAL -->
+          <div class="drawer-conteudo" *ngIf="abaAtiva === 'visao-geral'">
+  
+            <div class="barra-edicao" *ngIf="ehProfissionalSST && riscoSelecionado.situacao_atual !== 'Encerrado'">
+              <button type="button" class="botao-secundario" (click)="modoEdicaoAvaliacao = !modoEdicaoAvaliacao">
+                {{ modoEdicaoAvaliacao ? 'Cancelar edição' : 'Editar avaliação / reavaliação' }}
+              </button>
+            </div>
+  
+            <ng-container *ngIf="!modoEdicaoAvaliacao; else formEdicao">
+              <div class="bloco-info">
+                <h3>Identificação</h3>
+                <p><strong>Origem:</strong> {{ riscoSelecionado.origem_tipo }}{{ riscoSelecionado.origem_id ? ' #' + riscoSelecionado.origem_id : '' }}</p>
+                <p *ngIf="riscoSelecionado.justificativa_origem"><strong>Justificativa de origem:</strong> {{ riscoSelecionado.justificativa_origem }}</p>
+                <p *ngIf="ocorrenciaOrigem"><strong>Ocorrência vinculada:</strong> {{ ocorrenciaOrigem.tipo }} — {{ ocorrenciaOrigem.descricao }}</p>
+                <p><strong>Perigo:</strong> {{ riscoSelecionado.perigo }}</p>
+                <p><strong>Pessoas expostas:</strong> {{ riscoSelecionado.pessoas_expostas }}</p>
+                <p><strong>Consequências:</strong> {{ riscoSelecionado.consequencias }}</p>
+              </div>
+  
+              <div class="bloco-info">
+                <h3>Avaliação Oficial</h3>
+                <div class="grade-3">
+                  <div><span>Probabilidade</span><strong>{{ formatarNivel(riscoSelecionado.probabilidade) }}</strong></div>
+                  <div><span>Severidade</span><strong>{{ formatarNivel(riscoSelecionado.severidade) }}</strong></div>
+                  <div><span>Classificação</span><strong>{{ formatarNivel(riscoSelecionado.classificacao) }}</strong></div>
+                </div>
+              </div>
+  
+              <div class="bloco-info">
+                <h3>Status e Auditoria</h3>
+                <p><strong>Situação atual:</strong> {{ formatarSituacao(riscoSelecionado.situacao_atual) }}</p>
+                <p><strong>Próxima reavaliação:</strong> {{ riscoSelecionado.data_proxima_reavaliacao ? (riscoSelecionado.data_proxima_reavaliacao | date:'dd/MM/yyyy') : 'Não agendada' }}</p>
+                <p><strong>Criado por:</strong> {{ riscoSelecionado.criado_por_nome || ('Usuário #' + riscoSelecionado.criado_por) }}</p>
+                <p><strong>Data de criação:</strong> {{ riscoSelecionado.criado_em | date:'dd/MM/yyyy HH:mm' }}</p>
+                <p *ngIf="riscoSelecionado.evidencia"><strong>Evidência:</strong> {{ riscoSelecionado.evidencia }}</p>
+              </div>
+            </ng-container>
+  
+            <ng-template #formEdicao>
+              <div class="campo">
+                <label>Perigo *</label>
+                <textarea rows="3" [(ngModel)]="edicaoAvaliacao.perigo"></textarea>
+              </div>
+              <div class="campo">
+                <label>Pessoas expostas *</label>
+                <textarea rows="2" [(ngModel)]="edicaoAvaliacao.pessoas_expostas"></textarea>
+              </div>
+              <div class="campo">
+                <label>Consequências *</label>
+                <textarea rows="2" [(ngModel)]="edicaoAvaliacao.consequencias"></textarea>
+              </div>
+              <div class="grade-3">
+                <div class="campo">
+                  <label>Probabilidade</label>
+                  <select [(ngModel)]="edicaoAvaliacao.probabilidade">
+                    <option value="Baixa">Baixa</option>
+                    <option value="Media">Média</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Critica">Crítica</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label>Severidade</label>
+                  <select [(ngModel)]="edicaoAvaliacao.severidade">
+                    <option value="Baixa">Baixa</option>
+                    <option value="Media">Média</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Critica">Crítica</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label>Classificação oficial</label>
+                  <select [(ngModel)]="edicaoAvaliacao.classificacao">
+                    <option value="Baixa">Baixa</option>
+                    <option value="Media">Média</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Critica">Crítica</option>
+                  </select>
+                </div>
+              </div>
+              <div class="campo">
+                <label>Data da próxima reavaliação</label>
+                <input type="date" [(ngModel)]="edicaoAvaliacao.data_proxima_reavaliacao">
+              </div>
+              <div class="campo">
+                <label>Evidência</label>
+                <input type="text" [(ngModel)]="edicaoAvaliacao.evidencia">
+              </div>
+              <button type="button" class="botao-principal" [disabled]="salvandoEdicao" (click)="salvarEdicaoRisco()">
+                {{ salvandoEdicao ? 'Salvando...' : 'Salvar alterações' }}
+              </button>
+            </ng-template>
+          </div>
+  
+          <!-- ABA 2: MEDIDAS DE CONTROLE (Módulo 4 — 4.1) -->
+          <div class="drawer-conteudo" *ngIf="abaAtiva === 'medidas'">
+            <div class="cabecalho-aba">
+              <h3>Medidas de Controle Vinculadas</h3>
+              <small>Gestão completa no Módulo 4</small>
+            </div>
+  
+            <div class="estado-vazio" *ngIf="medidasRisco.length === 0">
+              Nenhuma medida de controle vinculada a este risco ainda.
+            </div>
+  
+            <article class="card-medida" *ngFor="let m of medidasRisco">
+              <strong>{{ m.descricao }}</strong>
+              <p>Responsável: {{ m.responsavel_nome || 'Não definido' }} · Prazo: {{ m.prazo | date:'dd/MM/yyyy' }}</p>
+              <p>Prioridade: {{ formatarNivel(m.prioridade) }} · Situação: {{ m.situacao }}</p>
+              <span class="badge-eficacia" *ngIf="m.eficacia_verificada">Eficácia verificada</span>
+            </article>
+          </div>
+  
+          <!-- ABA 3: COMENTÁRIOS -->
+          <div class="drawer-conteudo" *ngIf="abaAtiva === 'comentarios'">
+            <div class="campo">
+              <label for="comentariosRisco">Comentários e observações técnicas</label>
+              <textarea
+                id="comentariosRisco"
+                rows="6"
+                [(ngModel)]="edicaoAvaliacao.comentarios"
+                [readonly]="!ehProfissionalSST || riscoSelecionado.situacao_atual === 'Encerrado'"
+                placeholder="Registre observações complementares sobre este risco..."
+              ></textarea>
+            </div>
+  
+            <button
+              *ngIf="ehProfissionalSST && riscoSelecionado.situacao_atual !== 'Encerrado'"
+              type="button"
+              class="botao-principal"
+              [disabled]="salvandoEdicao"
+              (click)="salvarEdicaoRisco()"
+            >
+              {{ salvandoEdicao ? 'Salvando...' : 'Salvar comentários' }}
+            </button>
+          </div>
+  
+          <!-- ABA 4: ASSISTENTE DE IA (GRAZIELLE) -->
+          <div class="drawer-conteudo" *ngIf="abaAtiva === 'ia'">
+            <div class="alerta-governanca">
+              A IA atua apenas como apoio técnico: não aprova avaliações, não altera a classificação oficial e não substitui a revisão humana.
+            </div>
+  
+            <div class="acoes-ia">
+              <button type="button" class="botao-principal" [disabled]="carregandoIA" (click)="solicitarAnaliseIA()">
+                {{ carregandoIA ? 'Processando...' : 'Gerar análise assistiva' }}
+              </button>
+              <button type="button" class="botao-secundario" [disabled]="carregandoIA" (click)="solicitarRelatorioIA()">
+                Gerar relatório assistido
+              </button>
+            </div>
+  
+            <div class="bloco-info" *ngIf="analiseIA">
+              <h3>Resumo da Análise</h3>
+              <p>{{ analiseIA.resumo }}</p>
+  
+              <h4 *ngIf="analiseIA.lacunas?.length">Lacunas identificadas</h4>
+              <ul *ngIf="analiseIA.lacunas?.length">
+                <li *ngFor="let l of analiseIA.lacunas">{{ l }}</li>
+              </ul>
+  
+              <h4 *ngIf="analiseIA.relacoes?.length">Relações técnicas</h4>
+              <ul *ngIf="analiseIA.relacoes?.length">
+                <li *ngFor="let r of analiseIA.relacoes">{{ r }}</li>
+              </ul>
+  
+              <h4 *ngIf="analiseIA.observacoes?.length">Observações</h4>
+              <ul *ngIf="analiseIA.observacoes?.length">
+                <li *ngFor="let o of analiseIA.observacoes">{{ o }}</li>
+              </ul>
+            </div>
+  
+            <div class="bloco-info" *ngIf="relatorioIA">
+              <h3>Relatório Assistido</h3>
+              <pre class="texto-relatorio">{{ relatorioIA }}</pre>
+            </div>
+          </div>
+  
+          <!-- Rodapé do Drawer com Transições (T1–T15) -->
+          <footer class="drawer-rodape">
+            <div class="transicoes-drawer">
+              <button
+                *ngFor="let t of obterTransicoesDisponiveis(riscoSelecionado)"
+                type="button"
+                class="botao-acao"
+                [class.botao-reabrir]="t.codigo === 'T15'"
+                (click)="abrirModalTransicao(riscoSelecionado, t)"
+              >
+                {{ t.rotulo }}
+              </button>
+            </div>
+  
+            <button type="button" class="botao-secundario" (click)="fecharDrawer()">
+              Fechar
+            </button>
+          </footer>
+  
+        </ng-container>
+      </aside>
+    </div>
+  
+    <!-- Modal de Confirmação de Transição (T1–T15) -->
+    <div class="modal-fundo" *ngIf="modalTransicaoAberto && riscoSelecionado && transicaoSelecionada">
+      <div class="modal">
+        <header class="drawer-cabecalho">
+          <div>
+            <span class="identificacao">TRANSIÇÃO {{ transicaoSelecionada.codigo }}</span>
+            <h2>{{ transicaoSelecionada.rotulo }}</h2>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModalTransicao()">×</button>
+        </header>
+  
+        <p>
+          <strong>Risco #{{ riscoSelecionado.id }}:</strong>
+          {{ formatarSituacao(riscoSelecionado.situacao_atual) }} → {{ formatarSituacao(transicaoSelecionada.para) }}
+        </p>
+  
+        <div class="alerta-controlado" *ngIf="transicaoSelecionada.alertaPreCondicao">
+          {{ transicaoSelecionada.alertaPreCondicao }}
+        </div>
+  
+        <div class="campo" style="margin-top: 12px;">
+          <label for="justificativaTransicao">Justificativa obrigatória *</label>
+          <textarea
+            id="justificativaTransicao"
+            rows="4"
+            [(ngModel)]="justificativaTransicao"
+            placeholder="Descreva o fundamento técnico para esta mudança de estado..."
+          ></textarea>
+        </div>
+  
+        <footer class="drawer-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModalTransicao()">Cancelar</button>
+          <button
+            type="button"
+            class="botao-principal"
+            [disabled]="executandoTransicao || 5 > justificativaTransicao.trim().length"
+            (click)="confirmarTransicao()"
+          >
+            {{ executandoTransicao ? 'Processando...' : 'Confirmar transição' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+  
+</div>
