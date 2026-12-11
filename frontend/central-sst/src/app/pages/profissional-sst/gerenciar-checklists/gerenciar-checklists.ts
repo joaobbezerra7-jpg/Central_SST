@@ -6,7 +6,8 @@ import { FormsModule } from '@angular/forms';
 import {
   ChecklistsService,
   Checklist,
-  CriarChecklist
+  CriarChecklist,
+  VersaoChecklist
 } from '../../../core/services/checklists';
 
 @Component({
@@ -31,6 +32,15 @@ export class GerenciarChecklists implements OnInit {
   filtroOrigem = '';
 
   mostrarFormulario = false;
+
+  mostrarHistorico = false;
+  carregandoHistorico = false;
+
+  checklistHistoricoId: number | null = null;
+  checklistHistoricoTitulo = '';
+
+  versoesChecklist: VersaoChecklist[] = [];
+  mensagemErroHistorico = '';
 
   
   modoEdicao = false;
@@ -120,6 +130,36 @@ export class GerenciarChecklists implements OnInit {
     };
   
     this.mostrarFormulario = true;
+  }
+
+  abrirHistorico(checklist: Checklist): void {
+    this.checklistHistoricoId = checklist.id;
+    this.checklistHistoricoTitulo = checklist.titulo;
+  
+    this.versoesChecklist = [];
+    this.mensagemErroHistorico = '';
+    this.mostrarHistorico = true;
+    this.carregandoHistorico = true;
+  
+    this.checklistsService.listarVersoes(checklist.id).subscribe({
+      next: (versoes) => {
+        this.versoesChecklist = versoes;
+        this.carregandoHistorico = false;
+      },
+      error: () => {
+        this.mensagemErroHistorico =
+          'Não foi possível carregar o histórico de versões.';
+        this.carregandoHistorico = false;
+      }
+    });
+  }
+  
+  fecharHistorico(): void {
+    this.mostrarHistorico = false;
+    this.checklistHistoricoId = null;
+    this.checklistHistoricoTitulo = '';
+    this.versoesChecklist = [];
+    this.mensagemErroHistorico = '';
   }
 
   adicionarItem(): void {

@@ -127,6 +127,14 @@
           </td>
 
           <td>
+
+            <button
+              type="button"
+              class="botao-acao"
+              (click)="abrirHistorico(checklist)"
+            >
+              Histórico
+            </button>
             <button
               type="button"
               class="botao-acao"
@@ -295,5 +303,83 @@
       </form>
     </div>
   </div>
+
+
+  <!-- Modal de histórico de versões -->
+  <div class="modal-fundo" *ngIf="mostrarHistorico">
+    <div class="modal modal-historico">
+
+      <div class="modal-cabecalho">
+        <div>
+          <h2>Histórico de versões</h2>
+          <p>{{ checklistHistoricoTitulo }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharHistorico()"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="mensagem-carregamento" *ngIf="carregandoHistorico">
+        Carregando histórico...
+      </div>
+
+      <div class="mensagem-erro" *ngIf="mensagemErroHistorico">
+        {{ mensagemErroHistorico }}
+      </div>
+
+      <div
+        class="lista-versoes"
+        *ngIf="!carregandoHistorico && !mensagemErroHistorico"
+      >
+        <div
+          class="versao-card"
+          *ngFor="let versao of versoesChecklist"
+        >
+          <div class="versao-cabecalho">
+            <strong>Versão {{ versao.versao }}</strong>
+            <span>{{ versao.data_criacao | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+
+          <h3>{{ versao.titulo }}</h3>
+          <p>{{ versao.descricao }}</p>
+
+          <strong>Itens de verificação:</strong>
+
+          <ul>
+            <li *ngFor="let item of versao.itens">
+              {{ item.descricao }}
+              <small>
+                ({{ item.obrigatorio ? 'Obrigatório' : 'Opcional' }})
+              </small>
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="sem-registros"
+          *ngIf="versoesChecklist.length === 0"
+        >
+          Nenhuma versão anterior encontrada.
+        </div>
+      </div>
+
+      <div class="modal-acoes">
+        <button
+          type="button"
+          class="botao-cancelar"
+          (click)="fecharHistorico()"
+        >
+          Fechar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
 
 </div>
