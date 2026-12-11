@@ -1,0 +1,319 @@
+<div class="secao-medidas">
+
+    <!-- Cabeçalho e Ações Globais -->
+    <div class="topo-medidas">
+      <div>
+        <h3>Medidas de Controle</h3>
+        <small>Hierarquia: Eliminação → Substituição → Engenharia → Administrativa → EPI</small>
+      </div>
+  
+      <div class="acoes-topo">
+        <button
+          *ngIf="podeMarcarComoControlado"
+          type="button"
+          class="botao-destaque-controlado"
+          (click)="solicitarControleRisco.emit()"
+        >
+          Marcar risco como Controlado (T6)
+        </button>
+  
+        <button
+          *ngIf="podeGerenciar && !riscoEncerrado"
+          type="button"
+          class="botao-principal"
+          (click)="abrirModalCriar()"
+        >
+          + Criar medida
+        </button>
+      </div>
+    </div>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+    <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+    <!-- Filtros -->
+    <div class="filtros-medidas">
+      <div class="campo">
+        <label for="filtroSitMedida">Situação</label>
+        <select id="filtroSitMedida" [(ngModel)]="filtroSituacao" (change)="carregarMedidas()">
+          <option value="">Todas</option>
+          <option value="Pendente">Pendente</option>
+          <option value="EmAndamento">Em andamento</option>
+          <option value="Concluida">Concluída</option>
+          <option value="Verificada">Verificada</option>
+          <option value="Cancelada">Cancelada</option>
+        </select>
+      </div>
+  
+      <div class="campo">
+        <label for="filtroRespMedida">Responsável</label>
+        <select id="filtroRespMedida" [(ngModel)]="filtroResponsavel" (change)="carregarMedidas()">
+          <option value="">Todos</option>
+          <option *ngFor="let r of responsaveisDisponiveis" [value]="r.id">
+            {{ r.nome }}
+          </option>
+        </select>
+      </div>
+    </div>
+  
+    <!-- Tabela de Medidas -->
+    <div class="estado-vazio" *ngIf="carregando">Carregando medidas de controle...</div>
+  
+    <div class="tabela-wrapper" *ngIf="!carregando">
+      <table>
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Hierarquia</th>
+            <th>Responsável</th>
+            <th>Prazo</th>
+            <th>Prioridade</th>
+            <th>Situação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let m of medidas">
+            <td class="col-desc">
+              <strong>{{ m.descricao }}</strong>
+              <small *ngIf="m.resultado_verificacao">
+                Eficácia: {{ formatarResultado(m.resultado_verificacao) }}
+                <span *ngIf="m.data_verificacao"> ({{ m.data_verificacao | date:'dd/MM/yyyy' }})</span>
+              </small>
+            </td>
+  
+            <td>{{ formatarHierarquia(m.hierarquia) }}</td>
+            <td>{{ m.responsavel_nome || ('Usuário #' + m.responsavel_id) }}</td>
+            <td>{{ m.prazo | date:'dd/MM/yyyy' }}</td>
+            <td>{{ m.prioridade }}</td>
+            <td>
+              <span class="badge-sit" [ngClass]="'sit-' + m.situacao.toLowerCase()">
+                {{ formatarSituacao(m.situacao) }}
+              </span>
+            </td>
+  
+            <td class="acoes-linha">
+              <button
+                *ngIf="podeEditarMedida(m)"
+                type="button"
+                class="botao-acao"
+                (click)="abrirModalEditar(m)"
+              >
+                Editar
+              </button>
+  
+              <button
+                *ngIf="podeGerenciar && m.situacao === 'Concluida'"
+                type="button"
+                class="botao-acao botao-verificar"
+                (click)="abrirModalVerificacao(m)"
+              >
+                Verificar eficácia
+              </button>
+  
+              <button
+                *ngIf="podeGerenciar && !riscoEncerrado && m.situacao !== 'Verificada' && m.situacao !== 'Cancelada'"
+                type="button"
+                class="botao-acao botao-cancelar"
+                (click)="abrirModalCancelamento(m)"
+              >
+                Cancelar
+              </button>
+            </td>
+          </tr>
+  
+          <tr *ngIf="medidas.length === 0">
+            <td colspan="7" class="estado-vazio">Nenhuma medida de controle encontrada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <!-- MODAL: CRIAR / EDITAR MEDIDA -->
+    <div class="modal-fundo" *ngIf="modalFormularioAberto">
+      <div class="modal">
+        <header class="modal-cabecalho">
+          <div>
+            <span class="identificacao">MÓDULO 4 · PLANO DE AÇÃO</span>
+            <h3>{{ medidaEmEdicao ? 'Editar Medida de Controle' : 'Nova Medida de Controle' }}</h3>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModalFormulario()">×</button>
+        </header>
+  
+        <div class="campo">
+          <label for="descMedida">Descrição da medida * (mínimo 20 caracteres)</label>
+          <textarea
+            id="descMedida"
+            rows="3"
+            [(ngModel)]="formularioMedida.descricao"
+            placeholder="Descreva a ação técnica de controle a ser implantada..."
+          ></textarea>
+          <small>{{ formularioMedida.descricao.trim().length }} / 20 caracteres mínimos</small>
+        </div>
+  
+        <div class="grade-2">
+          <div class="campo">
+            <label for="hierarquiaMedida">Hierarquia de controle *</label>
+            <select id="hierarquiaMedida" [(ngModel)]="formularioMedida.hierarquia">
+              <option value="">Selecione</option>
+              <option value="Eliminacao">1. Eliminação</option>
+              <option value="Substituicao">2. Substituição</option>
+              <option value="Engenharia">3. Engenharia</option>
+              <option value="Administrativa">4. Administrativa</option>
+              <option value="EPI">5. EPI</option>
+            </select>
+          </div>
+  
+          <div class="campo">
+            <label for="prioridadeMedida">Prioridade *</label>
+            <select id="prioridadeMedida" [(ngModel)]="formularioMedida.prioridade">
+              <option value="Baixa">Baixa</option>
+              <option value="Media">Média</option>
+              <option value="Alta">Alta</option>
+              <option value="Critica">Crítica</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="grade-2">
+          <div class="campo">
+            <label for="respMedida">ID do responsável *</label>
+            <input
+              id="respMedida"
+              type="number"
+              min="1"
+              [(ngModel)]="formularioMedida.responsavel_id"
+            >
+          </div>
+  
+          <div class="campo">
+            <label for="prazoMedida">Prazo *</label>
+            <input id="prazoMedida" type="date" [(ngModel)]="formularioMedida.prazo">
+          </div>
+        </div>
+  
+        <div class="campo" *ngIf="medidaEmEdicao">
+          <label for="situacaoMedida">Situação da execução</label>
+          <select id="situacaoMedida" [(ngModel)]="formularioMedida.situacao">
+            <option value="Pendente">Pendente</option>
+            <option value="EmAndamento">Em andamento</option>
+            <option value="Concluida">Concluída</option>
+          </select>
+        </div>
+  
+        <div class="campo">
+          <label for="evidenciaMedida">Evidência ou referência (opcional)</label>
+          <input
+            id="evidenciaMedida"
+            type="text"
+            [(ngModel)]="formularioMedida.evidencia"
+            placeholder="Link, ordem de serviço ou referência..."
+          >
+        </div>
+  
+        <footer class="modal-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModalFormulario()">Cancelar</button>
+          <button
+            type="button"
+            class="botao-principal"
+            [disabled]="salvandoMedida || !formularioMedidaValido"
+            (click)="salvarMedida()"
+          >
+            {{ salvandoMedida ? 'Salvando...' : 'Salvar medida' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+  
+    <!-- MODAL: VERIFICAÇÃO DE EFICÁCIA -->
+    <div class="modal-fundo" *ngIf="modalVerificacaoAberto && medidaVerificando">
+      <div class="modal">
+        <header class="modal-cabecalho">
+          <div>
+            <span class="identificacao">VERIFICAÇÃO DE EFICÁCIA</span>
+            <h3>Avaliar Medida #{{ medidaVerificando.id }}</h3>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModalVerificacao()">×</button>
+        </header>
+  
+        <p class="resumo-medida">{{ medidaVerificando.descricao }}</p>
+  
+        <div class="campo">
+          <label>Resultado da verificação *</label>
+          <div class="grupo-radio">
+            <label>
+              <input type="radio" name="resultadoEficacia" value="Adequada" [(ngModel)]="formularioVerificacao.resultado_verificacao">
+              Adequada
+            </label>
+            <label>
+              <input type="radio" name="resultadoEficacia" value="ParcialmenteAdequada" [(ngModel)]="formularioVerificacao.resultado_verificacao">
+              Parcialmente adequada
+            </label>
+            <label>
+              <input type="radio" name="resultadoEficacia" value="Inadequada" [(ngModel)]="formularioVerificacao.resultado_verificacao">
+              Inadequada
+            </label>
+          </div>
+        </div>
+  
+        <div class="campo">
+          <label for="justEficacia">Justificativa técnica da verificação *</label>
+          <textarea
+            id="justEficacia"
+            rows="4"
+            [(ngModel)]="formularioVerificacao.justificativa_verificacao"
+            placeholder="Descreva as evidências constatadas na verificação em campo..."
+          ></textarea>
+        </div>
+  
+        <footer class="modal-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModalVerificacao()">Cancelar</button>
+          <button
+            type="button"
+            class="botao-principal"
+            [disabled]="verificando || !formularioVerificacao.resultado_verificacao || !formularioVerificacao.justificativa_verificacao.trim()"
+            (click)="confirmarVerificacao()"
+          >
+            {{ verificando ? 'Registrando...' : 'Confirmar verificação' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+  
+    <!-- MODAL: CANCELAMENTO DE MEDIDA -->
+    <div class="modal-fundo" *ngIf="modalCancelamentoAberto && medidaCancelando">
+      <div class="modal">
+        <header class="modal-cabecalho">
+          <div>
+            <span class="identificacao">CANCELAR MEDIDA</span>
+            <h3>Cancelar Medida #{{ medidaCancelando.id }}</h3>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharModalCancelamento()">×</button>
+        </header>
+  
+        <div class="campo">
+          <label for="justCancelamentoMedida">Justificativa obrigatória *</label>
+          <textarea
+            id="justCancelamentoMedida"
+            rows="4"
+            [(ngModel)]="justificativaCancelamento"
+            placeholder="Informe o motivo do cancelamento desta medida..."
+          ></textarea>
+        </div>
+  
+        <footer class="modal-rodape">
+          <button type="button" class="botao-secundario" (click)="fecharModalCancelamento()">Voltar</button>
+          <button
+            type="button"
+            class="botao-principal"
+            [disabled]="cancelando || !justificativaCancelamento.trim()"
+            (click)="confirmarCancelamento()"
+          >
+            {{ cancelando ? 'Cancelando...' : 'Confirmar cancelamento' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+  
+</div>

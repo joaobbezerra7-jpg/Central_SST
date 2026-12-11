@@ -16,11 +16,13 @@ import {
   ROTULOS_SITUACAO_RISCO,
   TRANSICOES_RISCO
 } from '../../../core/services/riscos';
+import { MedidaControle } from '../../../core/services/medidas-controle';
+import { MedidasControleRisco } from '../medidas-controle-risco/medidas-controle-risco';
 
 @Component({
   selector: 'app-gestao-riscos',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, MedidasControleRisco],
   templateUrl: './gestao-riscos.html',
   styleUrl: './gestao-riscos.css'
 })
@@ -97,6 +99,10 @@ export class GestaoRiscos implements OnInit {
 
   get ehAdministrador(): boolean {
     return this.authService.obterUsuario()?.perfil === 'Administrador';
+  }
+
+  get usuarioLogadoId(): number | undefined {
+    return this.authService.obterUsuario()?.id;
   }
 
   get totalPaginas(): number {
@@ -208,6 +214,28 @@ export class GestaoRiscos implements OnInit {
         this.mensagemErro = 'Não foi possível atualizar os dados do risco.';
       }
     });
+  }
+
+  onMedidasAtualizadas(medidas: MedidaControle[]): void {
+    this.medidasRisco = medidas.map(m => ({
+      id: m.id,
+      descricao: m.descricao,
+      responsavel_nome: m.responsavel_nome,
+      prazo: m.prazo,
+      prioridade: m.prioridade,
+      situacao: m.situacao,
+      eficacia_verificada: m.situacao === 'Verificada'
+    }));
+  }
+
+  acionarControleDoRisco(): void {
+    if (!this.riscoSelecionado) return;
+    const transicaoT6 = this.obterTransicoesDisponiveis(this.riscoSelecionado)
+      .find(t => t.para === 'Controlado');
+
+    if (transicaoT6) {
+      this.abrirModalTransicao(this.riscoSelecionado, transicaoT6);
+    }
   }
 
   obterTransicoesDisponiveis(risco: Risco): TransicaoPermitida[] {

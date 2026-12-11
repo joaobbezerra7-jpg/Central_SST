@@ -289,23 +289,16 @@
             </ng-template>
           </div>
   
-          <!-- ABA 2: MEDIDAS DE CONTROLE (Módulo 4 — 4.1) -->
+          <!-- ABA 2: MEDIDAS DE CONTROLE (Módulo 4) -->
           <div class="drawer-conteudo" *ngIf="abaAtiva === 'medidas'">
-            <div class="cabecalho-aba">
-              <h3>Medidas de Controle Vinculadas</h3>
-              <small>Gestão completa no Módulo 4</small>
-            </div>
-  
-            <div class="estado-vazio" *ngIf="medidasRisco.length === 0">
-              Nenhuma medida de controle vinculada a este risco ainda.
-            </div>
-  
-            <article class="card-medida" *ngFor="let m of medidasRisco">
-              <strong>{{ m.descricao }}</strong>
-              <p>Responsável: {{ m.responsavel_nome || 'Não definido' }} · Prazo: {{ m.prazo | date:'dd/MM/yyyy' }}</p>
-              <p>Prioridade: {{ formatarNivel(m.prioridade) }} · Situação: {{ m.situacao }}</p>
-              <span class="badge-eficacia" *ngIf="m.eficacia_verificada">Eficácia verificada</span>
-            </article>
+            <app-medidas-controle-risco
+              [riscoId]="riscoSelecionado.id"
+              [riscoSituacao]="riscoSelecionado.situacao_atual"
+              [podeGerenciar]="ehProfissionalSST"
+              [usuarioAtualId]="usuarioLogadoId"
+              (medidasAtualizadas)="onMedidasAtualizadas($event)"
+              (solicitarControleRisco)="acionarControleDoRisco()"
+            ></app-medidas-controle-risco>
           </div>
   
           <!-- ABA 3: COMENTÁRIOS -->
