@@ -150,11 +150,20 @@ export class GerenciarChecklists implements OnInit {
       return;
     }
 
-    if (
-      !this.novoChecklist.titulo.trim() ||
-      !this.novoChecklist.categoria.trim() ||
-      this.novoChecklist.itens.length === 0
-    ) {
+    this.mensagemErro = '';
+
+    if (!this.novoChecklist.titulo.trim()) {
+      this.mensagemErro = 'Informe o nome do checklist.';
+      return;
+    }
+    
+    if (!this.novoChecklist.categoria.trim()) {
+      this.mensagemErro = 'Informe a categoria do checklist.';
+      return;
+    }
+    
+    if (this.novoChecklist.itens.length === 0) {
+      this.mensagemErro = 'Adicione pelo menos um item de verificação.';
       return;
     }
 
@@ -163,7 +172,6 @@ export class GerenciarChecklists implements OnInit {
       : this.checklistsService.criar(this.novoChecklist);
 
     this.salvando = true;
-    this.mensagemErro = '';
 
     requisicao.subscribe({
       next: () => {
