@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 
 import { authGuard } from './core/guards/auth-guard';
@@ -23,87 +22,68 @@ export const routes: Routes = [
   },
 
   // MÓDULO 1 — CHAMADOS
-
-
   {
     path: 'trabalhador/chamados',
-
     canActivate: [
       authGuard,
       perfilGuard(['Trabalhador'])
     ],
-
     loadComponent: () =>
       import('./pages/trabalhador/meus-chamados/meus-chamados')
         .then(m => m.MeusChamados)
   },
   {
     path: 'profissional-sst/chamados',
-
     canActivate: [
       authGuard,
       perfilGuard(['ProfissionalSST'])
     ],
-
     loadComponent: () =>
       import('./pages/profissional-sst/gestao-chamados/gestao-chamados')
         .then(m => m.GestaoChamados)
   },
-    // MÓDULO 2 — GESTÃO DE INSPEÇÕES
 
+  // MÓDULO 2 — GESTÃO DE INSPEÇÕES
   {
     path: 'profissional-sst/inspecoes',
-
     canActivate: [
       authGuard,
       perfilGuard(['ProfissionalSST'])
     ],
-
     loadComponent: () =>
       import('./pages/profissional-sst/gestao-inspecoes/gestao-inspecoes')
         .then(m => m.GestaoInspecoes)
   },
-
-
   {
     path: 'profissional-sst/inspecoes/:id/executar',
-
     canActivate: [
       authGuard,
       perfilGuard(['ProfissionalSST'])
     ],
-
     loadComponent: () =>
       import('./pages/profissional-sst/executar-inspecao/executar-inspecao')
         .then(m => m.ExecutarInspecao)
   },
 
   // GERENCIAMENTO DE CHECKLISTS
-
   {
     path: 'profissional-sst/checklists',
-
     canActivate: [
       authGuard,
       perfilGuard(['ProfissionalSST'])
     ],
-
     loadComponent: () =>
       import('./pages/profissional-sst/gerenciar-checklists/gerenciar-checklists')
         .then(m => m.GerenciarChecklists)
   },
 
-
   // MÓDULO 2 — NÃO CONFORMIDADES
-
   {
     path: 'profissional-sst/nao-conformidades',
-
     canActivate: [
       authGuard,
       perfilGuard(['ProfissionalSST'])
     ],
-
     loadComponent: () =>
       import('./pages/profissional-sst/gerenciar-nao-conformidades/gerenciar-nao-conformidades')
         .then(m => m.GerenciarNaoConformidades)
@@ -112,12 +92,10 @@ export const routes: Routes = [
   // DASHBOARD — PROFISSIONAL SST
   {
     path: 'profissional-sst/dashboard',
-
     canActivate: [
       authGuard,
       perfilGuard(['ProfissionalSST'])
     ],
-
     loadComponent: () =>
       import('./pages/dashboard-sst/dashboard-sst')
         .then(m => m.DashboardSst)
@@ -126,26 +104,54 @@ export const routes: Routes = [
   // DASHBOARD — ADMINISTRADOR
   {
     path: 'admin/dashboard',
-
     canActivate: [
       authGuard,
       perfilGuard(['Administrador'])
     ],
-
     loadComponent: () =>
       import('./pages/dashboard-admin/dashboard-admin')
         .then(m => m.DashboardAdmin)
   },
 
+  // MÓDULO 5 — ADMINISTRAÇÃO (ORGANIZAÇÕES, SETORES E USUÁRIOS)
+  {
+    path: 'admin/organizacoes',
+    canActivate: [
+      authGuard,
+      perfilGuard(['Administrador'])
+    ],
+    loadComponent: () =>
+      import('./pages/admin/gestao-organizacoes/gestao-organizacoes')
+        .then(m => m.GestaoOrganizacoes)
+  },
+  {
+    path: 'admin/setores',
+    canActivate: [
+      authGuard,
+      perfilGuard(['Administrador'])
+    ],
+    loadComponent: () =>
+      import('./pages/admin/gestao-setores/gestao-setores')
+        .then(m => m.GestaoSetores)
+  },
+  {
+    path: 'admin/usuarios',
+    canActivate: [
+      authGuard,
+      perfilGuard(['Administrador'])
+    ],
+    loadComponent: () =>
+      import('./pages/admin/gestao-usuarios/gestao-usuarios')
+        .then(m => m.GestaoUsuarios)
+  },
+
   // DASHBOARD — TRABALHADOR
   {
     path: 'trabalhador/dashboard',
-
     canActivate: [
       authGuard,
       perfilGuard(['Trabalhador'])
     ],
-
     loadComponent: () =>
       import('./pages/dashboard-trabalhador/dashboard-trabalhador')
         .then(m => m.DashboardTrabalhador)
@@ -172,7 +178,6 @@ export const routes: Routes = [
       import('./pages/profissional-sst/criar-risco/criar-risco')
         .then(m => m.CriarRisco)
   },
-
 
   {
     path: '**',
