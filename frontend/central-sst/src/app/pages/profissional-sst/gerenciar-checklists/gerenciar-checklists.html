@@ -321,6 +321,89 @@
         </div>
   
     </div>
+
+    <!-- Modal de visualização -->
+  <div class="modal-fundo" *ngIf="mostrarDetalhes && checklistSelecionado">
+
+    <div class="modal">
+
+      <div class="modal-cabecalho">
+        <div>
+          <h2>{{ checklistSelecionado.titulo }}</h2>
+          <p>Detalhes do modelo de verificação.</p>
+        </div>
+
+        <button
+          type="button"
+          class="botao-fechar"
+          (click)="fecharDetalhes()"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="detalhes-checklist">
+
+        <p>
+          <strong>Descrição:</strong>
+          {{ checklistSelecionado.descricao || 'Não informada' }}
+        </p>
+
+        <p>
+          <strong>Categoria:</strong>
+          {{ checklistSelecionado.categoria }}
+        </p>
+
+        <p>
+          <strong>Versão:</strong>
+          v{{ checklistSelecionado.versao }}
+        </p>
+
+        <p>
+          <strong>Origem:</strong>
+          {{ checklistSelecionado.padrao_plataforma ? 'Plataforma' : 'Organização' }}
+        </p>
+
+        <p>
+          <strong>Situação:</strong>
+          {{ checklistSelecionado.ativo ? 'Ativo' : 'Inativo' }}
+        </p>
+
+        <h3>Itens de verificação</h3>
+
+        <div
+          class="item-cadastrado"
+          *ngFor="let item of checklistSelecionado.itens; let i = index"
+        >
+          <div>
+            <span>{{ i + 1 }}.</span>
+            {{ item.descricao }}
+
+            <small>
+              {{ item.obrigatorio ? 'Obrigatório' : 'Opcional' }}
+            </small>
+          </div>
+        </div>
+
+        <p *ngIf="checklistSelecionado.itens.length === 0">
+          Este checklist não possui itens cadastrados.
+        </p>
+
+      </div>
+
+      <div class="modal-acoes">
+        <button
+          type="button"
+          class="botao-cancelar"
+          (click)="fecharDetalhes()"
+        >
+          Fechar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
   
 </div>
   
