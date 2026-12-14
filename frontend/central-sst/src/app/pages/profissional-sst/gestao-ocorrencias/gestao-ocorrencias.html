@@ -1,0 +1,234 @@
+<div class="pagina-ocorrencias">
+    <nav class="breadcrumb">
+      <a routerLink="/profissional-sst/dashboard">← Painel SST</a>
+    </nav>
+  
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 2 · OCORRÊNCIAS INTEGRADAS</span>
+        <h1>Ocorrências de SST</h1>
+        <p>Investigue ocorrências vinculadas a chamados e gere os riscos ocupacionais correspondentes.</p>
+      </div>
+  
+      <div class="acoes-topo" *ngIf="ehProfissionalSST">
+        <button type="button" class="botao-secundario" [disabled]="carregandoIA" (click)="solicitarRelacoesIA()">
+          Sugerir relações (IA)
+        </button>
+        <button type="button" class="botao-principal" [disabled]="carregandoIA" (click)="solicitarRelatorioConsolidadoIA()">
+          Relatório integrado (IA)
+        </button>
+      </div>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">{{ mensagemErro }}</div>
+    <div class="mensagem sucesso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+  
+    <!-- Painel IA Assistiva de Integração (Grazielle) -->
+    <section class="card bloco-ia" *ngIf="relacoesIA || relatorioIntegradoIA">
+      <div class="alerta-governanca">
+        IA estritamente assistiva: sugestões de vínculo e relatórios gerenciais exigem revisão humana do Profissional SST.
+      </div>
+  
+      <div *ngIf="relacoesIA">
+        <h3>Padrões e Relações Identificadas</h3>
+        <ul *ngIf="relacoesIA.padroes?.length">
+          <li *ngFor="let p of relacoesIA.padroes">{{ p }}</li>
+        </ul>
+        <ul *ngIf="relacoesIA.observacoes?.length">
+          <li *ngFor="let o of relacoesIA.observacoes">{{ o }}</li>
+        </ul>
+      </div>
+  
+      <div *ngIf="relatorioIntegradoIA">
+        <h3>Relatório Gerencial Consolidado</h3>
+        <pre class="texto-relatorio">{{ relatorioIntegradoIA }}</pre>
+      </div>
+    </section>
+  
+    <!-- Filtros -->
+    <section class="card filtros">
+      <div class="campo">
+        <label for="filtroSitOc">Situação atual</label>
+        <select id="filtroSitOc" [(ngModel)]="filtroSituacao" (change)="carregarOcorrencias()">
+          <option value="">Todas</option>
+          <option value="Comunicada">Comunicada</option>
+          <option value="EmInvestigacao">Em investigação</option>
+          <option value="Encerrada">Encerrada</option>
+          <option value="Reaberta">Reaberta</option>
+        </select>
+      </div>
+    </section>
+  
+    <!-- Tabela de Ocorrências -->
+    <section class="card tabela-container">
+      <div class="estado-vazio" *ngIf="carregando">Carregando ocorrências...</div>
+  
+      <table *ngIf="!carregando">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo / Descrição</th>
+            <th>Gravidade (Real / Potencial)</th>
+            <th>Chamado Origem</th>
+            <th>Risco Gerado</th>
+            <th>Situação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let oc of ocorrencias">
+            <td>#{{ oc.id }}</td>
+            <td>
+              <strong>{{ oc.tipo }}</strong>
+              <p class="resumo-linha">{{ oc.descricao }}</p>
+            </td>
+            <td>{{ oc.gravidade_real }} / {{ oc.gravidade_potencial }}</td>
+            <td>
+              <span *ngIf="oc.chamado_id">Chamado #{{ oc.chamado_id }}</span>
+              <span *ngIf="!oc.chamado_id">Manual</span>
+            </td>
+            <td>
+              <button
+                *ngIf="oc.risco_id"
+                type="button"
+                class="link-vinculo"
+                (click)="abrirDrawerRisco(oc.risco_id)"
+              >
+                Risco gerado: #{{ oc.risco_id }}
+              </button>
+              <span *ngIf="!oc.risco_id">Não gerado</span>
+            </td>
+            <td>
+              <span class="badge">{{ formatarSituacao(oc.situacao_atual) }}</span>
+            </td>
+            <td class="acoes-linha">
+              <button type="button" class="botao-acao" (click)="abrirDrawer(oc.id)">
+                Detalhes
+              </button>
+              <button
+                *ngIf="podeCriarRisco(oc)"
+                type="button"
+                class="botao-acao botao-destaque"
+                (click)="navegarParaCriarRisco(oc)"
+              >
+                Criar risco
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="ocorrencias.length === 0">
+            <td colspan="7" class="estado-vazio">Nenhuma ocorrência encontrada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  
+    <!-- DRAWER: DETALHE DA OCORRÊNCIA (2.2) -->
+    <div class="drawer-overlay" *ngIf="drawerAberto" (click)="fecharDrawer()">
+      <aside class="drawer-painel" (click)="$event.stopPropagation()">
+  
+        <header class="drawer-cabecalho">
+          <div>
+            <span class="identificacao">DETALHE DA OCORRÊNCIA (2.2)</span>
+            <h2 *ngIf="ocorrenciaSelecionada">
+              Ocorrência #{{ ocorrenciaSelecionada.id }} — {{ formatarSituacao(ocorrenciaSelecionada.situacao_atual) }}
+            </h2>
+          </div>
+          <button type="button" class="botao-fechar" (click)="fecharDrawer()">×</button>
+        </header>
+  
+        <div class="estado-vazio" *ngIf="carregandoDetalhe">Carregando ocorrência...</div>
+  
+        <ng-container *ngIf="ocorrenciaSelecionada && !carregandoDetalhe">
+  
+          <!-- Vínculos Integrados -->
+          <div class="bloco-vinculos">
+            <div *ngIf="ocorrenciaSelecionada.chamado_id">
+              <strong>Chamado de origem:</strong> #{{ ocorrenciaSelecionada.chamado_id }}
+            </div>
+  
+            <div *ngIf="ocorrenciaSelecionada.risco_id">
+              <button
+                type="button"
+                class="link-vinculo"
+                (click)="abrirDrawerRisco(ocorrenciaSelecionada.risco_id!)"
+              >
+                Risco gerado: #{{ ocorrenciaSelecionada.risco_id }}
+              </button>
+            </div>
+  
+            <div *ngIf="podeCriarRisco(ocorrenciaSelecionada)">
+              <button
+                type="button"
+                class="botao-principal"
+                (click)="navegarParaCriarRisco(ocorrenciaSelecionada)"
+              >
+                Criar risco a partir desta ocorrência
+              </button>
+            </div>
+          </div>
+  
+          <div class="bloco-info">
+            <p><strong>Tipo:</strong> {{ ocorrenciaSelecionada.tipo }}</p>
+            <p><strong>Gravidade real:</strong> {{ ocorrenciaSelecionada.gravidade_real }}</p>
+            <p><strong>Gravidade potencial:</strong> {{ ocorrenciaSelecionada.gravidade_potencial }}</p>
+            <p><strong>Descrição:</strong> {{ ocorrenciaSelecionada.descricao }}</p>
+            <p *ngIf="ocorrenciaSelecionada.evidencia"><strong>Evidência:</strong> {{ ocorrenciaSelecionada.evidencia }}</p>
+          </div>
+  
+          <!-- Investigação -->
+          <div class="bloco-info" *ngIf="ehProfissionalSST && ocorrenciaSelecionada.situacao_atual !== 'Encerrada'">
+            <h3>Investigação Técnica</h3>
+            <div class="campo">
+              <label for="invTexto">Relato da investigação *</label>
+              <textarea id="invTexto" rows="3" [(ngModel)]="formInvestigacao.investigacao"></textarea>
+            </div>
+  
+            <div class="campo">
+              <label for="causaRaiz">Causa raiz identificada *</label>
+              <textarea id="causaRaiz" rows="2" [(ngModel)]="formInvestigacao.causa_raiz"></textarea>
+            </div>
+  
+            <div class="campo">
+              <label class="check-inline">
+                <input type="checkbox" [(ngModel)]="formInvestigacao.encerrar">
+                Encerrar ocorrência após salvar investigação
+              </label>
+            </div>
+  
+            <button
+              type="button"
+              class="botao-principal"
+              [disabled]="salvandoInvestigacao || !formInvestigacao.investigacao.trim() || !formInvestigacao.causa_raiz.trim()"
+              (click)="salvarInvestigacao()"
+            >
+              {{ salvandoInvestigacao ? 'Salvando...' : 'Salvar investigação' }}
+            </button>
+          </div>
+  
+          <!-- Reabertura de Ocorrência Encerrada -->
+          <div class="bloco-info" *ngIf="ehProfissionalSST && ocorrenciaSelecionada.situacao_atual === 'Encerrada'">
+            <h3>Reabrir Ocorrência</h3>
+            <div class="campo">
+              <label for="justReabrirOc">Justificativa obrigatória *</label>
+              <textarea id="justReabrirOc" rows="3" [(ngModel)]="justificativaReabertura"></textarea>
+            </div>
+            <button
+              type="button"
+              class="botao-secundario"
+              [disabled]="reabrindo || !justificativaReabertura.trim()"
+              (click)="reabrirOcorrencia()"
+            >
+              {{ reabrindo ? 'Reabrindo...' : 'Reabrir ocorrência' }}
+            </button>
+          </div>
+  
+          <footer class="drawer-rodape">
+            <button type="button" class="botao-secundario" (click)="fecharDrawer()">
+              Fechar
+            </button>
+          </footer>
+  
+        </ng-container>
+      </aside>
+    </div>
+</div>
