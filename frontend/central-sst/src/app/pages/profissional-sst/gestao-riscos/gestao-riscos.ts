@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
+import { Router } from '@angular/router';
+
 import { AuthService } from '../../../core/services/auth';
 import {
   RiscosService,
@@ -31,6 +33,7 @@ export class GestaoRiscos implements OnInit {
   private riscosService = inject(RiscosService);
   private authService = inject(AuthService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   riscos: Risco[] = [];
   totalRegistros = 0;
@@ -140,6 +143,13 @@ export class GestaoRiscos implements OnInit {
       data_fim: ''
     };
     this.carregarRiscos(1);
+  }
+
+  abrirOcorrenciaOrigem(ocorrenciaId: number): void {
+    this.fecharDrawer();
+    this.router.navigate(['/profissional-sst/ocorrencias'], {
+      queryParams: { ocorrencia_id: ocorrenciaId }
+    });
   }
 
   abrirDrawer(riscoId: number, abaInicial: 'visao-geral' | 'medidas' | 'comentarios' | 'ia' = 'visao-geral'): void {

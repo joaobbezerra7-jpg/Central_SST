@@ -7,6 +7,8 @@ import {
   SituacaoChamado
 } from '../../../core/services/chamados';
 
+import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-detalhe-chamado',
   standalone: true,
@@ -17,6 +19,7 @@ import {
 export class DetalheChamado implements OnChanges {
 
   private chamadosService = inject(ChamadosService);
+  private router = inject(Router);
 
   @Input() chamadoId: number | null = null;
   @Output() fechar = new EventEmitter<void>();
@@ -35,6 +38,13 @@ export class DetalheChamado implements OnChanges {
         this.carregando = false;
       }
     }
+  }
+
+  abrirOcorrencia(ocorrenciaId: number): void {
+    this.fecharDrawer();
+    this.router.navigate(['/profissional-sst/ocorrencias'], {
+      queryParams: { ocorrencia_id: ocorrenciaId }
+    });
   }
 
   buscarDetalhes(): void {

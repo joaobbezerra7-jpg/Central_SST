@@ -14,14 +14,38 @@
     <h2>Painel do Profissional SST</h2>
 
     <p>
-      Acompanhe as atividades de Segurança e Saúde
-      no Trabalho da sua organização.
+      Acompanhe as atividades integradas de Segurança e Saúde no Trabalho da sua organização.
     </p>
+
+    <section class="cartoes" style="margin-bottom: 24px;">
+      <div class="cartao">
+        <h3>Chamados Abertos</h3>
+        <p><strong>{{ chamadosAbertosQtd }}</strong> aguardando avaliação inicial.</p>
+      </div>
+      <div class="cartao">
+        <h3>Medidas (Próximos 7 dias)</h3>
+        <p><strong>{{ prazosProximosQtd }}</strong> com prazo próximo.</p>
+      </div>
+      <div class="cartao">
+        <h3>Medidas Vencidas</h3>
+        <p><strong>{{ prazosVencidosQtd }}</strong> com prazo expirado.</p>
+      </div>
+    </section>
 
     <section class="cartoes">
       <a class="cartao" routerLink="/profissional-sst/chamados" *ngIf="authService.possuiPermissaoModulo('chamados')">
         <h3>Chamados</h3>
-        <p>Acompanhe e avalie os chamados recebidos.</p>
+        <p>Acompanhe, avalie e converta chamados em ocorrências.</p>
+      </a>
+
+      <a class="cartao" routerLink="/profissional-sst/ocorrencias" *ngIf="authService.possuiPermissaoModulo('ocorrencias')">
+        <h3>Ocorrências</h3>
+        <p>Investigue ocorrências e gere riscos vinculados.</p>
+      </a>
+
+      <a class="cartao" routerLink="/profissional-sst/riscos" *ngIf="authService.possuiPermissaoModulo('riscos')">
+        <h3>Riscos</h3>
+        <p>Registre, avalie, acompanhe e verifique medidas de controle.</p>
       </a>
 
       <a class="cartao" routerLink="/profissional-sst/inspecoes" *ngIf="authService.possuiPermissaoModulo('inspecoes')">
@@ -37,11 +61,6 @@
       <a class="cartao" routerLink="/profissional-sst/nao-conformidades" *ngIf="authService.possuiPermissaoModulo('nao-conformidades')">
         <h3>Não Conformidades</h3>
         <p>Consulte e acompanhe as não conformidades identificadas.</p>
-      </a>
-
-      <a class="cartao" routerLink="/profissional-sst/riscos" *ngIf="authService.possuiPermissaoModulo('riscos')">
-        <h3>Riscos</h3>
-        <p>Registre, avalie, acompanhe e verifique medidas de controle.</p>
       </a>
     </section>
   </main>

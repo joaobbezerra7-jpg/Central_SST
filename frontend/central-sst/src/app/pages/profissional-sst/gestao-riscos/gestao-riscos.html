@@ -208,7 +208,15 @@
                 <h3>Identificação</h3>
                 <p><strong>Origem:</strong> {{ riscoSelecionado.origem_tipo }}{{ riscoSelecionado.origem_id ? ' #' + riscoSelecionado.origem_id : '' }}</p>
                 <p *ngIf="riscoSelecionado.justificativa_origem"><strong>Justificativa de origem:</strong> {{ riscoSelecionado.justificativa_origem }}</p>
-                <p *ngIf="ocorrenciaOrigem"><strong>Ocorrência vinculada:</strong> {{ ocorrenciaOrigem.tipo }} — {{ ocorrenciaOrigem.descricao }}</p>
+                <p *ngIf="riscoSelecionado.origem_tipo === 'Ocorrencia' && riscoSelecionado.origem_id">
+                  <button
+                    type="button"
+                    class="botao-acao"
+                    (click)="abrirOcorrenciaOrigem(riscoSelecionado.origem_id!)"
+                  >
+                    Ocorrência de origem: #{{ riscoSelecionado.origem_id }}
+                  </button>
+                </p>
                 <p><strong>Perigo:</strong> {{ riscoSelecionado.perigo }}</p>
                 <p><strong>Pessoas expostas:</strong> {{ riscoSelecionado.pessoas_expostas }}</p>
                 <p><strong>Consequências:</strong> {{ riscoSelecionado.consequencias }}</p>
