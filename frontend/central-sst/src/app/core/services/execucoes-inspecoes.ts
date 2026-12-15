@@ -6,7 +6,8 @@ import { Observable } from 'rxjs';
 export type ResultadoItemInspecao =
   | 'Conforme'
   | 'NaoConforme'
-  | 'NaoAplicavel';
+  | 'NaoAplicavel'
+  | '';
 
 // Gravidade de um achado
 export type GravidadeAchado =
@@ -18,6 +19,9 @@ export type GravidadeAchado =
 // Evidência anexada a um item
 export interface EvidenciaInspecao {
   nome: string;
+  tipo: 'Foto' | 'Documento' | 'Video';
+  autor: string;
+  data_hora: string;
   arquivo: File;
 }
 
@@ -28,14 +32,16 @@ export interface RespostaItemInspecao {
   observacao: string;
   gravidade?: GravidadeAchado;
   acao_recomendada?: string;
+  risco_id?: number;
   evidencias?: EvidenciaInspecao[];
 }
 
 // Dados enviados ao finalizar a execução
 export interface FinalizarExecucaoInspecao {
   inspecao_id: number;
-  checklist_id: number;
-  checklist_versao: number;
+  checklist_id?: number;
+  checklist_versao?: number;
+  observacao_geral?: string;
   respostas: RespostaItemInspecao[];
 }
 

@@ -63,6 +63,21 @@ export const routes: Routes = [
       import('./pages/profissional-sst/gestao-inspecoes/gestao-inspecoes')
         .then(m => m.GestaoInspecoes)
   },
+
+
+  {
+    path: 'profissional-sst/inspecoes/:id/executar',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/profissional-sst/executar-inspecao/executar-inspecao')
+        .then(m => m.ExecutarInspecao)
+  },
+
   // GERENCIAMENTO DE CHECKLISTS
 
   {
@@ -77,6 +92,65 @@ export const routes: Routes = [
       import('./pages/profissional-sst/gerenciar-checklists/gerenciar-checklists')
         .then(m => m.GerenciarChecklists)
   },
+
+
+  // MÓDULO 2 — NÃO CONFORMIDADES
+
+  {
+    path: 'profissional-sst/nao-conformidades',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/profissional-sst/gerenciar-nao-conformidades/gerenciar-nao-conformidades')
+        .then(m => m.GerenciarNaoConformidades)
+  },
+
+  // DASHBOARD — PROFISSIONAL SST
+  {
+    path: 'profissional-sst/dashboard',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/dashboard-sst/dashboard-sst')
+        .then(m => m.DashboardSst)
+  },
+
+  // DASHBOARD — ADMINISTRADOR
+  {
+    path: 'admin/dashboard',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['Administrador'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/dashboard-admin/dashboard-admin')
+        .then(m => m.DashboardAdmin)
+  },
+
+  // DASHBOARD — TRABALHADOR
+  {
+    path: 'trabalhador/dashboard',
+
+    canActivate: [
+      authGuard,
+      perfilGuard(['Trabalhador'])
+    ],
+
+    loadComponent: () =>
+      import('./pages/dashboard-trabalhador/dashboard-trabalhador')
+        .then(m => m.DashboardTrabalhador)
+  },
+
 
   {
     path: 'profissional-sst/nao-conformidades',

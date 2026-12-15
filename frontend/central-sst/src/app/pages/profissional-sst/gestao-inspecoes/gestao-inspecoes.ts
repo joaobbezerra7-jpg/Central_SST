@@ -1,19 +1,19 @@
+
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import {
   InspecoesService,
   Inspecao,
   TipoInspecao,
   SituacaoInspecao
-} from '../../../core/services/inspecoes';
+} from '../../../../core/services/inspecoes';
 
 @Component({
   selector: 'app-gestao-inspecoes',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './gestao-inspecoes.html',
   styleUrl: './gestao-inspecoes.css'
 })

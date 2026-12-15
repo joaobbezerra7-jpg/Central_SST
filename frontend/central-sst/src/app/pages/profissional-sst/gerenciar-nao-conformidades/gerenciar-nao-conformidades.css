@@ -1,10 +1,10 @@
-.pagina-nao-conformidades {
+﻿.pagina-nao-conformidades {
 min-height: 100vh;
 padding: 32px;
 background: var(--cor-fundo);
 }
 
-/* Cabeçalho */
+/* Cabe├ºalho */
 
 .cabecalho {
 margin-bottom: 28px;
@@ -253,7 +253,7 @@ background: #FEE4E2;
     }
 }
 
-/* Botão Ver detalhes */
+/* Bot├úo Ver detalhes */
 .botao-detalhes {
 padding: 8px 14px;
 border: 1px solid var(--cor-primaria);
@@ -293,7 +293,7 @@ border-radius: 12px;
 box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
 }
 
-/* Cabeçalho */
+/* Cabe├ºalho */
 .cabecalho-modal {
 display: flex;
 align-items: flex-start;
@@ -327,7 +327,7 @@ font-size: 25px;
 cursor: pointer;
 }
 
-/* Conteúdo */
+/* Conte├║do */
 .conteudo-modal {
 display: flex;
 flex-direction: column;
@@ -361,7 +361,7 @@ line-height: 1.5;
 overflow-wrap: anywhere;
 }
 
-/* Rodapé */
+/* Rodap├® */
 .rodape-modal {
 display: flex;
 justify-content: flex-end;

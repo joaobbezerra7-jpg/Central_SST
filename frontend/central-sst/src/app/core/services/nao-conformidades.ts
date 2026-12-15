@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+﻿import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -36,6 +36,7 @@ export interface NaoConformidade {
   situacao: SituacaoNaoConformidade;
 
   acao_recomendada?: string;
+  observacao_retorno?: string;
 
   risco_id?: number;
 
@@ -59,6 +60,14 @@ export interface CriarNaoConformidade {
 
   acao_recomendada?: string;
   risco_id?: number;
+}
+
+// Dados para atualizar tratamento e retorno
+export interface AtualizarTratamentoNaoConformidade {
+  tipo_tratamento: TipoTratamento;
+  situacao: SituacaoNaoConformidade;
+  responsavel_id?: number;
+  observacao_retorno?: string;
 }
 
 @Injectable({
@@ -94,6 +103,16 @@ export class NaoConformidadesService {
   ): Observable<NaoConformidade> {
     return this.http.post<NaoConformidade>(
       this.apiUrl,
+      dados
+    );
+  }
+
+  atualizarTratamento(
+    id: number,
+    dados: AtualizarTratamentoNaoConformidade
+  ): Observable<NaoConformidade> {
+    return this.http.patch<NaoConformidade>(
+      `${this.apiUrl}/${id}/tratamento`,
       dados
     );
   }
