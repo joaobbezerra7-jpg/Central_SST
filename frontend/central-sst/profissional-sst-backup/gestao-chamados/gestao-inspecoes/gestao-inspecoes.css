@@ -1,0 +1,395 @@
+.pagina-inspecoes {
+padding: 30px;
+min-height: 100%;
+background: var(--cor-fundo);
+color: var(--cor-preta);
+}
+
+/* Cabeçalho */
+.cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 20px;
+margin-bottom: 30px;
+}
+
+.cabecalho h1 {
+margin: 0 0 8px;
+color: var(--cor-primaria);
+font-size: 28px;
+font-weight: 700;
+}
+
+.cabecalho p {
+margin: 0;
+color: var(--cor-texto-secundario);
+font-size: 14px;
+}
+
+.botao-nova {
+background: var(--cor-primaria);
+color: var(--cor-branca);
+border: none;
+border-radius: 8px;
+padding: 12px 20px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.botao-nova:hover {
+opacity: 0.9;
+transform: translateY(-1px);
+}
+
+/* Indicadores */
+.indicadores {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 18px;
+margin-bottom: 25px;
+}
+
+.card-indicador {
+display: flex;
+align-items: center;
+gap: 15px;
+background: var(--cor-branca);
+border: 1px solid var(--cor-borda);
+border-radius: 10px;
+padding: 22px;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.indicador-icone {
+width: 48px;
+height: 48px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: var(--cor-secundaria);
+border-radius: 10px;
+font-size: 23px;
+}
+
+.card-indicador span {
+display: block;
+color: var(--cor-texto-secundario);
+font-size: 13px;
+margin-bottom: 5px;
+}
+
+.card-indicador h2 {
+margin: 0;
+color: var(--cor-primaria);
+font-size: 25px;
+}
+
+/* Filtros */
+.filtros {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr;
+gap: 18px;
+background: var(--cor-branca);
+border: 1px solid var(--cor-borda);
+border-radius: 10px;
+padding: 20px;
+margin-bottom: 20px;
+}
+
+.campo-pesquisa,
+.campo-filtro {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.campo-pesquisa label,
+.campo-filtro label,
+.campo label {
+color: var(--cor-preta);
+font-size: 13px;
+font-weight: 600;
+}
+
+.campo-pesquisa input,
+.campo-filtro select,
+.campo input,
+.campo select,
+.campo textarea {
+width: 100%;
+box-sizing: border-box;
+padding: 11px 12px;
+border: 1px solid var(--cor-borda);
+border-radius: 7px;
+background: var(--cor-branca);
+color: var(--cor-preta);
+font-size: 14px;
+outline: none;
+}
+
+.campo-pesquisa input:focus,
+.campo-filtro select:focus,
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+border-color: var(--cor-primaria);
+box-shadow: 0 0 0 2px rgba(18, 59, 101, 0.08);
+}
+
+/* Tabela */
+.tabela-container {
+width: 100%;
+overflow-x: auto;
+background: var(--cor-branca);
+border: 1px solid var(--cor-borda);
+border-radius: 10px;
+}
+
+.tabela-container table {
+width: 100%;
+border-collapse: collapse;
+text-align: left;
+}
+
+.tabela-container th {
+padding: 16px;
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+font-size: 13px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.tabela-container td {
+padding: 16px;
+border-top: 1px solid var(--cor-borda);
+color: var(--cor-preta);
+font-size: 13px;
+}
+
+.tabela-container tbody tr:hover {
+background: #F9FAFB;
+}
+
+.situacao {
+display: inline-block;
+padding: 6px 10px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 600;
+white-space: nowrap;
+}
+
+.situacao.Pendente {
+background: #FFF3CD;
+color: #856404;
+}
+
+.situacao.Agendada {
+background: #DCEBFA;
+color: #174A78;
+}
+
+.situacao.EmAndamento {
+background: #E8E0FA;
+color: #563A91;
+}
+
+.situacao.AguardandoValidacao {
+background: #FCE8D5;
+color: #92520B;
+}
+
+.situacao.Concluida {
+background: #D8F3DC;
+color: #216E39;
+}
+
+.situacao.Cancelada {
+background: #F8D7DA;
+color: #842029;
+}
+
+.botao-acao {
+padding: 7px 12px;
+border: 1px solid var(--cor-primaria);
+border-radius: 6px;
+background: var(--cor-branca);
+color: var(--cor-primaria);
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-acao:hover {
+background: var(--cor-secundaria);
+}
+
+.sem-registros {
+padding: 30px !important;
+text-align: center;
+color: var(--cor-texto-secundario) !important;
+}
+
+.mensagem-carregamento,
+.mensagem-erro {
+padding: 18px;
+margin-bottom: 15px;
+border-radius: 8px;
+font-size: 14px;
+}
+
+.mensagem-carregamento {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+}
+
+.mensagem-erro {
+background: #F8D7DA;
+color: #842029;
+}
+
+/* Modal */
+.modal-fundo {
+position: fixed;
+inset: 0;
+z-index: 1000;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+background: rgba(0, 0, 0, 0.5);
+}
+
+.modal {
+width: 100%;
+max-width: 550px;
+max-height: 90vh;
+overflow-y: auto;
+padding: 25px;
+background: var(--cor-branca);
+border-radius: 12px;
+box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.modal-cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 25px;
+}
+
+.modal-cabecalho h2 {
+margin: 0 0 6px;
+color: var(--cor-primaria);
+font-size: 21px;
+}
+
+.modal-cabecalho p {
+margin: 0;
+color: var(--cor-texto-secundario);
+font-size: 13px;
+}
+
+.botao-fechar {
+border: none;
+background: transparent;
+color: var(--cor-texto-secundario);
+font-size: 28px;
+cursor: pointer;
+}
+
+.campo {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-bottom: 17px;
+}
+
+.campo textarea {
+resize: vertical;
+}
+
+.modal-acoes {
+display: flex;
+justify-content: flex-end;
+gap: 12px;
+margin-top: 25px;
+}
+
+.botao-cancelar,
+.botao-salvar {
+padding: 11px 17px;
+border-radius: 7px;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-cancelar {
+border: 1px solid var(--cor-borda);
+background: var(--cor-branca);
+color: var(--cor-texto-secundario);
+}
+
+.botao-salvar {
+border: none;
+background: var(--cor-primaria);
+color: var(--cor-branca);
+}
+  
+  /* Responsividade */
+@media (max-width: 1000px) {
+    .indicadores {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .filtros {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .campo-pesquisa {
+      grid-column: 1 / -1;
+    }
+}
+  
+@media (max-width: 600px) {
+    .pagina-inspecoes {
+      padding: 18px;
+    }
+  
+    .cabecalho {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .indicadores,
+    .filtros {
+      grid-template-columns: 1fr;
+    }
+  
+    .campo-pesquisa {
+      grid-column: auto;
+    }
+  
+    .card-indicador {
+      padding: 16px;
+    }
+  
+    .modal {
+      padding: 18px;
+    }
+  
+    .modal-acoes {
+      flex-direction: column-reverse;
+    }
+  
+    .botao-cancelar,
+    .botao-salvar {
+      width: 100%;
+    }   
+}
+  
