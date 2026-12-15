@@ -1,0 +1,271 @@
+.topo-medidas {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+margin-bottom: 14px;
+flex-wrap: wrap;
+}
+
+.topo-medidas h3 {
+color: var(--cor-primaria);
+margin: 0;
+}
+
+.topo-medidas small {
+color: var(--cor-texto-secundario);
+}
+
+.acoes-topo {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.filtros-medidas {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 12px;
+margin-bottom: 14px;
+}
+
+.campo {
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-bottom: 12px;
+}
+
+.campo label {
+font-size: 0.85rem;
+font-weight: 600;
+color: var(--cor-preta);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+padding: 8px 10px;
+border: 1px solid var(--cor-borda);
+border-radius: 8px;
+font-family: inherit;
+font-size: 0.9rem;
+}
+
+.tabela-wrapper {
+overflow-x: auto;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+th,
+td {
+text-align: left;
+padding: 10px 8px;
+border-bottom: 1px solid var(--cor-borda);
+font-size: 0.85rem;
+}
+
+th {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+font-weight: 700;
+}
+
+.col-desc {
+display: flex;
+flex-direction: column;
+gap: 4px;
+max-width: 220px;
+}
+
+.col-desc small {
+color: var(--cor-texto-secundario);
+}
+
+.badge-sit {
+padding: 3px 8px;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 600;
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+white-space: nowrap;
+}
+
+.sit-verificada {
+background: #dcfce7;
+color: #166534;
+}
+
+.sit-cancelada {
+background: #fee2e2;
+color: #991b1b;
+}
+
+.acoes-linha {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.botao-principal {
+background: var(--cor-primaria);
+color: var(--cor-branca);
+border: none;
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-principal:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+}
+
+.botao-destaque-controlado {
+background: #15803d;
+color: var(--cor-branca);
+border: none;
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-secundario {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+border: 1px solid var(--cor-azul-claro);
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-acao {
+background: var(--cor-branca);
+color: var(--cor-primaria);
+border: 1px solid var(--cor-azul-claro);
+padding: 4px 8px;
+border-radius: 6px;
+font-size: 0.78rem;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-verificar {
+border-color: #15803d;
+color: #15803d;
+}
+
+.botao-cancelar {
+border-color: #dc2626;
+color: #dc2626;
+}
+
+.modal-fundo {
+position: fixed;
+inset: 0;
+background: rgba(23, 23, 23, 0.55);
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 16px;
+z-index: 1100;
+}
+
+.modal {
+background: var(--cor-branca);
+border-radius: 12px;
+padding: 20px;
+width: 100%;
+max-width: 520px;
+max-height: 90vh;
+overflow-y: auto;
+}
+
+.modal-cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+border-bottom: 1px solid var(--cor-borda);
+padding-bottom: 10px;
+margin-bottom: 14px;
+}
+
+.identificacao {
+font-size: 0.72rem;
+font-weight: 700;
+color: var(--cor-primaria);
+}
+
+.botao-fechar {
+background: transparent;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--cor-texto-secundario);
+}
+
+.grade-2 {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+.grupo-radio {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.grupo-radio label {
+display: flex;
+align-items: center;
+gap: 8px;
+font-weight: 500;
+}
+
+.modal-rodape {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+border-top: 1px solid var(--cor-borda);
+padding-top: 12px;
+margin-top: 14px;
+}
+
+.resumo-medida {
+background: var(--cor-fundo);
+padding: 10px;
+border-radius: 8px;
+font-size: 0.88rem;
+margin-bottom: 12px;
+}
+
+.mensagem.erro {
+background: #fee2e2;
+color: #991b1b;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.mensagem.sucesso {
+background: #dcfce7;
+color: #166534;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.estado-vazio {
+text-align: center;
+padding: 20px;
+color: var(--cor-texto-secundario);
+}
