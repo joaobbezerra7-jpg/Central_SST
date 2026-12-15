@@ -1,14 +1,17 @@
-import { Component } from '@angular/core';
+﻿import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth';
 import { IntegracaoService } from '../../core/services/integracao';
 import { PerfilUsuarioDrawer } from '../../shared/components/perfil-usuario-drawer/perfil-usuario-drawer';
 
 @Component({
-  imports: [],
   selector: 'app-dashboard-sst',
-  styleUrl: './dashboard-sst.css',
+  standalone: true,
+  imports: [CommonModule, RouterLink, PerfilUsuarioDrawer],
   templateUrl: './dashboard-sst.html',
+  styleUrl: './dashboard-sst.css'
 })
 export class DashboardSst implements OnInit {
   authService = inject(AuthService);

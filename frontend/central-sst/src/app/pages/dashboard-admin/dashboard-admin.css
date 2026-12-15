@@ -1,16 +1,15 @@
-
+﻿
 .dashboard {
-    min-height: 100vh;
-    background-color: var(--cor-fundo);
-  }
-  
-  .cabecalho {
-    padding: 20px;
-    flex-direction: column;
-    gap: 10px;
-  }
+  min-height: 100vh;
+  background-color: var(--cor-fundo);
+}
 
-  .conteudo {
-    padding: 24px 16px;
-  }
+.cabecalho {
+  padding: 20px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conteudo {
+  padding: 24px 16px;
 }
