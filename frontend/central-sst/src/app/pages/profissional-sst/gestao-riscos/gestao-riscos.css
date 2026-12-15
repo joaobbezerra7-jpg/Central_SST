@@ -58,6 +58,21 @@ font-family: inherit;
 font-size: 0.9rem;
 }
 
+.breadcrumb {
+margin-bottom: 14px;
+}
+
+.breadcrumb a {
+color: var(--cor-primaria);
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 600;
+}
+
+.breadcrumb a:hover {
+text-decoration: underline;
+}
+
 .acoes-filtro {
 display: flex;
 gap: 8px;
