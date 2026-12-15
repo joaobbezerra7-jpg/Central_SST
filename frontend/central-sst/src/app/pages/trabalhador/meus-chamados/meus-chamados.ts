@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   ChamadosService,
   Chamado,
@@ -14,7 +14,7 @@ import { DetalheChamado } from '../../../shared/components/detalhe-chamado/detal
 @Component({
   selector: 'app-meus-chamados',
   standalone: true,
-  imports: [CommonModule, FormsModule, AbrirChamado, DetalheChamado],
+  imports: [CommonModule, FormsModule, RouterLink, AbrirChamado, DetalheChamado],
   templateUrl: './meus-chamados.html',
   styleUrl: './meus-chamados.css'
 })
