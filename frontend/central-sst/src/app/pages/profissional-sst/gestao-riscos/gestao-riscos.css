@@ -172,11 +172,22 @@ color: #dc2626;
 }
 
 .botao-link {
-background: transparent;
-border: none;
+background: var(--cor-branca);
+border: 1px solid var(--cor-borda);
 color: var(--cor-texto-secundario);
+padding: 8px 14px;
+border-radius: 8px;
+font-size: 0.9rem;
+font-weight: 600;
+text-decoration: none;
 cursor: pointer;
-text-decoration: underline;
+transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.botao-link:hover {
+background: var(--cor-secundaria);
+border-color: var(--cor-azul-claro);
+color: var(--cor-primaria);
 }
 
 .botao-fechar {

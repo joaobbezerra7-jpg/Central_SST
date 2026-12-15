@@ -1,7 +1,7 @@
-
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import {
   ChamadosService,
   Chamado,
@@ -21,6 +21,7 @@ import { DetalheChamado } from '../../../shared/components/detalhe-chamado/detal
 export class MeusChamados implements OnInit {
 
   private chamadosService = inject(ChamadosService);
+  private route = inject(ActivatedRoute);
 
   chamados: Chamado[] = [];
   carregando = false;
@@ -35,6 +36,12 @@ export class MeusChamados implements OnInit {
   chamadoSelecionadoId: number | null = null;
 
   ngOnInit(): void {
+    this.route.queryParamMap.subscribe((params) => {
+      if (params.get('novo') === '1') {
+        this.mostrarFormulario = true;
+      }
+    });
+
     this.listarChamados();
   }
 
@@ -75,7 +82,7 @@ export class MeusChamados implements OnInit {
   fecharFormulario(): void {
     this.mostrarFormulario = false;
   }
-  
+
   atualizarChamados(): void {
     this.mostrarFormulario = false;
     this.listarChamados();
@@ -84,7 +91,7 @@ export class MeusChamados implements OnInit {
   abrirDetalhes(chamado: Chamado): void {
     this.chamadoSelecionadoId = chamado.id;
   }
-  
+
   fecharDetalhes(): void {
     this.chamadoSelecionadoId = null;
   }
@@ -109,7 +116,7 @@ export class MeusChamados implements OnInit {
       Protocolo_Programado: 'Protocolo programado',
       Protocolo_Nao_Programado: 'Protocolo não programado'
     };
-  
+
     return nomes[tipo] ?? tipo;
   }
 }
