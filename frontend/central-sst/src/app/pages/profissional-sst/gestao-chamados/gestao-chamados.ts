@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -17,7 +18,7 @@ import { InspecionarChamado } from '../../../shared/components/inspecionar-chama
 @Component({
   selector: 'app-gestao-chamados',
   standalone: true,
-  imports: [CommonModule, FormsModule, DetalheChamado, AvaliarChamado, InspecionarChamado],
+  imports: [CommonModule, FormsModule, DetalheChamado, AvaliarChamado, InspecionarChamado, RouterLink],
   templateUrl: './gestao-chamados.html',
   styleUrl: './gestao-chamados.css'
 })

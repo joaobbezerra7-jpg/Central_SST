@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -13,7 +14,7 @@ import {
 @Component({
   selector: 'app-gestao-inspecoes',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './gestao-inspecoes.html',
   styleUrl: './gestao-inspecoes.css'
 })
