@@ -43,6 +43,17 @@ export const routes: Routes = [
         .then(m => m.GestaoChamados)
   },
 
+  {
+    path: 'profissional-sst/ocorrencias',
+    canActivate: [
+      authGuard,
+      perfilGuard(['ProfissionalSST', 'Administrador'])
+    ],
+    loadComponent: () =>
+      import('./pages/profissional-sst/gestao-ocorrencias/gestao-ocorrencias')
+        .then(m => m.GestaoOcorrencias)
+  },
+
   // MÓDULO 2 — GESTÃO DE INSPEÇÕES
   {
     path: 'profissional-sst/inspecoes',

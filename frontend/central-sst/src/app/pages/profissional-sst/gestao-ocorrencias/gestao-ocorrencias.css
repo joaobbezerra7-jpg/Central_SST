@@ -1,0 +1,265 @@
+.pagina-ocorrencias {
+padding: 24px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.breadcrumb {
+margin-bottom: 12px;
+}
+
+.breadcrumb a {
+color: var(--cor-primaria);
+text-decoration: none;
+font-weight: 600;
+font-size: 0.9rem;
+}
+
+.cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 16px;
+margin-bottom: 18px;
+flex-wrap: wrap;
+}
+
+.identificacao {
+font-size: 0.75rem;
+font-weight: 700;
+color: var(--cor-primaria);
+}
+
+.acoes-topo {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.card {
+background: var(--cor-branca);
+border: 1px solid var(--cor-borda);
+border-radius: 10px;
+padding: 18px;
+margin-bottom: 16px;
+}
+
+.campo {
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-bottom: 12px;
+}
+
+.campo label {
+font-size: 0.85rem;
+font-weight: 600;
+color: var(--cor-preta);
+}
+
+.campo select,
+.campo textarea {
+padding: 8px 10px;
+border: 1px solid var(--cor-borda);
+border-radius: 8px;
+font-family: inherit;
+font-size: 0.9rem;
+}
+
+.check-inline {
+display: flex;
+flex-direction: row !important;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+}
+
+.tabela-container {
+overflow-x: auto;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+th,
+td {
+text-align: left;
+padding: 12px 10px;
+border-bottom: 1px solid var(--cor-borda);
+font-size: 0.9rem;
+}
+
+th {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+font-weight: 700;
+}
+
+.resumo-linha {
+margin: 4px 0 0;
+color: var(--cor-texto-secundario);
+font-size: 0.83rem;
+}
+
+.badge {
+padding: 3px 10px;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 600;
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+}
+
+.link-vinculo {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+border: 1px solid var(--cor-azul-claro);
+padding: 5px 10px;
+border-radius: 6px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.acoes-linha {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.botao-principal {
+background: var(--cor-primaria);
+color: var(--cor-branca);
+border: none;
+padding: 9px 16px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-principal:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+}
+
+.botao-secundario {
+background: var(--cor-secundaria);
+color: var(--cor-primaria);
+border: 1px solid var(--cor-azul-claro);
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-acao {
+background: var(--cor-branca);
+color: var(--cor-primaria);
+border: 1px solid var(--cor-azul-claro);
+padding: 5px 10px;
+border-radius: 6px;
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-destaque {
+background: #15803d;
+border-color: #15803d;
+color: var(--cor-branca);
+}
+
+.drawer-overlay {
+position: fixed;
+inset: 0;
+background: rgba(23, 23, 23, 0.45);
+display: flex;
+justify-content: flex-end;
+z-index: 1000;
+}
+
+.drawer-painel {
+width: 100%;
+max-width: 560px;
+height: 100%;
+background: var(--cor-branca);
+padding: 20px;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+}
+
+.drawer-cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+border-bottom: 1px solid var(--cor-borda);
+padding-bottom: 10px;
+margin-bottom: 14px;
+}
+
+.botao-fechar {
+background: transparent;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--cor-texto-secundario);
+}
+
+.bloco-vinculos,
+.bloco-info {
+background: var(--cor-fundo);
+border: 1px solid var(--cor-borda);
+border-radius: 8px;
+padding: 12px;
+margin-bottom: 12px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.drawer-rodape {
+margin-top: auto;
+padding-top: 12px;
+border-top: 1px solid var(--cor-borda);
+display: flex;
+justify-content: flex-end;
+}
+
+.alerta-governanca {
+background: var(--cor-secundaria);
+border: 1px solid var(--cor-azul-claro);
+color: var(--cor-primaria);
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.texto-relatorio {
+white-space: pre-wrap;
+font-family: inherit;
+font-size: 0.88rem;
+}
+
+.mensagem.erro {
+background: #fee2e2;
+color: #991b1b;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.mensagem.sucesso {
+background: #dcfce7;
+color: #166534;
+padding: 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.estado-vazio {
+text-align: center;
+padding: 20px;
+color: var(--cor-texto-secundario);
+}

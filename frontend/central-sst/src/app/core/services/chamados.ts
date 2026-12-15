@@ -46,6 +46,7 @@ export interface Chamado {
   data_resolucao?: string | null;
   decisao?: 'AnaliseRemota' | 'InspecaoFisica' | null;
   justificativa_avaliacao?: string | null;
+  ocorrencia_id?: number | null;
 
   trabalhador_nome?: string;
 }
