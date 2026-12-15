@@ -6,9 +6,8 @@ import { FormsModule } from '@angular/forms';
 import {
   ChecklistsService,
   Checklist,
-  CriarChecklist,
-  VersaoChecklist
-} from '../../../core/services/checklists';
+  CriarChecklist
+} from '../../../../core/services/checklists';
 
 @Component({
   selector: 'app-gerenciar-checklists',
@@ -24,7 +23,6 @@ export class GerenciarChecklists implements OnInit {
   checklists: Checklist[] = [];
 
   carregando = false;
-  salvando = false;
   mensagemErro = '';
 
   pesquisa = '';
@@ -32,19 +30,6 @@ export class GerenciarChecklists implements OnInit {
   filtroOrigem = '';
 
   mostrarFormulario = false;
-
-  mostrarHistorico = false;
-  carregandoHistorico = false;
-
-  checklistHistoricoId: number | null = null;
-  checklistHistoricoTitulo = '';
-
-  versoesChecklist: VersaoChecklist[] = [];
-  mensagemErroHistorico = '';
-
-  
-  modoEdicao = false;
-  checklistEditandoId: number | null = null;
 
   novoChecklist: CriarChecklist = {
     titulo: '',
@@ -79,87 +64,11 @@ export class GerenciarChecklists implements OnInit {
   }
 
   abrirFormulario(): void {
-    this.modoEdicao = false;
-    this.checklistEditandoId = null;
-  
-    this.novoChecklist = {
-      titulo: '',
-      descricao: '',
-      categoria: '',
-      itens: []
-    };
-  
     this.mostrarFormulario = true;
   }
 
   fecharFormulario(): void {
     this.mostrarFormulario = false;
-    this.modoEdicao = false;
-    this.checklistEditandoId = null;
-  
-    this.novoChecklist = {
-      titulo: '',
-      descricao: '',
-      categoria: '',
-      itens: []
-    };
-  
-    this.novoItem = {
-      descricao: '',
-      obrigatorio: true
-    };
-  }
-
-  abrirEdicao(checklist: Checklist): void {
-    if (checklist.padrao_plataforma) {
-      this.mensagemErro = 'Modelos da plataforma não podem ser editados.';
-      return;
-    }
-  
-    this.modoEdicao = true;
-    this.checklistEditandoId = checklist.id;
-  
-    this.novoChecklist = {
-      titulo: checklist.titulo,
-      descricao: checklist.descricao,
-      categoria: checklist.categoria,
-      itens: checklist.itens.map(item => ({
-        descricao: item.descricao,
-        obrigatorio: item.obrigatorio
-      }))
-    };
-  
-    this.mostrarFormulario = true;
-  }
-
-  abrirHistorico(checklist: Checklist): void {
-    this.checklistHistoricoId = checklist.id;
-    this.checklistHistoricoTitulo = checklist.titulo;
-  
-    this.versoesChecklist = [];
-    this.mensagemErroHistorico = '';
-    this.mostrarHistorico = true;
-    this.carregandoHistorico = true;
-  
-    this.checklistsService.listarVersoes(checklist.id).subscribe({
-      next: (versoes) => {
-        this.versoesChecklist = versoes;
-        this.carregandoHistorico = false;
-      },
-      error: () => {
-        this.mensagemErroHistorico =
-          'Não foi possível carregar o histórico de versões.';
-        this.carregandoHistorico = false;
-      }
-    });
-  }
-  
-  fecharHistorico(): void {
-    this.mostrarHistorico = false;
-    this.checklistHistoricoId = null;
-    this.checklistHistoricoTitulo = '';
-    this.versoesChecklist = [];
-    this.mensagemErroHistorico = '';
   }
 
   adicionarItem(): void {
@@ -184,50 +93,33 @@ export class GerenciarChecklists implements OnInit {
     this.novoChecklist.itens.splice(index, 1);
   }
 
-  
   cadastrarChecklist(): void {
-    if (this.salvando) {
+    if (
+      !this.novoChecklist.titulo.trim() ||
+      !this.novoChecklist.categoria.trim() ||
+      this.novoChecklist.itens.length === 0
+    ) {
       return;
     }
 
-    this.mensagemErro = '';
-
-    if (!this.novoChecklist.titulo.trim()) {
-      this.mensagemErro = 'Informe o nome do checklist.';
-      return;
-    }
-    
-    if (!this.novoChecklist.categoria.trim()) {
-      this.mensagemErro = 'Informe a categoria do checklist.';
-      return;
-    }
-    
-    if (this.novoChecklist.itens.length === 0) {
-      this.mensagemErro = 'Adicione pelo menos um item de verificação.';
-      return;
-    }
-
-    const requisicao = this.modoEdicao && this.checklistEditandoId !== null
-      ? this.checklistsService.atualizar(this.checklistEditandoId, this.novoChecklist)
-      : this.checklistsService.criar(this.novoChecklist);
-
-    this.salvando = true;
-
-    requisicao.subscribe({
+    this.checklistsService.criar(this.novoChecklist).subscribe({
       next: () => {
-        this.salvando = false;
         this.fecharFormulario();
+
+        this.novoChecklist = {
+          titulo: '',
+          descricao: '',
+          categoria: '',
+          itens: []
+        };
+
         this.carregarChecklists();
       },
       error: () => {
-        this.salvando = false;
-        this.mensagemErro = this.modoEdicao
-          ? 'Não foi possível atualizar o checklist.'
-          : 'Não foi possível cadastrar o checklist.';
+        this.mensagemErro = 'Não foi possível cadastrar o checklist.';
       }
     });
   }
-
 
   get checklistsFiltrados(): Checklist[] {
     return this.checklists.filter((checklist) => {
