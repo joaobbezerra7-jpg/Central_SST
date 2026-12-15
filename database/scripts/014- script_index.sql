@@ -1,4 +1,7 @@
-CREATE INDEX idx_chamado_situacao
-ON chamado (situacao_atual);
 
+-- ============================================================
+-- CENTRAL SST - Índices da tabela chamado
+-- ============================================================
+
+-- Verifica os índices existentes
 SHOW INDEX FROM chamado;

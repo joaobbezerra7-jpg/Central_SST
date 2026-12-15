@@ -1,4 +1,7 @@
-/*listar chamados de uma situação específica.*/
+
+-- ============================================================
+-- CENTRAL SST - Procedure para listar chamados por situação
+-- ============================================================
 
 DELIMITER //
 
@@ -13,4 +16,5 @@ END //
 
 DELIMITER ;
 
+-- Teste da procedure
 CALL listar_chamados_por_situacao('Aberto');

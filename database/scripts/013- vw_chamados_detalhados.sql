@@ -1,10 +1,11 @@
-CREATE VIEW vw_chamados_detalhados AS
+
+CREATE OR REPLACE VIEW vw_chamados_detalhados AS
 
 SELECT
     chamado.id AS id_chamado,
     organizacao.nome AS organizacao,
     setor.nome AS setor,
-    trabalhador.nome AS trabalhador,
+    trabalhador.nome AS usuario,
     profissional.nome AS profissional_sst,
     chamado.descricao,
     chamado.urgencia,
@@ -12,14 +13,14 @@ SELECT
 
 FROM chamado
 
-INNER JOIN organizacao
-    ON chamado.organizacao_id = organizacao.id
-
 INNER JOIN setor
-    ON chamado.setor_id = setor.id
+    ON chamado.id_setor = setor.id
+
+INNER JOIN organizacao
+    ON setor.id_organizacao = organizacao.id
 
 INNER JOIN usuario AS trabalhador
-    ON chamado.trabalhador_id = trabalhador.id
+    ON chamado.id_usuario = trabalhador.id
 
 LEFT JOIN usuario AS profissional
-    ON chamado.profissional_sst_id = profissional.id;
+    ON chamado.id_profissional_sst = profissional.id;

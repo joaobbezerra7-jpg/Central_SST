@@ -1,12 +1,17 @@
+
+-- ============================================================
+-- CENTRAL SST - Função para contar chamados por situação
+-- ============================================================
+
 DELIMITER //
 
 CREATE FUNCTION contar_chamados_por_situacao(
     p_situacao VARCHAR(30)
 )
 RETURNS INT
-DETERMINISTIC
+READS SQL DATA
 BEGIN
-    DECLARE total INT;
+    DECLARE total INT DEFAULT 0;
 
     SELECT COUNT(*)
     INTO total
@@ -18,4 +23,5 @@ END //
 
 DELIMITER ;
 
+-- Teste da função
 SELECT contar_chamados_por_situacao('Aberto');
