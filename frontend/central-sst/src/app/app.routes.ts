@@ -191,6 +191,16 @@ export const routes: Routes = [
   },
 
   {
+    path: 'profissional-sst/nao-conformidades',
+    canActivate: [authGuard, perfilGuard(['ProfissionalSST'])],
+    loadComponent: () =>
+      import('./pages/profissional-sst/gerenciar-nao-conformidades/gerenciar-nao-conformidades')
+        .then(m => m.GerenciarNaoConformidades)
+  },
+
+  
+
+  {
     path: '**',
     redirectTo: 'login'
   }

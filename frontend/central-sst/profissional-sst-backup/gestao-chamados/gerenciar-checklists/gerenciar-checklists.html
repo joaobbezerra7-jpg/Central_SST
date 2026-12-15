@@ -1,0 +1,326 @@
+
+<div class="pagina-checklists">
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+      <div>
+        <h1>Gerenciamento de Checklists</h1>
+        <p>Crie e organize modelos de verificação para suas inspeções.</p>
+      </div>
+  
+      <button class="botao-novo" (click)="abrirFormulario()">
+        + Novo checklist
+      </button>
+    </header>
+  
+    <!-- Indicadores -->
+    <section class="indicadores">
+  
+      <div class="card-indicador">
+        <div class="icone">📋</div>
+        <div>
+          <span>Total de modelos</span>
+          <h2>{{ checklists.length }}</h2>
+        </div>
+      </div>
+  
+      <div class="card-indicador">
+        <div class="icone">🏢</div>
+        <div>
+          <span>Modelos da plataforma</span>
+          <h2>{{ totalPlataforma }}</h2>
+        </div>
+      </div>
+  
+      <div class="card-indicador">
+        <div class="icone">📝</div>
+        <div>
+          <span>Modelos personalizados</span>
+          <h2>{{ totalPersonalizados }}</h2>
+        </div>
+      </div>
+  
+    </section>
+  
+    <!-- Pesquisa e filtros -->
+    <section class="filtros">
+  
+      <div class="campo-pesquisa">
+        <label for="pesquisa">Pesquisar checklist</label>
+        <input
+          id="pesquisa"
+          type="text"
+          [(ngModel)]="pesquisa"
+          placeholder="Digite o título do checklist..."
+        >
+      </div>
+  
+      <div class="campo-filtro">
+        <label for="categoria">Categoria</label>
+        <select
+          id="categoria"
+          [(ngModel)]="filtroCategoria"
+        >
+          <option value="">Todas as categorias</option>
+  
+          <option
+            *ngFor="let categoria of categorias"
+            [value]="categoria"
+          >
+            {{ categoria }}
+          </option>
+        </select>
+      </div>
+  
+      <div class="campo-filtro">
+        <label for="origem">Origem</label>
+        <select
+          id="origem"
+          [(ngModel)]="filtroOrigem"
+        >
+          <option value="">Todas as origens</option>
+          <option value="Plataforma">Plataforma</option>
+          <option value="Organizacao">Organização</option>
+        </select>
+      </div>
+  
+    </section>
+  
+    <!-- Carregamento -->
+    <div class="mensagem-carregamento" *ngIf="carregando">
+      Carregando checklists...
+    </div>
+  
+    <!-- Erro -->
+    <div class="mensagem-erro" *ngIf="mensagemErro">
+      {{ mensagemErro }}
+    </div>
+  
+    <!-- Tabela -->
+    <section class="tabela-container" *ngIf="!carregando">
+  
+      <table>
+  
+        <thead>
+          <tr>
+            <th>Nome do checklist</th>
+            <th>Categoria</th>
+            <th>Versão</th>
+            <th>Itens</th>
+            <th>Origem</th>
+            <th>Situação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+  
+          <tr *ngFor="let checklist of checklistsFiltrados">
+  
+            <td>
+              <strong>{{ checklist.titulo }}</strong>
+              <small>{{ checklist.descricao }}</small>
+            </td>
+  
+            <td>{{ checklist.categoria }}</td>
+  
+            <td>v{{ checklist.versao }}</td>
+  
+            <td>{{ checklist.itens.length }}</td>
+  
+            <td>
+              <span
+                class="origem"
+                [ngClass]="checklist.padrao_plataforma ? 'plataforma' : 'personalizado'"
+              >
+                {{ checklist.padrao_plataforma ? 'Plataforma' : 'Organização' }}
+              </span>
+            </td>
+  
+            <td>
+              <span
+                class="situacao"
+                [ngClass]="checklist.ativo ? 'ativo' : 'inativo'"
+              >
+                {{ checklist.ativo ? 'Ativo' : 'Inativo' }}
+              </span>
+            </td>
+  
+            <td>
+              <button type="button" class="botao-acao">
+                Visualizar
+              </button>
+            </td>
+  
+          </tr>
+  
+          <tr *ngIf="checklistsFiltrados.length === 0">
+            <td colspan="7" class="sem-registros">
+              Nenhum checklist encontrado.
+            </td>
+          </tr>
+  
+        </tbody>
+  
+      </table>
+  
+    </section>
+  
+    <!-- Modal de cadastro -->
+    <div class="modal-fundo" *ngIf="mostrarFormulario">
+  
+        <div class="modal">
+    
+            <div class="modal-cabecalho">
+                <div>
+                    <h2>Novo checklist</h2>
+                    <p>Cadastre um modelo de verificação.</p>
+                </div>
+        
+                <button
+                    type="button"
+                    class="botao-fechar"
+                    (click)="fecharFormulario()"
+                >
+                    ×
+                </button>
+            </div>
+    
+            <form (ngSubmit)="cadastrarChecklist()">
+    
+                <div class="campo">
+                    <label for="titulo">Nome do checklist *</label>
+        
+                    <input
+                    id="titulo"
+                    type="text"
+                    name="titulo"
+                    [(ngModel)]="novoChecklist.titulo"
+                    placeholder="Ex.: Checklist de máquinas"
+                    required
+                    >
+                </div>
+        
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+        
+                    <textarea
+                    id="descricao"
+                    name="descricao"
+                    [(ngModel)]="novoChecklist.descricao"
+                    placeholder="Descreva a finalidade deste checklist..."
+                    rows="3"
+                    ></textarea>
+                </div>
+        
+                <div class="campo">
+                    <label for="categoria">Categoria *</label>
+        
+                    <input
+                    id="categoria"
+                    type="text"
+                    name="categoria"
+                    [(ngModel)]="novoChecklist.categoria"
+                    placeholder="Ex.: Equipamentos, instalações..."
+                    required
+                    >
+                </div>
+        
+                <div class="secao-itens">
+        
+                    <h3>Itens de verificação</h3>
+        
+                    <p>Adicione as perguntas ou condições que deverão ser verificadas.</p>
+        
+                    <div class="adicionar-item">
+        
+                    <input
+                        type="text"
+                        name="descricaoItem"
+                        [(ngModel)]="novoItem.descricao"
+                        placeholder="Digite um item de verificação..."
+                    >
+        
+                    <button
+                        type="button"
+                        class="botao-adicionar"
+                        (click)="adicionarItem()"
+                    >
+                        + Adicionar
+                    </button>
+        
+                    </div>
+        
+                    <label class="checkbox-obrigatorio">
+                    <input
+                        type="checkbox"
+                        name="obrigatorio"
+                        [(ngModel)]="novoItem.obrigatorio"
+                    >
+                    Item obrigatório
+                    </label>
+        
+                    <div class="lista-itens">
+        
+                    <div
+                        class="item-cadastrado"
+                        *ngFor="let item of novoChecklist.itens; let i = index"
+                    >
+        
+                        <div>
+                        <span>{{ i + 1 }}.</span>
+                        {{ item.descricao }}
+        
+                        <small>
+                            {{ item.obrigatorio ? 'Obrigatório' : 'Opcional' }}
+                        </small>
+                        </div>
+        
+                        <button
+                        type="button"
+                        class="botao-remover"
+                        (click)="removerItem(i)"
+                        >
+                        Remover
+                        </button>
+        
+                    </div>
+        
+                    <div
+                        class="sem-itens"
+                        *ngIf="novoChecklist.itens.length === 0"
+                    >
+                        Nenhum item adicionado.
+                    </div>
+        
+                    </div>
+        
+                </div>
+        
+                <div class="modal-acoes">
+        
+                    <button
+                    type="button"
+                    class="botao-cancelar"
+                    (click)="fecharFormulario()"
+                    >
+                    Cancelar
+                    </button>
+        
+                    <button
+                    type="submit"
+                    class="botao-salvar"
+                    >
+                    Salvar checklist
+                    </button>
+        
+                </div>
+    
+            </form>
+    
+        </div>
+  
+    </div>
+  
+</div>
+  
