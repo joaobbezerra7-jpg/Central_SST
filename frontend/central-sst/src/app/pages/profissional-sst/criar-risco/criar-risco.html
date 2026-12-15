@@ -1,0 +1,149 @@
+<div class="pagina-criar-risco">
+
+    <nav class="breadcrumb">
+      <a routerLink="/profissional-sst/riscos">Riscos</a>
+      <span>/</span>
+      <strong>Criar risco</strong>
+    </nav>
+  
+    <header class="cabecalho">
+      <div>
+        <span class="identificacao">MÓDULO 3 · GESTÃO DE RISCOS</span>
+        <h1>Cadastrar Novo Risco</h1>
+        <p>Registre e classifique o risco para iniciar o ciclo de avaliação e controle.</p>
+      </div>
+    </header>
+  
+    <div class="mensagem erro" *ngIf="mensagemErro">
+      {{ mensagemErro }}
+    </div>
+  
+    <!-- Card de resumo da origem -->
+    <section class="card card-origem">
+      <ng-container *ngIf="origemTipo === 'Ocorrencia' && ocorrenciaResumo; else origemManual">
+        <span class="badge-origem">Origem: Ocorrência #{{ ocorrenciaResumo.id }}</span>
+        <h2>{{ ocorrenciaResumo.tipo }}</h2>
+        <p>{{ ocorrenciaResumo.descricao }}</p>
+        <div class="metadados-origem" *ngIf="ocorrenciaResumo.gravidade_real || ocorrenciaResumo.gravidade_potencial">
+          <span *ngIf="ocorrenciaResumo.gravidade_real">Gravidade real: {{ ocorrenciaResumo.gravidade_real }}</span>
+          <span *ngIf="ocorrenciaResumo.gravidade_potencial">Gravidade potencial: {{ ocorrenciaResumo.gravidade_potencial }}</span>
+        </div>
+      </ng-container>
+  
+      <ng-template #origemManual>
+        <span class="badge-origem">Origem: Manual</span>
+        <p>Cadastro direto pelo Profissional SST. Exige justificativa formal de origem.</p>
+      </ng-template>
+    </section>
+  
+    <!-- Formulário -->
+    <form class="card formulario-risco" (ngSubmit)="salvar()">
+  
+      <div class="campo" *ngIf="origemTipo === 'Manual'">
+        <label for="justificativaOrigem">Justificativa de origem *</label>
+        <textarea
+          id="justificativaOrigem"
+          name="justificativaOrigem"
+          rows="3"
+          [(ngModel)]="formulario.justificativa_origem"
+          placeholder="Informe o motivo do registro manual (ex.: mudança de layout, nova máquina, mapeamento preventivo)..."
+          required
+        ></textarea>
+      </div>
+  
+      <div class="campo">
+        <label for="perigo">Perigo identificado * (mínimo 20 caracteres)</label>
+        <textarea
+          id="perigo"
+          name="perigo"
+          rows="3"
+          [(ngModel)]="formulario.perigo"
+          placeholder="Descreva detalhadamente a fonte ou situação com potencial de causar dano..."
+          required
+        ></textarea>
+        <small>{{ formulario.perigo.trim().length }} / 20 caracteres mínimos</small>
+      </div>
+  
+      <div class="campo">
+        <label for="pessoasExpostas">Pessoas expostas *</label>
+        <textarea
+          id="pessoasExpostas"
+          name="pessoasExpostas"
+          rows="2"
+          [(ngModel)]="formulario.pessoas_expostas"
+          placeholder="Ex.: Operadores de prensa, equipe de manutenção (aprox. 12 trabalhadores)..."
+          required
+        ></textarea>
+      </div>
+  
+      <div class="campo">
+        <label for="consequencias">Consequências potenciais *</label>
+        <textarea
+          id="consequencias"
+          name="consequencias"
+          rows="2"
+          [(ngModel)]="formulario.consequencias"
+          placeholder="Ex.: Esmagamento de membros superiores, afastamento temporário ou permanente..."
+          required
+        ></textarea>
+      </div>
+  
+      <div class="grade-avaliacao">
+        <div class="campo">
+          <label for="probabilidade">Probabilidade *</label>
+          <select id="probabilidade" name="probabilidade" [(ngModel)]="formulario.probabilidade" required>
+            <option value="">Selecione</option>
+            <option value="Baixa">Baixa</option>
+            <option value="Media">Média</option>
+            <option value="Alta">Alta</option>
+            <option value="Critica">Crítica</option>
+          </select>
+        </div>
+  
+        <div class="campo">
+          <label for="severidade">Severidade *</label>
+          <select id="severidade" name="severidade" [(ngModel)]="formulario.severidade" required>
+            <option value="">Selecione</option>
+            <option value="Baixa">Baixa</option>
+            <option value="Media">Média</option>
+            <option value="Alta">Alta</option>
+            <option value="Critica">Crítica</option>
+          </select>
+        </div>
+  
+        <div class="campo">
+          <label for="classificacao">Classificação oficial * (confirmada pelo profissional)</label>
+          <select id="classificacao" name="classificacao" [(ngModel)]="formulario.classificacao" required>
+            <option value="">Selecione</option>
+            <option value="Baixa">Baixa</option>
+            <option value="Media">Média</option>
+            <option value="Alta">Alta</option>
+            <option value="Critica">Crítica</option>
+          </select>
+        </div>
+      </div>
+  
+      <div class="campo">
+        <label for="evidencia">Evidência ou referência documental (opcional)</label>
+        <input
+          id="evidencia"
+          type="text"
+          name="evidencia"
+          [(ngModel)]="formulario.evidencia"
+          placeholder="Link, código de foto ou referência técnica..."
+        >
+      </div>
+  
+      <footer class="rodape-acoes">
+        <button type="button" class="botao-secundario" routerLink="/profissional-sst/riscos">
+          Cancelar
+        </button>
+  
+        <button type="submit" class="botao-principal" [disabled]="salvando || !formularioValido">
+          {{ salvando ? 'Registrando...' : 'Registrar risco' }}
+        </button>
+      </footer>
+  
+    </form>
+  
+</div>
