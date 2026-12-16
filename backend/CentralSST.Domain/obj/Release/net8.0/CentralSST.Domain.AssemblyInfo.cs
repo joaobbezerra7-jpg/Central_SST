@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a8e29c198f5b4e93bd78c63776fb3688e3c9ee2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e5a122734a7f7588816d4bcb4b107d2b2d99a151")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
