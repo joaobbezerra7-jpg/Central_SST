@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a8e29c198f5b4e93bd78c63776fb3688e3c9ee2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6c28bf22c99aff4ed2b27c67727e20b4f2405fb")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
