@@ -19,7 +19,28 @@ font-weight: 600;
 }
 
 .cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 16px;
 margin-bottom: 20px;
+}
+
+.botao-fechar {
+background: transparent;
+border: none;
+font-size: 1.6rem;
+line-height: 1;
+color: var(--cor-texto-secundario);
+cursor: pointer;
+padding: 4px 8px;
+border-radius: 6px;
+transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-fechar:hover {
+background-color: var(--cor-fundo, #f3f4f6);
+color: var(--cor-texto, #111827);
 }
 
 .identificacao {
