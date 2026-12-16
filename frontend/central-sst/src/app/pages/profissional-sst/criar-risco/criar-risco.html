@@ -123,14 +123,43 @@
       </div>
   
       <div class="campo">
-        <label for="evidencia">Evidência ou referência documental (opcional)</label>
+        <label for="evidenciaArquivo">Evidência ou referência documental (opcional)</label>
+
         <input
-          id="evidencia"
-          type="text"
-          name="evidencia"
-          [(ngModel)]="formulario.evidencia"
-          placeholder="Link, código de foto ou referência técnica..."
+          #inputEvidencia
+          id="evidenciaArquivo"
+          type="file"
+          class="input-arquivo-oculto"
+          accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
+          (change)="aoSelecionarArquivo($event)"
         >
+
+        <div
+          class="seletor-arquivo"
+          tabindex="0"
+          role="button"
+          (click)="inputEvidencia.click()"
+          (keydown.enter)="inputEvidencia.click()"
+          (keydown.space)="$event.preventDefault(); inputEvidencia.click()"
+        >
+          <span class="seletor-arquivo-texto" [class.placeholder]="!arquivoEvidenciaNome">
+            {{ arquivoEvidenciaNome || 'Clique para selecionar uma foto ou documento...' }}
+          </span>
+
+          <button
+            *ngIf="arquivoEvidenciaNome"
+            type="button"
+            class="botao-remover-arquivo"
+            (click)="removerArquivoEvidencia($event, inputEvidencia)"
+            title="Remover arquivo"
+          >
+            Remover
+          </button>
+
+          <span *ngIf="!arquivoEvidenciaNome" class="seletor-arquivo-acao">
+            Procurar
+          </span>
+        </div>
       </div>
   
       <footer class="rodape-acoes">
