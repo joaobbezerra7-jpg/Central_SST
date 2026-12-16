@@ -1,0 +1,12 @@
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\bin\Debug\net8.0\CentralSST.Domain.deps.json
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\bin\Debug\net8.0\CentralSST.Domain.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\bin\Debug\net8.0\CentralSST.Domain.pdb
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.AssemblyInfoInputs.cache
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.AssemblyInfo.cs
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.csproj.CoreCompileInputs.cache
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.sourcelink.json
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\refint\CentralSST.Domain.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\CentralSST.Domain.pdb
+E:\projeto integrador\Central_SST\backend\CentralSST.Domain\obj\Debug\net8.0\ref\CentralSST.Domain.dll
