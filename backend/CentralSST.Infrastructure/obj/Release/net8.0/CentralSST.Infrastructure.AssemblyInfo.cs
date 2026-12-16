@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a8e29c198f5b4e93bd78c63776fb3688e3c9ee2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+407ec9f14fcb6cdae9f5624d1d3ca2e93c512594")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
