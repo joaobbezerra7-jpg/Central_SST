@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13e3a23f7b3f245e3a99e562e61138b8c69e2038")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a8e29c198f5b4e93bd78c63776fb3688e3c9ee2")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -172,9 +172,6 @@
             "projectReferences": {
               "E:\\projeto integrador\\Central_SST\\backend\\CentralSST.Application\\CentralSST.Application.csproj": {
                 "projectPath": "E:\\projeto integrador\\Central_SST\\backend\\CentralSST.Application\\CentralSST.Application.csproj"
-              },
-              "E:\\projeto integrador\\Central_SST\\backend\\CentralSST.Domain\\CentralSST.Domain.csproj": {
-                "projectPath": "E:\\projeto integrador\\Central_SST\\backend\\CentralSST.Domain\\CentralSST.Domain.csproj"
               }
             }
           }
@@ -194,6 +191,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
             "Pomelo.EntityFrameworkCore.MySql": {
               "target": "Package",
               "version": "[8.0.0, )"

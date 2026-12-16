@@ -9,7 +9,7 @@
       "CentralSST.Infrastructure/1.0.0": {
         "dependencies": {
           "CentralSST.Application": "1.0.0",
-          "CentralSST.Domain": "1.0.0",
+          "Microsoft.EntityFrameworkCore": "8.0.0",
           "Pomelo.EntityFrameworkCore.MySql": "8.0.0"
         },
         "runtime": {
