@@ -16,6 +16,8 @@ builder.Services.AddScoped<IAppDbContext>(provider => provider.GetRequiredServic
 // 3. Registra o ChamadoService e a Máquina de Estados
 builder.Services.AddScoped<IChamadoService, ChamadoService>();
 builder.Services.AddScoped<ChamadoStateMachine>();
+builder.Services.AddScoped<IOcorrenciaService, OcorrenciaService>();       
+builder.Services.AddScoped<OcorrenciaStateMachine>();    
 
 // 4. Configurações padrão da API
 builder.Services.AddControllers();

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+478839b4ed08a37afba701ec49ed06cb68b3fd47")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+edd10b7891b707ab6b7ddea1d790684cc896dfeb")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
