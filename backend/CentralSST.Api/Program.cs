@@ -13,20 +13,29 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // 2. Registra a interface IAppDbContext apontando para o AppDbContext
 builder.Services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
 
-// 3. Registra o ChamadoService e a Máquina de Estados
+// 3. Registra os Services e as Máquinas de Estados
 builder.Services.AddScoped<IChamadoService, ChamadoService>();
 builder.Services.AddScoped<ChamadoStateMachine>();
-
-builder.Services.AddScoped<IChamadoService, ChamadoService>();
-builder.Services.AddScoped<ChamadoStateMachine>();
+builder.Services.AddScoped<IOcorrenciaService, OcorrenciaService>();
+builder.Services.AddScoped<OcorrenciaStateMachine>();
 builder.Services.AddScoped<IRiscoService, RiscoService>();
 builder.Services.AddScoped<RiscoStateMachine>();
+builder.Services.AddScoped<IOrganizacaoService, OrganizacaoService>();
+builder.Services.AddScoped<ISetorService, SetorService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
-builder.Services.AddScoped<IOcorrenciaService, OcorrenciaService>();       
-builder.Services.AddScoped<OcorrenciaStateMachine>();    
+// 4. Configuração do CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
-
-// 4. Configurações padrão da API
+// 5. Configurações padrão da API
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -39,6 +48,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors("FrontendPolicy");  // <-- Adicionar aqui (antes do UseAuthorization)
 
 app.UseHttpsRedirection();
 app.UseAuthorization();

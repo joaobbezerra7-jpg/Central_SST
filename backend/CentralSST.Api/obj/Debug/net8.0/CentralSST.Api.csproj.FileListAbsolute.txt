@@ -109,3 +109,4 @@ E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\refint
 E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\CentralSST.Api.pdb
 E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\CentralSST.Api.genruntimeconfig.cache
 E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\ref\CentralSST.Api.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\BCrypt-Net-Next.dll

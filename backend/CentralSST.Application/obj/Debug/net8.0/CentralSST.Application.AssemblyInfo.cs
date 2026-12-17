@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a79365eef9df885b3eb79d3086f75c1cdf79c53e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e86017d02e0b98922a441aedffad4a48e2cf611")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

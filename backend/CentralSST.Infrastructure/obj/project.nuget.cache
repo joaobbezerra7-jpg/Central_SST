@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "YKb/c7uQaK3l1vvlTOotWbjMj1jSdcgqDI5qFK7mB5QKRbA6NWQ6EYnwnILVy6gzWOCqx2IBRvt+yr0O3+ABow==",
+  "dgSpecHash": "d/BRNYPCeCnbocaTc9BQipZP/lYBJSI3AoU2+YDc+tJMuUGPQuLGaQcPO7/MTbfhNIzDGlGMgRlfXQp5UEYgYg==",
   "success": true,
   "projectFilePath": "E:\\projeto integrador\\Central_SST\\backend\\CentralSST.Infrastructure\\CentralSST.Infrastructure.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\tarde.cetafaju\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\tarde.cetafaju\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.0\\microsoft.entityframeworkcore.8.0.0.nupkg.sha512",
     "C:\\Users\\tarde.cetafaju\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\8.0.0\\microsoft.entityframeworkcore.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\tarde.cetafaju\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\8.0.0\\microsoft.entityframeworkcore.analyzers.8.0.0.nupkg.sha512",
