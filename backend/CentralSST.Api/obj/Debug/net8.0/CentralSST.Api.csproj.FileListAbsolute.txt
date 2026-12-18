@@ -110,3 +110,11 @@ E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\Centra
 E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\CentralSST.Api.genruntimeconfig.cache
 E:\projeto integrador\Central_SST\backend\CentralSST.Api\obj\Debug\net8.0\ref\CentralSST.Api.dll
 E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\BCrypt-Net-Next.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+E:\projeto integrador\Central_SST\backend\CentralSST.Api\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
