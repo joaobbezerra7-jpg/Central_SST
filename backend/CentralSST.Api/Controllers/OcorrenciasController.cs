@@ -1,10 +1,12 @@
 using CentralSST.Application.DTOs.Ocorrencias;
 using CentralSST.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CentralSST.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class OcorrenciasController : ControllerBase
 {

@@ -1,11 +1,13 @@
 using CentralSST.Application.DTOs.Chamados;
 using CentralSST.Application.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CentralSST.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class ChamadosController : ControllerBase
 {
     private readonly IChamadoService _chamadoService;
@@ -20,9 +22,10 @@ public class ChamadosController : ControllerBase
     {
         try
         {
-            // Por enquanto, usamos o trabalhadorId = 1 (do seed).
-            // Futuramente virá do token JWT (autenticação).
-            var chamado = await _chamadoService.CriarAsync(request, trabalhadorId: 1);
+            // Pega o ID do usuário do token JWT
+            var usuarioId = int.Parse(User.FindFirst("sub")?.Value ?? "0");
+
+            var chamado = await _chamadoService.CriarAsync(request, usuarioId);
             return CreatedAtAction(nameof(ObterPorId), new { id = chamado.Id }, chamado);
         }
         catch (ArgumentException ex)

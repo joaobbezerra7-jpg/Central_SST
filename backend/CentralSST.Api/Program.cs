@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using System.Text;
 using CentralSST.Application.Services;
 using CentralSST.Application.Services.Interfaces;
@@ -38,7 +39,7 @@ builder.Services.AddCors(options =>
     });
 });
 
-// 5. Configuração do JWT  (MOVIDO PARA ANTES DO BUILD)
+// 5. Configuração do JWT
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]!);
 
@@ -64,7 +65,33 @@ builder.Services.AddAuthentication(options =>
 // 6. Configurações padrão da API
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Insira o token JWT (sem o 'Bearer')"
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 var app = builder.Build();
 
@@ -76,9 +103,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("FrontendPolicy");
-
 app.UseHttpsRedirection();
-app.UseAuthentication();
+app.UseAuthentication();   // <-- Antes do UseAuthorization
 app.UseAuthorization();
 app.MapControllers();
 

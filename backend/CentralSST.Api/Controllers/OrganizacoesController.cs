@@ -1,11 +1,13 @@
 using CentralSST.Application.DTOs.Organizacoes;
 using CentralSST.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CentralSST.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class OrganizacoesController : ControllerBase
 {
     private readonly IOrganizacaoService _organizacaoService;

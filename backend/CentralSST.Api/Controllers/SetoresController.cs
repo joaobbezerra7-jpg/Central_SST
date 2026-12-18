@@ -1,11 +1,14 @@
 using CentralSST.Application.DTOs.Setores;
 using CentralSST.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace CentralSST.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class SetoresController : ControllerBase
 {
     private readonly ISetorService _setorService;

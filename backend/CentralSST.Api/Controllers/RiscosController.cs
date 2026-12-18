@@ -1,11 +1,13 @@
 using CentralSST.Application.DTOs.Riscos;
 using CentralSST.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CentralSST.Api.Controllers;
 
-[ApiController]
+[ApiController]  
 [Route("api/[controller]")]
+[Authorize]
 public class RiscosController : ControllerBase
 {
     private readonly IRiscoService _riscoService;
