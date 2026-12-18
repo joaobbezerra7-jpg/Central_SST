@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute , RouterLink } from '@angular/router';
 
 import { AuthService } from '../../../core/services/auth';
 import {
@@ -22,7 +22,7 @@ import { InspecoesService } from '../../../core/services/inspecoes';
 @Component({
   selector: 'app-executar-inspecao',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './executar-inspecao.html',
   styleUrl: './executar-inspecao.css'
 })

@@ -19,7 +19,28 @@ font-weight: 600;
 }
 
 .cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 16px;
 margin-bottom: 20px;
+}
+
+.botao-fechar {
+background: transparent;
+border: none;
+font-size: 1.6rem;
+line-height: 1;
+color: var(--cor-texto-secundario);
+cursor: pointer;
+padding: 4px 8px;
+border-radius: 6px;
+transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-fechar:hover {
+background-color: var(--cor-fundo, #f3f4f6);
+color: var(--cor-texto, #111827);
 }
 
 .identificacao {
@@ -134,4 +155,63 @@ color: #991b1b;
 padding: 12px;
 border-radius: 8px;
 margin-bottom: 16px;
+}
+
+.input-arquivo-oculto {
+display: none;
+}
+
+.seletor-arquivo {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+min-height: 42px;
+padding: 8px 12px;
+border: 1px solid var(--cor-borda, #d1d5db);
+border-radius: 8px;
+background-color: #ffffff;
+cursor: pointer;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seletor-arquivo:hover,
+.seletor-arquivo:focus {
+border-color: var(--cor-primaria);
+outline: none;
+}
+
+.seletor-arquivo-texto {
+font-size: 0.92rem;
+color: var(--cor-texto, #1f2937);
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
+.seletor-arquivo-texto.placeholder {
+color: #6b7280;
+}
+
+.seletor-arquivo-acao {
+flex-shrink: 0;
+font-size: 0.85rem;
+font-weight: 600;
+color: var(--cor-primaria);
+}
+
+.botao-remover-arquivo {
+flex-shrink: 0;
+padding: 4px 10px;
+border: 1px solid #fecaca;
+border-radius: 6px;
+background-color: #fef2f2;
+color: #b91c1c;
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
+}
+
+.botao-remover-arquivo:hover {
+background-color: #fee2e2;
 }

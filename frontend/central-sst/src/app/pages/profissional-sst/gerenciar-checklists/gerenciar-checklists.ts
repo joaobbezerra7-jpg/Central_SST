@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -12,7 +13,7 @@ import {
 @Component({
   selector: 'app-gerenciar-checklists',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './gerenciar-checklists.html',
   styleUrl: './gerenciar-checklists.css'
 })

@@ -8,10 +8,19 @@
   
     <header class="cabecalho">
       <div>
-        <span class="identificacao">MÓDULO 3 · GESTÃO DE RISCOS</span>
         <h1>Cadastrar Novo Risco</h1>
         <p>Registre e classifique o risco para iniciar o ciclo de avaliação e controle.</p>
       </div>
+
+      <button
+        type="button"
+        class="botao-fechar"
+        routerLink="/profissional-sst/riscos"
+        title="Voltar para Riscos"
+        aria-label="Voltar para Riscos"
+      >
+        ×
+      </button>
     </header>
   
     <div class="mensagem erro" *ngIf="mensagemErro">
@@ -124,14 +133,43 @@
       </div>
   
       <div class="campo">
-        <label for="evidencia">Evidência ou referência documental (opcional)</label>
+        <label for="evidenciaArquivo">Evidência ou referência documental (opcional)</label>
+
         <input
-          id="evidencia"
-          type="text"
-          name="evidencia"
-          [(ngModel)]="formulario.evidencia"
-          placeholder="Link, código de foto ou referência técnica..."
+          #inputEvidencia
+          id="evidenciaArquivo"
+          type="file"
+          class="input-arquivo-oculto"
+          accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
+          (change)="aoSelecionarArquivo($event)"
         >
+
+        <div
+          class="seletor-arquivo"
+          tabindex="0"
+          role="button"
+          (click)="inputEvidencia.click()"
+          (keydown.enter)="inputEvidencia.click()"
+          (keydown.space)="$event.preventDefault(); inputEvidencia.click()"
+        >
+          <span class="seletor-arquivo-texto" [class.placeholder]="!arquivoEvidenciaNome">
+            {{ arquivoEvidenciaNome || 'Clique para selecionar uma foto ou documento...' }}
+          </span>
+
+          <button
+            *ngIf="arquivoEvidenciaNome"
+            type="button"
+            class="botao-remover-arquivo"
+            (click)="removerArquivoEvidencia($event, inputEvidencia)"
+            title="Remover arquivo"
+          >
+            Remover
+          </button>
+
+          <span *ngIf="!arquivoEvidenciaNome" class="seletor-arquivo-acao">
+            Procurar
+          </span>
+        </div>
       </div>
   
       <footer class="rodape-acoes">

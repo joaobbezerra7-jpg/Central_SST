@@ -229,3 +229,17 @@ color: #B3261E;
     }
 }
     
+.breadcrumb {
+  margin-bottom: 14px;
+}
+
+.breadcrumb a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}

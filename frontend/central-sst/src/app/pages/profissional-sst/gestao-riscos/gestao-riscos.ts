@@ -112,6 +112,18 @@ export class GestaoRiscos implements OnInit {
     return Math.max(1, Math.ceil(this.totalRegistros / this.tamanhoPagina));
   }
 
+  get rotaPainel(): string {
+    return this.authService.obterUsuario()?.perfil === 'Administrador'
+      ? '/admin/dashboard'
+      : '/profissional-sst/dashboard';
+  }
+
+  get textoPainel(): string {
+    return this.authService.obterUsuario()?.perfil === 'Administrador'
+      ? '← Painel Administrativo'
+      : '← Painel SST';
+  }
+
   carregarRiscos(pagina = 1): void {
     this.paginaAtual = pagina;
     this.carregando = true;

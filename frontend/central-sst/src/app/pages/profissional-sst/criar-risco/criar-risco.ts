@@ -26,6 +26,10 @@ export class CriarRisco implements OnInit {
   origemId: number | null = null;
   ocorrenciaResumo: OcorrenciaOrigemResumo | null = null;
 
+  arquivoEvidenciaNome = '';
+  salvando = false;
+  mensagemErro = '';
+
   formulario = {
     justificativa_origem: '',
     perigo: '',
@@ -37,8 +41,6 @@ export class CriarRisco implements OnInit {
     evidencia: ''
   };
 
-  salvando = false;
-  mensagemErro = '';
 
   ngOnInit(): void {
     const origemParam = (this.route.snapshot.queryParamMap.get('origem') || 'manual').toLowerCase();
@@ -58,6 +60,22 @@ export class CriarRisco implements OnInit {
       this.origemTipo = 'Manual';
       this.origemId = null;
     }
+  }
+
+  aoSelecionarArquivo(evento: Event): void {
+    const input = evento.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+    if (!arquivo) return;
+
+    this.arquivoEvidenciaNome = arquivo.name;
+    this.formulario.evidencia = arquivo.name;
+  }
+
+  removerArquivoEvidencia(evento: Event, input: HTMLInputElement): void {
+    evento.stopPropagation();
+    input.value = '';
+    this.arquivoEvidenciaNome = '';
+    this.formulario.evidencia = '';
   }
 
   get formularioValido(): boolean {

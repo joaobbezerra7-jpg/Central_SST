@@ -1,4 +1,4 @@
-﻿.pagina-nao-conformidades {
+.pagina-nao-conformidades {
 min-height: 100vh;
 padding: 32px;
 background: var(--cor-fundo);
@@ -76,6 +76,7 @@ margin-bottom: 24px;
 display: flex;
 flex-direction: column;
 gap: 8px;
+min-width: 0;
 }
 
 .campo label {
@@ -86,6 +87,7 @@ font-weight: 600;
 
 .campo input,
 .campo select {
+box-sizing: border-box;
 width: 100%;
 padding: 12px;
 color: var(--cor-preta);
@@ -399,3 +401,18 @@ opacity: 0.9;
     }
 }
   
+
+.breadcrumb {
+  margin-bottom: 14px;
+}
+
+.breadcrumb a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
