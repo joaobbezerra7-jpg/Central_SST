@@ -8,7 +8,7 @@ namespace CentralSST.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
+[Authorize(Roles = "Administrador")]
 public class SetoresController : ControllerBase
 {
     private readonly ISetorService _setorService;

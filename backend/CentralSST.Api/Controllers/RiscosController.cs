@@ -7,7 +7,7 @@ namespace CentralSST.Api.Controllers;
 
 [ApiController]  
 [Route("api/[controller]")]
-[Authorize]
+[Authorize(Roles = "Administrador,ProfissionalSST")]
 public class RiscosController : ControllerBase
 {
     private readonly IRiscoService _riscoService;

@@ -7,7 +7,7 @@ namespace CentralSST.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
+[Authorize(Roles = "Administrador")]
 public class OrganizacoesController : ControllerBase
 {
     private readonly IOrganizacaoService _organizacaoService;

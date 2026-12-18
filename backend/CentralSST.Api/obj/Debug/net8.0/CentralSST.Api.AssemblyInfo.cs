@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CentralSST.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60adc227831d72f8f840cfff5dbf8ce3fc056ee2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d3376713d8ec19f1eccc4868ecf4e935577af51a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CentralSST.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CentralSST.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

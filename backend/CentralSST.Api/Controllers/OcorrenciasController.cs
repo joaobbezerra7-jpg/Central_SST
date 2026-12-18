@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Authorization;
 namespace CentralSST.Api.Controllers;
 
 [ApiController]
-[Authorize]
 [Route("api/[controller]")]
+[Authorize(Roles = "Administrador,ProfissionalSST")]
 public class OcorrenciasController : ControllerBase
 {
     private readonly IOcorrenciaService _ocorrenciaService;

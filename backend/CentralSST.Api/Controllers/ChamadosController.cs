@@ -7,7 +7,7 @@ namespace CentralSST.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
+[Authorize(Roles = "Administrador,ProfissionalSST,Trabalhador")]
 public class ChamadosController : ControllerBase
 {
     private readonly IChamadoService _chamadoService;
