@@ -31,6 +31,7 @@ builder.Services.AddScoped<IMedidaControleService, MedidaControleService>();
 builder.Services.AddScoped<MedidaControleStateMachine>();
 builder.Services.AddScoped<IPlanoAcaoService, PlanoAcaoService>();
 builder.Services.AddScoped<PlanoAcaoStateMachine>();
+builder.Services.AddScoped<IIndicadorService, IndicadorService>();
 
 
 
