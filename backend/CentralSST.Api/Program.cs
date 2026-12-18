@@ -27,6 +27,10 @@ builder.Services.AddScoped<RiscoStateMachine>();
 builder.Services.AddScoped<IOrganizacaoService, OrganizacaoService>();
 builder.Services.AddScoped<ISetorService, SetorService>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<IMedidaControleService, MedidaControleService>();
+builder.Services.AddScoped<MedidaControleStateMachine>();
+
+
 
 // 4. Configuração do CORS
 builder.Services.AddCors(options =>
